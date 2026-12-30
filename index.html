@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f52ba" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>ऋण व्यवस्थापन ड्यासबोर्ड</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -23,7 +21,6 @@
     body.manage-fullscreen-active .manage-member-box { display: none !important; }
     body.member-fullscreen-active.manage-fullscreen-active .manage-member-box.open { display: block !important; }
 
-    /* भुक्तानी रसिद/विवरण फुल-स्क्रिन मोड */
     body.payment-detail-fullscreen { margin: 0; padding: 0; overflow: hidden; background: #f1f5f9; }
     body.payment-detail-fullscreen .topbar,
     body.payment-detail-fullscreen .cloud-strip,
@@ -40,6 +37,9 @@
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .calc-open-btn { width: auto; margin: 0; padding: 6px 12px; font-size: 13px; border-radius: 999px; background: #0f766e; color: #fff; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .calc-open-btn:hover { background: #115e59; }
+    .install-app-btn { display: none; width: auto; margin: 0; padding: 6px 12px; font-size: 13px; border-radius: 999px; background: #0f52ba; color: #fff; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .install-app-btn.show { display: inline-block; }
+    .install-app-btn:hover { background: #1d4ed8; }
     .member-bar { position: relative; background: #fff; padding: 12px 14px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .member-bar input, .member-bar select, .member-bar button { width: auto; margin: 0; padding: 8px 10px; font-size: 14px; }
     .member-bar input.mem-id { width: 135px; }
@@ -121,6 +121,8 @@
     .sub-val { font-size: 12px; color: #334155; margin-top: 5px; line-height: 1.35; font-weight: 600; }
 
     form, .history, .live-box { background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .date-warn-note { display: none; margin-top: 6px; padding: 8px 10px; border-radius: 7px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12.5px; font-weight: 700; }
+    .date-warn-note.show { display: block; }
     .live-box { border-left: 5px solid #0f52ba; background: #eef4ff; }
     .live-box.overdue { border-left-color: #dc2626; background: #fef2f2; }
     .live-box.early { border-left-color: #059669; background: #ecfdf5; }
@@ -170,6 +172,8 @@
     .mini-btn { width: auto; padding: 5px 9px; font-size: 11.5px; margin: 0; border-radius: 999px; font-weight: 600; }
     .undo-btn { background: #d97706; }
     .undo-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    .redo-btn { background: #0284c7; }
+    .redo-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
     .reset-btn { background: #6b7280; }
     .select-all-btn { background: #0f766e; }
     .history-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -185,21 +189,11 @@
     .menu-sep { height: 1px; background: #e2e8f0; margin: 4px 0; }
     .status-msg { font-size: 12.5px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; display: none; }
 
-    /* भुक्तानी रसिद/विवरण फुल-स्क्रिन ड्रावर */
     .payment-detail-drawer { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f52ba; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
     .payment-detail-drawer.open { display: block; }
-    .payment-detail-drawer.fullscreen {
-      position: fixed; inset: 0; z-index: 950; margin: 0; border: none; border-radius: 0;
-      overflow-y: auto; padding: 20px 18px 36px; background: #f1f5f9; display: block;
-    }
-    .payment-detail-inner {
-      max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px;
-      padding: 18px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); border-top: 5px solid #0f52ba;
-    }
-    .payment-detail-member {
-      font-size: 13px; font-weight: 700; color: #0f52ba; background: #eff6ff;
-      border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
-    }
+    .payment-detail-drawer.fullscreen { position: fixed; inset: 0; z-index: 950; margin: 0; border: none; border-radius: 0; overflow-y: auto; padding: 20px 18px 36px; background: #f1f5f9; display: block; }
+    .payment-detail-inner { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); border-top: 5px solid #0f52ba; }
+    .payment-detail-member { font-size: 13px; font-weight: 700; color: #0f52ba; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
     .payment-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .payment-detail-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
     .payment-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
@@ -208,38 +202,21 @@
     .payment-detail-item strong { display: block; font-size: 14.5px; color: #0f52ba; margin-top: 2px; }
     .payment-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .payment-detail-actions button { width: auto; margin: 0; padding: 8px 14px; font-size: 13px; border-radius: 7px; }
-    .payment-edit-panel {
-      display: none; margin-top: 14px;
-      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 14px;
-    }
+    .payment-edit-panel { display: none; margin-top: 14px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 14px; }
     .payment-edit-panel.open { display: block; }
-    .payment-prev-snapshot {
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px;
-      margin-bottom: 10px; font-size: 13px; color: #334155; line-height: 1.5;
-    }
-    .payment-auto-calc-box {
-      background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 10px 12px;
-      margin-top: 10px; font-size: 12.5px; color: #1e3a8a; line-height: 1.55;
-    }
-    .payment-mode-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .payment-mode-badge {
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: #dbeafe; color: #1d4ed8;
-    }
-    .payment-mode-badge.manual {
-      background: #fef3c7; color: #92400e;
-    }
+    .payment-prev-snapshot { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; color: #334155; line-height: 1.5; }
+    .payment-auto-calc-box { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 12.5px; color: #1e3a8a; line-height: 1.55; }
+    .payment-mode-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .payment-mode-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
+    .payment-mode-badge.manual { background: #fef3c7; color: #92400e; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; overflow-x: auto; display: block; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; display: table; }
     th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: left; white-space: nowrap; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: #eff6ff; }
     tbody tr.selected-row { background: #dbeafe; }
 
-    /* ब्याज क्यालकुलेटर पपअप (Modal) - LOCKED */
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 900; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-card, .modal-card input, .modal-card select, .modal-card button { font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mukta", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
@@ -263,7 +240,6 @@
     .sc-pen-list { margin-top: 6px; background: #fff; border: 1px solid #fca5a5; border-radius: 6px; padding: 6px 8px; font-size: 12px; color: #7f1d1d; display: none; }
     .sc-pen-list.show { display: block; }
 
-    /* ४. साझा वार्निङ / कन्फर्म पपअप मोडेल (LOCKED) */
     .warn-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 1200; align-items: center; justify-content: center; padding: 16px; }
     .warn-backdrop.open { display: flex; }
     .warn-card { background: #fff; width: 100%; max-width: 430px; border-radius: 12px; padding: 18px; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32); border-top: 5px solid #dc2626; }
@@ -278,7 +254,6 @@
     .warn-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
     .warn-actions button { width: auto; margin: 0; padding: 9px 14px; font-size: 13.5px; border-radius: 7px; }
 
-    /* प्रिन्ट लेआउट (नेपाली विवरण) */
     #printReportArea { display: none; }
     @media print {
       body > *:not(#printReportArea) { display: none !important; }
@@ -296,12 +271,13 @@
   <div class="topbar">
     <h2>ऋण व्यवस्थापन ड्यासबोर्ड</h2>
     <div class="topbar-right">
+      <button type="button" class="install-app-btn" id="installAppBtn">एप इन्स्टल गर्नुहोस्</button>
       <button type="button" class="calc-open-btn" id="openSimpleCalcBtn">ब्याज क्यालकुलेटर</button>
       <div class="member-badge" id="activeMemberBadge">सदस्य: #101 (मुख्य सदस्य)</div>
     </div>
   </div>
 
-  <!-- १. ब्याज क्यालकुलेटर पपअप (LOCKED) -->
+  <!-- बाँकी सबै HTML संरचना अघिकै जस्तै -->
   <div class="modal-backdrop" id="simpleCalcModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -378,7 +354,6 @@
     <button type="button" class="btn-manage" id="toggleManageMemberBtn">सदस्य</button>
   </div>
 
-  <!-- ३. सदस्य व्यवस्थापन / एडिट (LOCKED) -->
   <div class="manage-member-box" id="manageMemberBox">
     <div class="manage-inner">
       <div class="manage-header">
@@ -423,7 +398,6 @@
     </div>
   </div>
 
-  <!-- २. नयाँ सदस्य खाता (LOCKED) -->
   <div class="create-member-box" id="createMemberBox">
     <div class="create-inner">
       <div class="create-head"><h3>नयाँ सदस्य खाता बनाउनुहोस्</h3></div>
@@ -490,6 +464,7 @@
     <div class="date-pair"><input type="date" id="baseDate" /><div class="bs-ctrl"><div class="bs-side" id="baseDateBs"></div></div></div>
     <label>भुक्तानी मिति</label>
     <div class="date-pair"><input type="date" id="payDate" required /><div class="bs-ctrl"><div class="bs-side" id="payDateBs"></div></div></div>
+    <div class="date-warn-note" id="payDateWarnNote"></div>
     <label>चालु त्रैमासिक भाका मिति</label>
     <div class="date-pair"><input type="date" id="dueDate" required /><div class="bs-ctrl"><div class="bs-side" id="dueDateBs"></div></div></div>
 
@@ -543,6 +518,7 @@
       <button type="submit" class="save-btn-sm" id="paymentSubmitBtn">भुक्तानी सेभ गर्नुहोस्</button>
       <div class="corner-actions">
         <button type="button" class="mini-btn undo-btn" id="undoBtn" disabled>अन्डु</button>
+        <button type="button" class="mini-btn redo-btn" id="redoBtn" disabled>रिडो</button>
       </div>
     </div>
   </form>
@@ -565,6 +541,7 @@
             <button type="button" class="menu-item" data-act="import_json">JSON इम्पोर्ट</button>
             <div class="menu-sep"></div>
             <button type="button" class="menu-item" data-act="undo" id="optUndo" disabled>अन्तिम अन्डु</button>
+            <button type="button" class="menu-item" data-act="redo" id="optRedo" disabled>अन्तिम रिडो</button>
           </div>
         </div>
         <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
@@ -608,10 +585,12 @@
       </div>
     </div>
 
-    <table>
-      <thead><tr><th>छान्नुहोस्</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead>
-      <tbody id="historyBody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>छान्नुहोस्</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <div id="printReportArea"></div>
@@ -627,6 +606,34 @@
 
   <script>
     (function() {
+      // PWA Install Prompt & Service Worker Registration
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById("installAppBtn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.classList.add("show");
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          installBtn.classList.remove("show");
+        });
+      }
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.remove("show");
+      });
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      // अघिल्लो पूर्ण JS कोड यहाँ यथावत
       const CLIENT_ID_STORAGE_KEY = "loanGoogleClientId_v62";
       const DEFAULT_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
       const DRIVE_FILE_NAME = "loan_dashboard_backup_v62.json";
@@ -635,6 +642,7 @@
 
       const DEFAULT_QUARTER_TARGET = 0, ANNUAL_RATE = 0, PENALTY_RATE = 0;
       const STORAGE_KEY = "loanState_v62", MEMBERS_STORAGE_KEY = "loanMembers_v62";
+      const MAX_UNDO_STEPS = 25;
       const NEP = ["०","१","२","३","४","५","६","७","८","९"];
       const BS_MONTHS = ["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
       const BS_CAL = {
@@ -649,32 +657,40 @@
       const PDF_FONT_STACK = "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mukta', system-ui, sans-serif";
 
       const toNe = s => String(s).replace(/[0-9]/g, d => NEP[Number(d)]);
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
       const p2 = n => n < 10 ? "0" + n : String(n);
       const parseUTC = s => { if (!s) return null; const p = s.split("-").map(Number); return p.length === 3 ? Date.UTC(p[0], p[1]-1, p[2]) : null; };
       const shiftAD = (s, d) => { if (!s) return ""; const ms = parseUTC(s); return ms === null ? s : new Date(ms + d * 86400000).toISOString().slice(0,10); };
+      const todayAD = () => new Date().toISOString().slice(0, 10);
       const fmt = n => "रु. " + Math.round(Number(n) || 0).toLocaleString("en-US");
       const cleanRate = v => Math.round((Number(v) || 0) * 100) / 100;
       const daysBetween = (a, b) => { const sa = parseUTC(a), sb = parseUTC(b); return (sa === null || sb === null) ? 0 : Math.max(0, Math.round((sb - sa) / 86400000)); };
       const el = id => document.getElementById(id);
 
-      let warnConfirmCallback = null;
-      function openWarningModal({ title = "चेतावनी", main = "", sub = "", confirmText = "ठिक छ", cancelText = "रद्द गर्नुहोस्", showCancel = true, tone = "red", onConfirm = null }) {
+      function pushUndoSnapshot(targetState) {
+        if (!Array.isArray(targetState.undoStack)) targetState.undoStack = [];
+        targetState.undoStack.push(JSON.parse(JSON.stringify(targetState)));
+        if (targetState.undoStack.length > MAX_UNDO_STEPS) targetState.undoStack.shift();
+        targetState.redoStack = [];
+      }
+
+      let warnConfirmCallback = null, warnCancelCallback = null;
+      function openWarningModal({ title = "चेतावनी", main = "", sub = "", confirmText = "ठिक छ", cancelText = "रद्द गर्नुहोस्", showCancel = true, tone = "red", onConfirm = null, onCancel = null }) {
         warnConfirmCallback = typeof onConfirm === "function" ? onConfirm : null;
+        warnCancelCallback = typeof onCancel === "function" ? onCancel : null;
         el("warnModalCard").classList.toggle("amber", tone === "amber");
         el("warnModalIcon").textContent = tone === "amber" ? "⚡" : "⚠️";
         el("warnModalTitle").textContent = title; el("warnModalMain").innerHTML = main; el("warnModalSub").textContent = sub;
         el("warnConfirmBtn").textContent = confirmText; el("warnCancelBtn").textContent = cancelText;
         el("warnCancelBtn").style.display = showCancel ? "inline-block" : "none"; el("warnModal").classList.add("open");
       }
-      function closeWarningModal() { warnConfirmCallback = null; el("warnModal").classList.remove("open"); }
-      el("warnCancelBtn").onclick = closeWarningModal;
+      function closeWarningModal() { warnConfirmCallback = null; warnCancelCallback = null; el("warnModal").classList.remove("open"); }
+      el("warnCancelBtn").onclick = () => { const cb = warnCancelCallback; closeWarningModal(); if (cb) cb(); };
       el("warnConfirmBtn").onclick = () => { const cb = warnConfirmCallback; closeWarningModal(); if (cb) cb(); };
 
       function getGoogleClientId() { const saved = (localStorage.getItem(CLIENT_ID_STORAGE_KEY) || "").trim(); return saved || DEFAULT_GOOGLE_CLIENT_ID; }
-
       function adToBS(ad) {
-        if (!ad) return null;
-        const t = parseUTC(ad); if (t === null) return null;
+        if (!ad) return null; const t = parseUTC(ad); if (t === null) return null;
         let y = REF_BS.year, m = REF_BS.month, d = REF_BS.day, diff = Math.round((t - REF_UTC) / 86400000);
         while (diff > 0) { const dim = (BS_CAL[y] && BS_CAL[y][m-1]) || 30, rem = dim - d + 1; if (diff >= rem) { diff -= rem; d = 1; if (++m > 12) { m = 1; y++; } } else { d += diff; diff = 0; } }
         while (diff < 0) { if (-diff >= d) { diff += d; if (--m < 1) { m = 12; y--; } d = (BS_CAL[y] && BS_CAL[y][m-1]) || 30; } else { d += diff; diff = 0; } }
@@ -692,29 +708,20 @@
         return new Date(REF_UTC + diff * 86400000).toISOString().slice(0,10);
       }
       function addBSMonths(ad, monthsToAdd, dayOffset) {
-        if (!ad) return "";
-        const bs = adToBS(ad); if (!bs) return ad;
+        if (!ad) return ""; const bs = adToBS(ad); if (!bs) return ad;
         let y = bs.year, m = bs.month + (monthsToAdd || 0);
-        while (m > 12) { m -= 12; y++; }
-        while (m < 1) { m += 12; y--; }
+        while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; }
         const maxD = (BS_CAL[y] && BS_CAL[y][m-1]) || 30;
-        const d = Math.min(Math.max(1, bs.day + (dayOffset || 0)), maxD);
-        return bsToAD({ year: y, month: m, day: d });
+        return bsToAD({ year: y, month: m, day: Math.min(Math.max(1, bs.day + (dayOffset || 0)), maxD) });
       }
       const nextQBS = (ad, dayOffset = 0) => addBSMonths(ad, 3, dayOffset);
-
       function fmtBS(ad, off, full) {
-        if (!ad) return "-";
-        const bs = adToBS(shiftAD(ad, off || 0)); if (!bs) return "-";
+        if (!ad) return "-"; const bs = adToBS(shiftAD(ad, off || 0)); if (!bs) return "-";
         const code = toNe(bs.year + "-" + p2(bs.month) + "-" + p2(bs.day));
         return full ? code + " (" + BS_MONTHS[bs.month-1] + " " + toNe(bs.day) + ")" : code;
       }
       const fmtBoth = (ad, off, full) => ad ? ad + " | " + fmtBS(ad, off, full) : "-";
-      const fmtRange = (a, b, offA, offB) => {
-        if (!a || !b) return "-";
-        const adA = shiftAD(a, offA || 0), adB = shiftAD(b, offB || 0);
-        return `${adA} → ${adB} (${fmtBS(adA, 0, false)} → ${fmtBS(adB, 0, false)})`;
-      };
+      const fmtRange = (a, b, offA, offB) => (!a || !b) ? "-" : `${shiftAD(a, offA || 0)} → ${shiftAD(b, offB || 0)} (${fmtBS(shiftAD(a, offA || 0), 0, false)} → ${fmtBS(shiftAD(b, offB || 0), 0, false)})`;
 
       function normalizeBuckets(buckets, rem, dueDate, target) {
         let list = Array.isArray(buckets) ? buckets.map(b => ({ dueDate: b.dueDate, amount: Math.max(0, Math.round(+b.amount || 0)) })).filter(b => b.dueDate && b.amount > 0) : [];
@@ -724,26 +731,18 @@
         for (const b of list) { if (cap <= 0) break; const use = Math.min(cap, b.amount); out.push({ dueDate: b.dueDate, amount: use }); cap -= use; }
         return out;
       }
-
       function computeAutoNextDue(anchorDue, payVal, remAfter, prinPaid) {
-        if (!anchorDue) return "";
-        if (remAfter <= 0) return payVal || anchorDue;
+        if (!anchorDue) return ""; if (remAfter <= 0) return payVal || anchorDue;
         const sPay = parseUTC(payVal), sAnchor = parseUTC(anchorDue);
         if (sPay === null || sAnchor === null) return nextQBS(anchorDue);
-        if (sPay >= sAnchor) {
-          let next = nextQBS(anchorDue), guard = 0;
-          while ((parseUTC(next) || 0) <= sPay && guard < 80) { next = nextQBS(next); guard++; }
-          return next;
-        }
+        if (sPay >= sAnchor) { let next = nextQBS(anchorDue), guard = 0; while ((parseUTC(next) || 0) <= sPay && guard < 80) { next = nextQBS(next); guard++; } return next; }
         return prinPaid > 0 ? nextQBS(anchorDue) : anchorDue;
       }
-
       function getEffectiveBucketsWithPassed(baseBuckets, payVal, rem, target) {
         const list = baseBuckets.map(b => ({ dueDate: b.dueDate, amount: b.amount }));
         const sPay = parseUTC(payVal);
         if (sPay === null || rem <= 0 || target <= 0) return normalizeBuckets(list, rem, baseBuckets[0]?.dueDate, target);
-        let allocated = list.reduce((s, b) => s + b.amount, 0), lastDue = list.length ? list[list.length - 1].dueDate : "";
-        let guard = 0;
+        let allocated = list.reduce((s, b) => s + b.amount, 0), lastDue = list.length ? list[list.length - 1].dueDate : "", guard = 0;
         while (lastDue && allocated < rem && guard < 80) {
           const candDue = nextQBS(lastDue), sCand = parseUTC(candDue);
           if (sCand === null || sPay <= sCand) break;
@@ -752,25 +751,21 @@
         }
         return normalizeBuckets(list, rem, lastDue, target);
       }
-
       function createState(o = {}) {
         const p = Number.isFinite(+o.principal) ? Math.max(0, Math.round(+o.principal)) : 0;
         const rem = Number.isFinite(+o.remaining) ? Math.max(0, Math.round(+o.remaining)) : p;
         const t = Number.isFinite(+o.quarterTarget) ? Math.max(0, Math.round(+o.quarterTarget)) : DEFAULT_QUARTER_TARGET;
-        const s = o.startDate || "", d = o.dueDate || "";
-        const paidPrin = Math.max(0, p - rem);
-        const buckets = normalizeBuckets(o.dueBuckets, rem, d, t);
-        const dueSum = buckets.reduce((acc, b) => acc + b.amount, 0);
+        const s = o.startDate || "", d = o.dueDate || "", paidPrin = Math.max(0, p - rem);
+        const buckets = normalizeBuckets(o.dueBuckets, rem, d, t), dueSum = buckets.reduce((acc, b) => acc + b.amount, 0);
         return {
           initialPrincipal: p, startDate: s, initialDueDate: d, tenureYears: +o.tenureYears || null,
           annualRate: Number.isFinite(+o.annualRate) && +o.annualRate >= 0 ? +o.annualRate : ANNUAL_RATE,
           penaltyRate: Number.isFinite(+o.penaltyRate) && +o.penaltyRate >= 0 ? +o.penaltyRate : PENALTY_RATE,
           remaining: rem, totalPaid: paidPrin, totalPrincipalPaid: paidPrin, totalInterestPaid: 0, totalPenaltyPaid: 0,
           lastDate: s, lastDateBsOffset: 0, nextDueDate: d, nextDueBsOffset: 0, payBsOffset: 0, endBsOffset: 0,
-          quarterTarget: t, dueBuckets: buckets, arrearsDue: Math.max(0, dueSum - t), currentDue: dueSum, payments: [], undoStack: []
+          quarterTarget: t, dueBuckets: buckets, arrearsDue: Math.max(0, dueSum - t), currentDue: dueSum, payments: [], undoStack: [], redoStack: []
         };
       }
-
       function loadStore() {
         try {
           const raw = JSON.parse(localStorage.getItem(MEMBERS_STORAGE_KEY) || "null");
@@ -779,6 +774,9 @@
             ids.forEach(id => {
               const st = Object.assign(createState(), raw.members[id].state || {});
               st.dueBuckets = normalizeBuckets(st.dueBuckets, st.remaining, st.nextDueDate, st.quarterTarget);
+              if (Array.isArray(st.undoStack) && st.undoStack.length > MAX_UNDO_STEPS) st.undoStack = st.undoStack.slice(-MAX_UNDO_STEPS);
+              if (!Array.isArray(st.redoStack)) st.redoStack = [];
+              if (st.redoStack.length > MAX_UNDO_STEPS) st.redoStack = st.redoStack.slice(-MAX_UNDO_STEPS);
               members[id] = { id: String(id), name: raw.members[id].name || ("सदस्य " + id), state: st };
             });
             return { activeId, members, updatedAt: Number(raw.updatedAt) || 0 };
@@ -788,119 +786,63 @@
       }
 
       let store = loadStore(), state = store.members[store.activeId].state;
-      let selected = new Set(), selectedManageId = null;
-      let activeDetailIndex = null, editingPaymentIndex = null;
-      let editPayInterestManual = false, editPayCalcCache = null;
-      let editSnapshot = null, isEditDirty = false;
-      let editTargetManual = false, editRemainingManual = false, prevEditInitial = 0;
-      let newMemTargetManual = false, isCreateFormOpen = false;
-      let newBsOffset = { start: 0, due: 0 };
-      let editBsOffset = { start: 0, due: 0 };
-
+      let selected = new Set(), selectedManageId = null, activeDetailIndex = null, editingPaymentIndex = null;
+      let editPayInterestManual = false, editPayCalcCache = null, editSnapshot = null, isEditDirty = false;
+      let editTargetManual = false, editRemainingManual = false, prevEditInitial = 0, newMemTargetManual = false, isCreateFormOpen = false;
+      let newBsOffset = { start: 0, due: 0 }, editBsOffset = { start: 0, due: 0 };
       let googleToken = null, googleTokenClient = null, driveFileId = null, autoSyncTimer = null, isSyncing = false, hasDriveConflict = false;
-      const setSyncStatus = (txt, isConflict = false) => {
-        const s = el("cloudHookStatus");
-        s.textContent = txt;
-        s.classList.toggle("conflict", Boolean(isConflict));
-      };
+
+      const setSyncStatus = (txt, isConflict = false) => { const s = el("cloudHookStatus"); s.textContent = txt; s.classList.toggle("conflict", Boolean(isConflict)); };
       const statusMsg = msg => { const b = el("statusMsg"); b.textContent = msg; b.style.display = "block"; clearTimeout(statusMsg._t); statusMsg._t = setTimeout(() => b.style.display = "none", 3500); };
       const fmtTs = ts => { if (!ts) return "अज्ञात"; try { return new Date(Number(ts)).toLocaleString("ne-NP"); } catch (_) { return String(ts); } };
-
+      function handleTokenExpired(msgText) { googleToken = null; driveFileId = null; clearTimeout(autoSyncTimer); updateGoogleUI(null); setSyncStatus(msgText || "टोकन सकियो — फेरि Google लगिन थिच्नुहोस्", true); }
+      async function driveFetch(url, options = {}) {
+        const headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + googleToken });
+        const r = await fetch(url, Object.assign({}, options, { headers }));
+        if (r.status === 401 || r.status === 403) { handleTokenExpired("Google लगिनको म्याद सकियो — फेरि लगिन गर्नुहोस्"); throw new Error("टोकन सकियो — फेरि Google लगिन थिच्नुहोस्"); }
+        return r;
+      }
       function updateGoogleUI(profile) {
         const loggedIn = Boolean(googleToken);
         el("googleLoginBtn").style.display = loggedIn ? "none" : "inline-block"; el("googleLogoutBtn").style.display = loggedIn ? "inline-block" : "none";
         el("googlePushBtn").disabled = !loggedIn; el("googlePullBtn").disabled = !loggedIn;
         el("googleUserBadge").textContent = (profile && (profile.email || profile.name)) ? (profile.email || profile.name) : (loggedIn ? "Google जोडिएको" : "लगिन छैन");
       }
-      async function fetchGoogleProfile() {
-        if (!googleToken) return null;
-        try { const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + googleToken } }); if (!r.ok) return null; const p = await r.json(); updateGoogleUI(p); return p; } catch (_) { return null; }
-      }
-      async function findDriveBackupFile() {
-        const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
-        const r = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`, { headers: { Authorization: "Bearer " + googleToken } });
-        if (!r.ok) throw new Error("Drive खोज्न सकिएन");
-        const j = await r.json(); const file = (j.files && j.files[0]) || null; driveFileId = file ? file.id : null; return file;
-      }
-      async function fetchRemoteBackupData() {
-        const file = await findDriveBackupFile();
-        if (!file) return { file: null, remoteStore: null, remoteUpdatedAt: 0 };
-        const r = await fetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`, { headers: { Authorization: "Bearer " + googleToken } });
-        if (!r.ok) throw new Error("डाउनलोड असफल");
-        const parsed = await r.json();
-        const remoteStore = parsed && parsed.store ? parsed.store : parsed;
-        const remoteUpdatedAt = Number((parsed && parsed.updatedAt) || (remoteStore && remoteStore.updatedAt) || Date.parse(file.modifiedTime || "") || 0);
-        return { file, remoteStore, remoteUpdatedAt };
-      }
-      function applyRemoteStore(remoteStore, remoteUpdatedAt, silent) {
-        if (!remoteStore || !remoteStore.members) return;
-        remoteStore.updatedAt = remoteUpdatedAt || Number(remoteStore.updatedAt) || Date.now();
-        localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(remoteStore));
-        store = loadStore(); state = store.members[store.activeId].state;
-        selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; hasDriveConflict = false;
-        render(true);
-        setSyncStatus("Drive बाट सिंक भयो ✓", false);
-        if (!silent) statusMsg("Google Drive बाट डेटा रिस्टोर भयो।");
-      }
+      async function fetchGoogleProfile() { if (!googleToken) return null; try { const r = await driveFetch("https://www.googleapis.com/oauth2/v3/userinfo"); if (!r.ok) return null; const p = await r.json(); updateGoogleUI(p); return p; } catch (_) { return null; } }
+      async function findDriveBackupFile() { const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`); const r = await driveFetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`); if (!r.ok) throw new Error("Drive खोज्न सकिएन"); const j = await r.json(); const file = (j.files && j.files[0]) || null; driveFileId = file ? file.id : null; return file; }
+      async function fetchRemoteBackupData() { const file = await findDriveBackupFile(); if (!file) return { file: null, remoteStore: null, remoteUpdatedAt: 0 }; const r = await driveFetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`); if (!r.ok) throw new Error("डाउनलोड असफल"); const parsed = await r.json(); const remoteStore = parsed && parsed.store ? parsed.store : parsed; const remoteUpdatedAt = Number((parsed && parsed.updatedAt) || (remoteStore && remoteStore.updatedAt) || Date.parse(file.modifiedTime || "") || 0); return { file, remoteStore, remoteUpdatedAt }; }
+      function applyRemoteStore(remoteStore, remoteUpdatedAt, silent) { if (!remoteStore || !remoteStore.members) return; remoteStore.updatedAt = remoteUpdatedAt || Number(remoteStore.updatedAt) || Date.now(); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(remoteStore)); store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; hasDriveConflict = false; render(true); setSyncStatus("Drive बाट सिंक भयो ✓", false); if (!silent) statusMsg("Google Drive बाट डेटा रिस्टोर भयो।"); }
       async function googleDrivePush(silent, force = false) {
-        if (!googleToken || !navigator.onLine || isSyncing) return;
-        isSyncing = true; setSyncStatus("Google Drive मा सेभ हुँदैछ...", false);
+        if (!googleToken || !navigator.onLine || isSyncing) return; isSyncing = true; setSyncStatus("Google Drive मा सेभ हुँदैछ...", false);
         try {
-          const localUpdatedAt = Number(store.updatedAt) || Date.now();
-          const { remoteUpdatedAt } = await fetchRemoteBackupData();
+          const localUpdatedAt = Number(store.updatedAt) || Date.now(), { remoteUpdatedAt } = await fetchRemoteBackupData();
           if (!force && remoteUpdatedAt > localUpdatedAt + 1000) {
-            hasDriveConflict = true;
-            setSyncStatus("Conflict: Drive मा नयाँ डेटा छ", true);
-            if (!silent) {
-              openWarningModal({
-                title: "Drive Conflict: Drive मा नयाँ ब्याकअप छ",
-                main: `Google Drive को ब्याकअप (<strong>${fmtTs(remoteUpdatedAt)}</strong>) तपाईँको Local डेटा (<strong>${fmtTs(localUpdatedAt)}</strong>) भन्दा नयाँ छ।`,
-                sub: "तपाईँ Local डेटाबाट Drive ओभरराइट गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?",
-                confirmText: "Local ले ओभरराइट गर्नुहोस्",
-                cancelText: "Drive बाट रिस्टोर गर्नुहोस्",
-                showCancel: true,
-                tone: "amber",
-                onConfirm: () => googleDrivePush(false, true)
-              });
-              el("warnCancelBtn").onclick = () => { closeWarningModal(); googleDrivePull(false, true); };
-            }
+            hasDriveConflict = true; setSyncStatus("Conflict: Drive मा नयाँ डेटा छ", true);
+            if (!silent) openWarningModal({ title: "Drive Conflict: Drive मा नयाँ ब्याकअप छ", main: `Google Drive को ब्याकअप (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) तपाईँको Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "तपाईँ Local डेटाबाट Drive ओभरराइट गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "Local ले ओभरराइट गर्नुहोस्", cancelText: "Drive बाट रिस्टोर गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => googleDrivePush(false, true), onCancel: () => googleDrivePull(false, true) });
             return;
           }
           store.updatedAt = Math.max(Date.now(), localUpdatedAt);
           const payload = JSON.stringify({ version: "v62", updatedAt: store.updatedAt, store }), boundary = "-------314159265358979323846";
           const metadata = JSON.stringify({ name: DRIVE_FILE_NAME, parents: driveFileId ? undefined : ["appDataFolder"] });
           const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
-          const r = await fetch(driveFileId ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart` : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`, { method: driveFileId ? "PATCH" : "POST", headers: { Authorization: "Bearer " + googleToken, "Content-Type": `multipart/related; boundary=${boundary}` }, body });
+          const r = await driveFetch(driveFileId ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart` : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`, { method: driveFileId ? "PATCH" : "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body });
           if (!r.ok) throw new Error("अपलोड असफल");
-          const out = await r.json(); if (out && out.id) driveFileId = out.id;
-          hasDriveConflict = false;
-          setSyncStatus("अटो सिंक भयो ✓", false); if (!silent) statusMsg("तपाईँको Google Drive मा ब्याकअप भयो।");
-        } catch (e) { setSyncStatus("सिंक त्रुटि", false); if (!silent) statusMsg("Drive सिंक त्रुटि: " + e.message); } finally { isSyncing = false; }
+          const out = await r.json(); if (out && out.id) driveFileId = out.id; hasDriveConflict = false; setSyncStatus("अटो सिंक भयो ✓", false); if (!silent) statusMsg("तपाईँको Google Drive मा ब्याकअप भयो।");
+        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { setSyncStatus("सिंक त्रुटि", false); if (!silent) statusMsg("Drive सिंक त्रुटि: " + e.message); } } finally { isSyncing = false; }
       }
       async function googleDrivePull(silent, force = false) {
-        if (!googleToken || !navigator.onLine || isSyncing) return;
-        isSyncing = true; setSyncStatus("Drive बाट रिस्टोर हुँदैछ...", false);
+        if (!googleToken || !navigator.onLine || isSyncing) return; isSyncing = true; setSyncStatus("Drive बाट रिस्टोर हुँदैछ...", false);
         try {
           const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData();
           if (!file || !remoteStore) { setSyncStatus("Drive मा ब्याकअप छैन", false); return; }
           const localUpdatedAt = Number(store.updatedAt) || 0;
           if (!force && localUpdatedAt > remoteUpdatedAt + 1000) {
-            hasDriveConflict = true;
-            setSyncStatus("Conflict: Local मा नयाँ डेटा छ", true);
-            openWarningModal({
-              title: "Drive Conflict: Local मा नयाँ डेटा छ",
-              main: `तपाईँको Local डेटा (<strong>${fmtTs(localUpdatedAt)}</strong>) Google Drive (<strong>${fmtTs(remoteUpdatedAt)}</strong>) भन्दा नयाँ छ।`,
-              sub: "के तपाईँ Local डेटा मेटाएर Drive बाट रिस्टोर गर्न चाहनुहुन्छ?",
-              confirmText: "हो, Drive बाट रिस्टोर गर्नुहोस्",
-              cancelText: "रद्द गर्नुहोस्",
-              showCancel: true,
-              tone: "amber",
-              onConfirm: () => applyRemoteStore(remoteStore, remoteUpdatedAt, silent)
-            });
+            hasDriveConflict = true; setSyncStatus("Conflict: Local मा नयाँ डेटा छ", true);
+            openWarningModal({ title: "Drive Conflict: Local मा नयाँ डेटा छ", main: `तपाईँको Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) Google Drive (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "के तपाईँ Local डेटा मेटाएर Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "हो, Drive बाट रिस्टोर गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => applyRemoteStore(remoteStore, remoteUpdatedAt, silent) });
             return;
           }
           applyRemoteStore(remoteStore, remoteUpdatedAt, silent);
-        } catch (e) { setSyncStatus("रिस्टोर त्रुटि", false); if (!silent) statusMsg("रिस्टोर त्रुटि: " + e.message); } finally { isSyncing = false; }
+        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { setSyncStatus("रिस्टोर त्रुटि", false); if (!silent) statusMsg("रिस्टोर त्रुटि: " + e.message); } } finally { isSyncing = false; }
       }
       function scheduleAutoSync() { if (!googleToken || !el("googleAutoSyncToggle").checked || hasDriveConflict) return; clearTimeout(autoSyncTimer); setSyncStatus("अटो सिंक पर्खिँदै...", false); autoSyncTimer = setTimeout(() => googleDrivePush(true, false), 1200); }
       function initGoogleAuth() {
@@ -911,31 +853,13 @@
             if (resp && resp.access_token) {
               googleToken = resp.access_token; updateGoogleUI(null); await fetchGoogleProfile();
               try {
-                const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData();
-                const localUpdatedAt = Number(store.updatedAt) || 0;
+                const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData(), localUpdatedAt = Number(store.updatedAt) || 0;
                 if (file && remoteStore && localUpdatedAt > remoteUpdatedAt + 1000) {
-                  hasDriveConflict = true;
-                  setSyncStatus("Conflict: Local vs Drive", true);
-                  openWarningModal({
-                    title: "Drive Conflict भेटियो",
-                    main: `Local डेटा (<strong>${fmtTs(localUpdatedAt)}</strong>) Drive को ब्याकअप (<strong>${fmtTs(remoteUpdatedAt)}</strong>) भन्दा नयाँ छ।`,
-                    sub: "तपाईँ Local डेटा Drive मा सेभ गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?",
-                    confirmText: "Local → Drive सेभ गर्नुहोस्",
-                    cancelText: "Drive बाट रिस्टोर गर्नुहोस्",
-                    showCancel: true,
-                    tone: "amber",
-                    onConfirm: () => googleDrivePush(false, true)
-                  });
-                  el("warnCancelBtn").onclick = () => { closeWarningModal(); applyRemoteStore(remoteStore, remoteUpdatedAt, false); };
-                } else {
-                  await googleDrivePull(true, true);
-                  if (el("googleAutoSyncToggle").checked) await googleDrivePush(true, false);
-                }
-              } catch (_) {
-                if (el("googleAutoSyncToggle").checked) await googleDrivePush(true, false);
-              }
-            }
-            else setSyncStatus("लगिन रद्द भयो", false);
+                  hasDriveConflict = true; setSyncStatus("Conflict: Local vs Drive", true);
+                  openWarningModal({ title: "Drive Conflict भेटियो", main: `Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) Drive को ब्याकअप (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "तपाईँ Local डेटा Drive मा सेभ गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "Local → Drive सेभ गर्नुहोस्", cancelText: "Drive बाट रिस्टोर गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => googleDrivePush(false, true), onCancel: () => applyRemoteStore(remoteStore, remoteUpdatedAt, false) });
+                } else { await googleDrivePull(true, true); if (el("googleAutoSyncToggle").checked) await googleDrivePush(true, false); }
+              } catch (_) { if (googleToken && el("googleAutoSyncToggle").checked) await googleDrivePush(true, false); }
+            } else setSyncStatus("लगिन रद्द भयो", false);
           }
         });
       }
@@ -947,7 +871,7 @@
       el("googleAutoSyncToggle").checked = localStorage.getItem(AUTO_SYNC_KEY) !== "0";
       el("googleAutoSyncToggle").onchange = () => { localStorage.setItem(AUTO_SYNC_KEY, el("googleAutoSyncToggle").checked ? "1" : "0"); if (el("googleAutoSyncToggle").checked) scheduleAutoSync(); };
       window.addEventListener("online", () => { if (googleToken && el("googleAutoSyncToggle").checked && !hasDriveConflict) googleDrivePush(true, false); });
-
+      window.addEventListener("beforeunload", e => { if (isCreateFormOpen || isEditDirty) { e.preventDefault(); e.returnValue = ""; } });
       const saveStore = () => { try { store.updatedAt = Date.now(); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(store)); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} scheduleAutoSync(); };
 
       function buildOverdueSchedule(buckets, payVal, penRate) {
@@ -960,7 +884,6 @@
         return schedule;
       }
 
-      // १. ब्याज क्यालकुलेटर पपअप (LOCKED)
       let scBsOffset = { start: 0, end: 0, due: 0, intEnd: 0 }, scDueManualOverride = false;
       function initCalcPickers() {
         const yearOpts = Object.keys(BS_CAL).sort().map(y => `<option value="${y}">${toNe(y)} साल</option>`).join("");
@@ -971,11 +894,7 @@
       function syncScEndBsFromAd(adStr) { const bs = adToBS(adStr); if (!bs) return; if (el("scEndBsYear").querySelector(`option[value="${bs.year}"]`)) el("scEndBsYear").value = String(bs.year); el("scEndBsMonth").value = String(bs.month); el("scEndBsDay").value = String(bs.day); }
       function syncScEndAdFromBs() { const y = Number(el("scEndBsYear").value || 2083), m = Number(el("scEndBsMonth").value || 9), maxD = (BS_CAL[y] && BS_CAL[y][m-1]) || 30, d = Math.min(Number(el("scEndBsDay").value || 1), maxD); el("scEndBsDay").value = String(d); el("scInterestEndDate").value = bsToAD({ year: y, month: m, day: d }); }
       ["scEndBsYear", "scEndBsMonth", "scEndBsDay"].forEach(id => el(id).addEventListener("change", () => { syncScEndAdFromBs(); updateSimpleCalc(); }));
-      function populateCalcMembers() {
-        const prev = el("scMemberSelect").value;
-        el("scMemberSelect").innerHTML = `<option value="">-- सदस्य छान्नुहोस् (वा 0 बाट टाइप गर्नुहोस्) --</option>` + Object.values(store.members).map(m => `<option value="${m.id}">#${m.id} — ${m.name} (लिएको: ${fmt(m.state.initialPrincipal || 0)} | बाँकी: ${fmt(m.state.remaining || 0)})</option>`).join("");
-        if (prev && store.members[prev]) el("scMemberSelect").value = prev;
-      }
+      function populateCalcMembers() { const prev = el("scMemberSelect").value; el("scMemberSelect").innerHTML = `<option value="">-- सदस्य छान्नुहोस् (वा 0 बाट टाइप गर्नुहोस्) --</option>` + Object.values(store.members).map(m => `<option value="${esc(m.id)}">#${esc(m.id)} — ${esc(m.name)} (लिएको: ${fmt(m.state.initialPrincipal || 0)} | बाँकी: ${fmt(m.state.remaining || 0)})</option>`).join(""); if (prev && store.members[prev]) el("scMemberSelect").value = prev; }
       function zeroSimpleCalc() { scBsOffset = { start: 0, end: 0, due: 0, intEnd: 0 }; scDueManualOverride = false; el("scMemberSelect").value = ""; ["scInitialPrincipal","scRemainingPrincipal","scRate","scPenRate","scDaysOverride","scDueAmount"].forEach(id => el(id).value = 0); ["scStartDate","scEndDate","scDueDate","scInterestEndDate"].forEach(id => el(id).value = ""); el("scInterestMode").value = "pay_date"; updateSimpleCalc(); }
       function getAutoDueForCalc(selMem, remP, dDate, eDate) {
         const target = selMem ? Math.round(selMem.state.quarterTarget || 0) : 0;
@@ -1079,37 +998,33 @@
         const rate = state.annualRate || 0, penRate = state.penaltyRate || 0;
         const startRef = el("baseDate").value || state.lastDate, payVal = el("payDate").value, dueStr = el("dueDate").value || state.nextDueDate;
         const target = Math.round(state.quarterTarget || 0);
-        const sPay = parseUTC(payVal), sDue = parseUTC(dueStr), isEarly = sPay !== null && sDue !== null && sPay < sDue, earlyDays = isEarly ? daysBetween(payVal, dueStr) : 0;
+        const sBase = parseUTC(startRef), sPay = parseUTC(payVal), sDue = parseUTC(dueStr), isEarly = sPay !== null && sDue !== null && sPay < sDue, earlyDays = isEarly ? daysBetween(payVal, dueStr) : 0;
+        const isBeforeBase = sBase !== null && sPay !== null && sPay < sBase, warnEl = el("payDateWarnNote");
+        if (isBeforeBase) { warnEl.textContent = `चेतावनी: भुक्तानी मिति (${fmtBS(payVal, 0, false)}) सुरु/अघिल्लो ब्याज मिति (${fmtBS(startRef, 0, false)}) भन्दा अगाडिको छ।`; warnEl.classList.add("show"); } else { warnEl.textContent = ""; warnEl.classList.remove("show"); }
         el("baseDateBs").textContent = fmtBS(startRef, state.lastDateBsOffset, true); el("payDateBs").textContent = fmtBS(payVal, state.payBsOffset, true); el("dueDateBs").textContent = fmtBS(dueStr, state.nextDueBsOffset, true); el("interestEndDateBs").textContent = fmtBS(el("interestEndDate").value, state.endBsOffset, true);
-
         const rawBuckets = normalizeBuckets(state.dueBuckets, state.remaining, dueStr, target);
         const shiftedBuckets = rawBuckets.map((b, i) => (i === 0 && rawBuckets.length === 1 && dueStr && dueStr !== state.nextDueDate) ? { dueDate: dueStr, amount: b.amount } : b);
         const effectiveBuckets = getEffectiveBucketsWithPassed(shiftedBuckets, payVal, state.remaining, target);
         const schedule = buildOverdueSchedule(effectiveBuckets, payVal, penRate);
         const rawPen = schedule.reduce((s, x) => s + x.penalty, 0), maxLateDays = schedule.reduce((m, x) => Math.max(m, x.days), 0), totalDueP = Math.min(state.remaining, effectiveBuckets.reduce((s, b) => s + b.amount, 0));
-
         el("waivePenaltyBox").style.display = rawPen > 0 ? "block" : "none";
         const isWaived = rawPen > 0 && el("penaltyModeSelect").value === "waive", pen = isWaived ? 0 : rawPen;
         el("earlyCycleBox").style.display = isEarly ? "block" : "none";
         const mode = isEarly ? el("interestModeSelect").value : "pay_date";
         el("customInterestEndWrap").classList.toggle("show", isEarly && mode === "custom_date");
         const endDate = mode === "due_date" ? dueStr : (mode === "custom_date" ? (el("interestEndDate").value || payVal) : payVal);
-
         const daysToPay = daysBetween(startRef, payVal), intToPay = Math.round((state.remaining * rate / 365) * daysToPay);
         const prinInput = autoFill ? totalDueP : Math.min(state.remaining, Math.max(0, Math.round(+el("principalInput").value || 0)));
         const remAfterPay = Math.max(0, state.remaining - prinInput);
         const postDays = (isEarly && mode !== "pay_date") ? daysBetween(payVal, endDate) : 0, postInt = postDays ? Math.round((remAfterPay * rate / 365) * postDays) : 0;
         const totalInt = intToPay + postInt, totalDays = daysToPay + postDays;
-
         const rateNe = toNe(cleanRate(rate * 100)), penRateNe = toNe(cleanRate(penRate * 100));
         el("calcPayInterestFormula").innerHTML = `साँवा ${fmt(state.remaining)} × ${rateNe}% × ${toNe(daysToPay)} दिन ÷ ३६५ = ${fmt(intToPay)}<div class="live-range-sub">अवधि: ${fmtRange(startRef, payVal, 0, 0)}</div>`;
-        if (isEarly) { el("earlyDaysDetail").textContent = `अग्रिम भुक्तानी: भाका मिति (${fmtBS(dueStr, 0, false)}) भन्दा ${toNe(earlyDays)} दिन अगाडि${postDays > 0 ? ` | ${fmtRange(payVal, endDate, 0, 0)} (${toNe(postDays)} दिन) ब्याज जोडिएको` : ""}।`; el("earlyBanner").textContent = `अग्रिम भुक्तानी: ${toNe(earlyDays)} दिन अगाडि (भाका: ${fmtBS(dueStr, 0, false)})`; }
-        else { el("earlyDaysDetail").textContent = ""; el("earlyBanner").textContent = "अग्रिम भुक्तानी मोड"; }
+        if (isEarly) { el("earlyDaysDetail").textContent = `अग्रिम भुक्तानी: भाका मिति (${fmtBS(dueStr, 0, false)}) भन्दा ${toNe(earlyDays)} दिन अगाडि${postDays > 0 ? ` | ${fmtRange(payVal, endDate, 0, 0)} (${toNe(postDays)} दिन) ब्याज जोडिएको` : ""}।`; el("earlyBanner").textContent = `अग्रिम भुक्तानी: ${toNe(earlyDays)} दिन अगाडि (भाका: ${fmtBS(dueStr, 0, false)})`; } else { el("earlyDaysDetail").textContent = ""; el("earlyBanner").textContent = "अग्रिम भुक्तानी मोड"; }
         el("calcPayDays").textContent = daysToPay; el("calcInterestToPay").textContent = fmt(intToPay);
         el("postPayInterestBlock").style.display = postDays ? "block" : "none"; el("calcPostDays").textContent = postDays; el("calcPostInterest").textContent = fmt(postInt);
         el("calcPostInterestFormula").innerHTML = postDays ? `घटेपछिको बाँकी साँवा ${fmt(remAfterPay)} × ${rateNe}% × ${toNe(postDays)} दिन ÷ ३६५ = ${fmt(postInt)}<div class="live-range-sub">अवधि: ${fmtRange(payVal, endDate, 0, 0)}</div>` : "";
         el("calcDays").textContent = totalDays + " दिन"; el("calcInterest").textContent = fmt(totalInt);
-
         const bd = el("livePenBreakdown");
         if (schedule.length) {
           el("livePenTitle").textContent = schedule.length > 1 ? `हर्जाना (${toNe(schedule.length)} किस्ता कटेको)` : `हर्जाना / जरिवाना (${toNe(schedule[0].days)} दिन)`;
@@ -1118,7 +1033,6 @@
           bd.classList.add("show"); el("currentPenaltyMeta").textContent = `हर्जाना दर ${penRateNe}%${isWaived ? " (छुट गरिएको)" : ""}`;
         } else { el("livePenTitle").textContent = "हर्जाना / जरिवाना (0 दिन)"; el("liveInstLabel").textContent = "किस्ता साँवा"; bd.innerHTML = ""; bd.classList.remove("show"); el("currentPenaltyMeta").textContent = "0 days"; }
         el("calcCurrentPenalty").textContent = fmt(pen); el("calcQuarterDue").textContent = fmt(totalDueP);
-
         const anchorDue = effectiveBuckets.length ? effectiveBuckets[effectiveBuckets.length - 1].dueDate : dueStr;
         const { nextDue, updatedBuckets } = applyPaymentToBucketsAndDue(effectiveBuckets, prinInput, remAfterPay, target, anchorDue, payVal);
         const nextTotalDue = remAfterPay <= 0 ? 0 : updatedBuckets.reduce((s, b) => s + b.amount, 0);
@@ -1129,76 +1043,48 @@
         el("liveBox").classList.toggle("overdue", pen > 0); el("liveBox").classList.toggle("early", pen === 0 && isEarly);
         if (autoFill) { el("principalInput").value = totalDueP; el("interestInput").value = totalInt + pen; }
         el("totalEntryDisplay").textContent = fmt((+el("principalInput").value || 0) + (+el("interestInput").value || 0));
-        return { totalDays, lateDays: maxLateDays, totalInt, pen, nextDue, updatedBuckets, nextTotalDue };
+        return { totalDays, lateDays: maxLateDays, totalInt, pen, nextDue, updatedBuckets, nextTotalDue, isBeforeBase };
       }
 
       function updateSelectionUI() { el("optSelectedPdf").textContent = `छानेको नेपाली PDF सेयर (${toNe(selected.size)})`; el("toggleSelectAllBtn").textContent = (state.payments.length > 0 && selected.size === state.payments.length) ? "सबै हटाउनुहोस्" : "सबै छान्नुहोस्"; }
-
       function dataUrlToUint8Array(dataUrl) { const base64 = dataUrl.split(",")[1] || "", bin = atob(base64), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return arr; }
-
-      async function ensureDevanagariFontsReady() {
-        try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
-      }
-
+      async function ensureDevanagariFontsReady() { try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {} }
       async function buildNepaliPdfBlob(rows, receiptNoText) {
         await ensureDevanagariFontsReady();
-        const cur = store.members[store.activeId];
-        const pageW = 2480, pageH = 3508, marginX = 110, contentW = pageW - marginX * 2, rowsPerPage = 26;
-        const chunks = [];
+        const cur = store.members[store.activeId], pageW = 2480, pageH = 3508, marginX = 110, contentW = pageW - marginX * 2, rowsPerPage = 26, chunks = [];
         for (let i = 0; i < Math.max(1, rows.length); i += rowsPerPage) chunks.push(rows.slice(i, i + rowsPerPage));
-
         const pagesData = chunks.map((chunk, pIdx) => {
-          const canvas = document.createElement("canvas");
-          canvas.width = pageW; canvas.height = pageH;
-          const ctx = canvas.getContext("2d");
-          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+          const canvas = document.createElement("canvas"); canvas.width = pageW; canvas.height = pageH;
+          const ctx = canvas.getContext("2d"); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
           ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, pageW, pageH);
-
           ctx.fillStyle = "#0f52ba"; ctx.fillRect(0, 0, pageW, 220);
-          ctx.fillStyle = "#ffffff"; ctx.font = `bold 74px ${PDF_FONT_STACK}`;
-          ctx.fillText("भुक्तानी रसिद", marginX, 118);
+          ctx.fillStyle = "#ffffff"; ctx.font = `bold 74px ${PDF_FONT_STACK}`; ctx.fillText("भुक्तानी रसिद", marginX, 118);
           ctx.font = `600 44px ${PDF_FONT_STACK}`;
-          const subReceipt = chunks.length > 1 ? `${receiptNoText} | पृष्ठ ${toNe(pIdx + 1)} / ${toNe(chunks.length)}` : receiptNoText;
-          ctx.fillText(subReceipt, marginX, 184);
-
-          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4;
-          ctx.fillRect(marginX, 268, contentW, 240); ctx.strokeRect(marginX, 268, contentW, 240);
+          ctx.fillText(chunks.length > 1 ? `${receiptNoText} | पृष्ठ ${toNe(pIdx + 1)} / ${toNe(chunks.length)}` : receiptNoText, marginX, 184);
+          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4; ctx.fillRect(marginX, 268, contentW, 240); ctx.strokeRect(marginX, 268, contentW, 240);
           ctx.fillStyle = "#0f172a"; ctx.font = `bold 46px ${PDF_FONT_STACK}`;
-          ctx.fillText(`सदस्य: #${cur.id} — ${cur.name}`, marginX + 42, 348);
-          ctx.fillText(`हाल बाँकी साँवा: ${fmt(state.remaining)}`, marginX + 1260, 348);
+          ctx.fillText(`सदस्य: #${cur.id} — ${cur.name}`, marginX + 42, 348); ctx.fillText(`हाल बाँकी साँवा: ${fmt(state.remaining)}`, marginX + 1260, 348);
           ctx.font = `600 42px ${PDF_FONT_STACK}`;
-          ctx.fillText(`लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`, marginX + 42, 428);
-          ctx.fillText(`कुल तिरेको: ${fmt(state.totalPaid)}`, marginX + 1260, 428);
+          ctx.fillText(`लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`, marginX + 42, 428); ctx.fillText(`कुल तिरेको: ${fmt(state.totalPaid)}`, marginX + 1260, 428);
           ctx.fillStyle = "#0f766e"; ctx.fillText(`आगामी भाका: ${fmtBoth(state.nextDueDate, 0, false)}`, marginX + 42, 488);
-
-          const cols = [
-            { label: "क्र.सं.", w: 145 }, { label: "मिति (AD / BS)", w: 560 }, { label: "ब्याज दिन", w: 205 },
-            { label: "जरिवाना", w: 205 }, { label: "साँवा", w: 275 }, { label: "ब्याज", w: 245 },
-            { label: "हर्जाना", w: 225 }, { label: "जम्मा", w: 295 }, { label: "बाँकी साँवा", w: 310 }
-          ];
+          const cols = [{ label: "क्र.सं.", w: 145 }, { label: "मिति (AD / BS)", w: 560 }, { label: "ब्याज दिन", w: 205 }, { label: "जरिवाना", w: 205 }, { label: "साँवा", w: 275 }, { label: "ब्याज", w: 245 }, { label: "हर्जाना", w: 225 }, { label: "जम्मा", w: 295 }, { label: "बाँकी साँवा", w: 310 }];
           let y = 558; const rowH = 96;
-          ctx.fillStyle = "#eff6ff"; ctx.fillRect(marginX, y, contentW, rowH);
-          ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 3; ctx.strokeRect(marginX, y, contentW, rowH);
+          ctx.fillStyle = "#eff6ff"; ctx.fillRect(marginX, y, contentW, rowH); ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 3; ctx.strokeRect(marginX, y, contentW, rowH);
           let x = marginX; ctx.fillStyle = "#0f172a"; ctx.font = `bold 36px ${PDF_FONT_STACK}`;
           cols.forEach(c => { ctx.fillText(c.label, x + 16, y + 62); x += c.w; });
-          y += rowH;
-
-          ctx.font = `34px ${PDF_FONT_STACK}`;
+          y += rowH; ctx.font = `34px ${PDF_FONT_STACK}`;
           chunk.forEach((p, idx) => {
             const globalIdx = pIdx * rowsPerPage + idx + 1;
             if (idx % 2 === 1) { ctx.fillStyle = "#f8fafc"; ctx.fillRect(marginX, y, contentW, rowH); }
             ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.strokeRect(marginX, y, contentW, rowH);
             const vals = [toNe(globalIdx), fmtBoth(p.date, 0, false), `${toNe(p.days || 0)} दि`, `${toNe(p.lateDays || 0)} दि`, fmt(p.principal), fmt(p.interest), fmt(p.penalty), fmt(p.paid), fmt(p.remaining)];
-            let cx = marginX;
-            vals.forEach((v, ci) => { ctx.fillStyle = ci === 7 ? "#0f52ba" : (ci === 6 && (p.penalty || 0) > 0 ? "#b91c1c" : "#111827"); ctx.fillText(String(v), cx + 16, y + 62); cx += cols[ci].w; });
+            let cx = marginX; vals.forEach((v, ci) => { ctx.fillStyle = ci === 7 ? "#0f52ba" : (ci === 6 && (p.penalty || 0) > 0 ? "#b91c1c" : "#111827"); ctx.fillText(String(v), cx + 16, y + 62); cx += cols[ci].w; });
             y += rowH;
           });
           if (!rows.length) { ctx.fillStyle = "#64748b"; ctx.font = `42px ${PDF_FONT_STACK}`; ctx.fillText("कुनै भुक्तानी विवरण भेटिएन।", marginX + 36, y + 72); }
           return { bytes: dataUrlToUint8Array(canvas.toDataURL("image/jpeg", 0.97)), width: pageW, height: pageH };
         });
-
-        const encoder = new TextEncoder(), parts = [], offsets = [0];
-        let byteLen = 0;
+        const encoder = new TextEncoder(), parts = [], offsets = [0]; let byteLen = 0;
         const pushStr = s => { const b = encoder.encode(s); parts.push(b); byteLen += b.length; };
         const pushBytes = b => { parts.push(b); byteLen += b.length; };
         pushStr("%PDF-1.4\n");
@@ -1219,41 +1105,20 @@
         pushStr(`trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
         return new Blob(parts, { type: "application/pdf" });
       }
-
-      function getReceiptNoText(rows, singleIndex) {
-        if (typeof singleIndex === "number") return `रसिद नं. #${toNe(singleIndex + 1)}`;
-        if (rows.length === 1) { const idx = state.payments.indexOf(rows[0]); return `रसिद नं. #${toNe(idx >= 0 ? idx + 1 : 1)}`; }
-        return `रसिद नं. #${toNe(1)}–${toNe(rows.length)}`;
-      }
-
+      function getReceiptNoText(rows, singleIndex) { if (typeof singleIndex === "number") return `रसिद नं. #${toNe(singleIndex + 1)}`; if (rows.length === 1) { const idx = state.payments.indexOf(rows[0]); return `रसिद नं. #${toNe(idx >= 0 ? idx + 1 : 1)}`; } return `रसिद नं. #${toNe(1)}–${toNe(rows.length)}`; }
       async function shareOrDownloadNepaliPdf(rows, receiptNoText, forceDownload) {
         if (!rows.length) return openWarningModal({ title: "चेतावनी: रेकर्ड छानिएको छैन", main: "नेपाली PDF बनाउन कम्तीमा १ भुक्तानी रेकर्ड छान्नुहोस्।", sub: "तालिकाको चेकबक्समा टिक लगाएर वा 'पूरा नेपाली PDF' छान्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
         const cur = store.members[store.activeId], fileName = `rasid_${cur.id}_${rows.length === 1 ? (rows[0].date || "rasid") : "bibaran"}.pdf`;
         const blob = await buildNepaliPdfBlob(rows, receiptNoText), file = new File([blob], fileName, { type: "application/pdf" });
-        if (!forceDownload && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          try { await navigator.share({ files: [file], title: `भुक्तानी रसिद — ${cur.name}` }); statusMsg("नेपाली PDF सेयर भयो।"); return; } catch (e) { if (e && e.name === "AbortError") return; }
-        }
+        if (!forceDownload && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) { try { await navigator.share({ files: [file], title: `भुक्तानी रसिद — ${cur.name}` }); statusMsg("नेपाली PDF सेयर भयो।"); return; } catch (e) { if (e && e.name === "AbortError") return; } }
         downloadFile(blob, fileName); statusMsg("नेपाली PDF डाउनलोड भयो।");
       }
-
       async function printNepaliReport(rows, receiptNoText) {
         if (!rows.length) return openWarningModal({ title: "चेतावनी: विवरण खाली छ", main: "प्रिन्ट गर्न कम्तीमा १ भुक्तानी रेकर्ड चाहिन्छ।", sub: "भुक्तानी विवरणमा रेकर्ड भएपछि मात्र प्रिन्ट गर्न सकिन्छ।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-        await ensureDevanagariFontsReady();
-        const cur = store.members[store.activeId];
-        el("printReportArea").innerHTML = `
-          <div class="print-head"><h2>भुक्तानी रसिद</h2><div>${receiptNoText}</div></div>
-          <div class="print-meta">
-            <div><strong>सदस्य:</strong> #${cur.id} — ${cur.name}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(state.remaining)}</div>
-            <div><strong>लिएको साँवा:</strong> ${fmt(state.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(state.totalPaid)}</div>
-            <div><strong>आगामी भाका:</strong> ${fmtBoth(state.nextDueDate, 0, false)}</div>
-          </div>
-          <table class="print-table">
-            <thead><tr><th>क्र.सं.</th><th>मिति (AD / BS)</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead>
-            <tbody>${rows.map((p, i) => `<tr><td>${toNe(i + 1)}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}</tbody>
-          </table>`;
+        await ensureDevanagariFontsReady(); const cur = store.members[store.activeId];
+        el("printReportArea").innerHTML = `<div class="print-head"><h2>भुक्तानी रसिद</h2><div>${esc(receiptNoText)}</div></div><div class="print-meta"><div><strong>सदस्य:</strong> #${esc(cur.id)} — ${esc(cur.name)}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(state.remaining)}</div><div><strong>लिएको साँवा:</strong> ${fmt(state.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(state.totalPaid)}</div><div><strong>आगामी भाका:</strong> ${fmtBoth(state.nextDueDate, 0, false)}</div></div><table class="print-table"><thead><tr><th>क्र.सं.</th><th>मिति (AD / BS)</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead><tbody>${rows.map((p, i) => `<tr><td>${toNe(i + 1)}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}</tbody></table>`;
         window.print();
       }
-
       function downloadFile(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
       function runHistoryAction(act) {
         const cur = store.members[store.activeId];
@@ -1261,14 +1126,11 @@
         else if (act === "all_pdf") shareOrDownloadNepaliPdf(state.payments, getReceiptNoText(state.payments), false);
         else if (act === "download_pdf") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; shareOrDownloadNepaliPdf(rows, getReceiptNoText(rows), true); }
         else if (act === "print_nepali") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; printNepaliReport(rows, getReceiptNoText(rows)); }
-        else if (act === "csv") {
-          const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments;
-          if (!rows.length) return openWarningModal({ title: "चेतावनी: विवरण खाली छ", main: "CSV डाउनलोड गर्न भुक्तानी विवरणमा रेकर्ड हुनुपर्छ।", sub: "कम्तीमा १ भुक्तानी सेभ भएपछि मात्र CSV एक्सपोर्ट गर्न सकिन्छ।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-          const lines = [["Date_AD","Date_BS","Interest_Days","Late_Days","Principal","Interest","Penalty","Total_Paid","Remaining"].join(",")].concat(rows.map(p => [p.date||"",fmtBS(p.date,0,false),p.days||0,p.lateDays||0,Math.round(p.principal||0),Math.round(p.interest||0),Math.round(p.penalty||0),Math.round(p.paid||0),Math.round(p.remaining||0)].map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")));
-          downloadFile(new Blob(["\uFEFF"+lines.join("\n")], { type: "text/csv;charset=utf-8;" }), `loan_${cur.id}_payments.csv`);
-        } else if (act === "json") downloadFile(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store }, null, 2)], { type: "application/json" }), `loan_backup_${new Date().toISOString().slice(0,10)}.json`);
+        else if (act === "csv") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; if (!rows.length) return openWarningModal({ title: "चेतावनी: विवरण खाली छ", main: "CSV डाउनलोड गर्न भुक्तानी विवरणमा रेकर्ड हुनुपर्छ।", sub: "कम्तीमा १ भुक्तानी सेभ भएपछि मात्र CSV एक्सपोर्ट गर्न सकिन्छ।", confirmText: "ठिक छ", showCancel: false, tone: "amber" }); const lines = [["Date_AD","Date_BS","Interest_Days","Late_Days","Principal","Interest","Penalty","Total_Paid","Remaining"].join(",")].concat(rows.map(p => [p.date||"",fmtBS(p.date,0,false),p.days||0,p.lateDays||0,Math.round(p.principal||0),Math.round(p.interest||0),Math.round(p.penalty||0),Math.round(p.paid||0),Math.round(p.remaining||0)].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","))); downloadFile(new Blob(["\uFEFF"+lines.join("\n")], { type: "text/csv;charset=utf-8;" }), `loan_${cur.id}_payments.csv`); }
+        else if (act === "json") downloadFile(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store }, null, 2)], { type: "application/json" }), `loan_backup_${new Date().toISOString().slice(0,10)}.json`);
         else if (act === "import_json") { el("importJsonInput").value = ""; el("importJsonInput").click(); }
         else if (act === "undo") el("undoBtn").click();
+        else if (act === "redo") el("redoBtn").click();
       }
 
       function setPaymentDetailFullscreen(open) { const drawer = el("paymentDetailDrawer"); drawer.classList.toggle("open", open); drawer.classList.toggle("fullscreen", open); document.body.classList.toggle("payment-detail-fullscreen", open); }
@@ -1299,70 +1161,66 @@
       el("printReceiptBtn").onclick = () => { if (activeDetailIndex !== null && state.payments[activeDetailIndex]) { const p = state.payments[activeDetailIndex]; printNepaliReport([p], getReceiptNoText([p], activeDetailIndex)); } };
 
       function rebuildStateFromPayments(baseState, paymentsChronological) {
-        const startAnchor = baseState.startDate || baseState.lastDate || "";
-        const dueAnchor = baseState.initialDueDate || baseState.nextDueDate || "";
+        const startAnchor = baseState.startDate || baseState.lastDate || "", dueAnchor = baseState.initialDueDate || baseState.nextDueDate || "";
         const rebuilt = createState({ principal: baseState.initialPrincipal, remaining: baseState.initialPrincipal, tenureYears: baseState.tenureYears, quarterTarget: baseState.quarterTarget, annualRate: baseState.annualRate, penaltyRate: baseState.penaltyRate, startDate: startAnchor, dueDate: dueAnchor });
         rebuilt.initialPrincipal = baseState.initialPrincipal; rebuilt.totalPaid = 0; rebuilt.totalPrincipalPaid = 0; rebuilt.totalInterestPaid = 0; rebuilt.totalPenaltyPaid = 0;
         rebuilt.remaining = baseState.initialPrincipal; rebuilt.lastDate = startAnchor; rebuilt.nextDueDate = dueAnchor;
         rebuilt.dueBuckets = normalizeBuckets([], rebuilt.remaining, rebuilt.nextDueDate, rebuilt.quarterTarget); rebuilt.currentDue = rebuilt.dueBuckets.reduce((s, b) => s + b.amount, 0); rebuilt.payments = [];
         for (const p of paymentsChronological) {
           const prin = Math.min(rebuilt.remaining, Math.max(0, Math.round(p.principal || 0))), interest = Math.max(0, Math.round(p.interest || 0)), penalty = Math.max(0, Math.round(p.penalty || 0)), paid = prin + interest + penalty;
-          const effFrom = p.effectiveFromDate || "";
-          const prevLast = rebuilt.lastDate;
-          const prevDue = rebuilt.nextDueDate;
+          const effFrom = p.effectiveFromDate || "", prevLast = rebuilt.lastDate, prevDue = rebuilt.nextDueDate;
           rebuilt.remaining = Math.max(0, rebuilt.remaining - prin); rebuilt.totalPaid += paid; rebuilt.totalPrincipalPaid += prin; rebuilt.totalInterestPaid += interest; rebuilt.totalPenaltyPaid += penalty; rebuilt.lastDate = p.date || rebuilt.lastDate;
           const anchorForBucket = (effFrom && p.date && (parseUTC(p.date) || 0) >= (parseUTC(effFrom) || 0) && p.effectiveDueDate) ? p.effectiveDueDate : prevDue;
           const applied = applyPaymentToBucketsAndDue(rebuilt.dueBuckets, prin, rebuilt.remaining, rebuilt.quarterTarget, anchorForBucket, p.date);
           rebuilt.dueBuckets = rebuilt.remaining <= 0 ? [] : applied.updatedBuckets; rebuilt.nextDueDate = rebuilt.remaining <= 0 ? (p.date || prevDue) : applied.nextDue;
           rebuilt.currentDue = rebuilt.remaining <= 0 ? 0 : rebuilt.dueBuckets.reduce((s, b) => s + b.amount, 0);
           const calcDays = (effFrom && p.date && (parseUTC(p.date) || 0) >= (parseUTC(effFrom) || 0) && p.effectiveStartDate) ? daysBetween(p.effectiveStartDate, p.date) : (Number.isFinite(+p.days) ? +p.days : daysBetween(prevLast, p.date));
-          rebuilt.payments.unshift({
-            date: p.date, days: calcDays, lateDays: p.lateDays || 0, principal: prin, interest, penalty, paid, remaining: rebuilt.remaining,
-            effectiveFromDate: effFrom, effectiveStartDate: p.effectiveStartDate || "", effectiveDueDate: p.effectiveDueDate || ""
-          });
+          rebuilt.payments.unshift({ date: p.date, days: calcDays, lateDays: p.lateDays || 0, principal: prin, interest, penalty, paid, remaining: rebuilt.remaining, effectiveFromDate: effFrom, effectiveStartDate: p.effectiveStartDate || "", effectiveDueDate: p.effectiveDueDate || "" });
         }
         return rebuilt;
       }
 
       el("closePaymentDetailBtn").onclick = () => { activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; el("paymentEditPanel").classList.remove("open"); setPaymentDetailFullscreen(false); };
-      el("editPaymentRowBtn").onclick = () => { if (activeDetailIndex !== 0 || !state.payments[0]) return; const cur = store.members[store.activeId], p = state.payments[0]; editingPaymentIndex = 0; editPayInterestManual = false; el("paymentPrevSnapshot").innerHTML = `<strong>अघिल्लो भुक्तानी (#${cur.id} — ${cur.name}):</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`; el("editPayDateInput").value = p.date || ""; el("editPayPrincipalInput").value = Math.round(p.principal || 0); el("editPayInterestInput").value = Math.round((p.interest || 0) + (p.penalty || 0)); computeAutoEditPaymentCalc(p.date || "", false); el("paymentEditPanel").classList.add("open"); };
+      el("editPaymentRowBtn").onclick = () => { if (activeDetailIndex !== 0 || !state.payments[0]) return; const cur = store.members[store.activeId], p = state.payments[0]; editingPaymentIndex = 0; editPayInterestManual = false; el("paymentPrevSnapshot").innerHTML = `<strong>अघिल्लो भुक्तानी (#${esc(cur.id)} — ${esc(cur.name)}):</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`; el("editPayDateInput").value = p.date || ""; el("editPayPrincipalInput").value = Math.round(p.principal || 0); el("editPayInterestInput").value = Math.round((p.interest || 0) + (p.penalty || 0)); computeAutoEditPaymentCalc(p.date || "", false); el("paymentEditPanel").classList.add("open"); };
       el("editPayDateInput").addEventListener("change", () => { if (editingPaymentIndex === 0) { editPayInterestManual = false; computeAutoEditPaymentCalc(el("editPayDateInput").value, true); } });
       el("editPayPrincipalInput").addEventListener("input", syncEditPaymentPreview);
       el("editPayInterestInput").addEventListener("input", () => { if (editingPaymentIndex === 0) { editPayInterestManual = true; updateEditPaymentModeBadge(); syncEditPaymentPreview(); } });
       el("cancelEditedPaymentBtn").onclick = () => { editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; el("paymentEditPanel").classList.remove("open"); };
       el("saveEditedPaymentBtn").onclick = () => {
         if (editingPaymentIndex !== 0 || !state.payments.length) return;
-        const oldP = state.payments[0], newDate = el("editPayDateInput").value || oldP.date, newPrin = Math.min(state.initialPrincipal || state.remaining, Math.max(0, Math.round(+el("editPayPrincipalInput").value || 0))), newIntPen = Math.max(0, Math.round(+el("editPayInterestInput").value || 0));
+        const oldP = state.payments[0], newDate = el("editPayDateInput").value || oldP.date, calcInfo = computeAutoEditPaymentCalc(newDate, false);
+        const maxPrinAllowed = calcInfo ? calcInfo.stateBeforeLatest.remaining : (state.remaining + (oldP.principal || 0));
+        const newPrin = Math.min(maxPrinAllowed, Math.max(0, Math.round(+el("editPayPrincipalInput").value || 0))), newIntPen = Math.max(0, Math.round(+el("editPayInterestInput").value || 0));
         if (newPrin + newIntPen <= 0) return openWarningModal({ title: "चेतावनी: रकम खाली छ", main: "सच्याइएको भुक्तानी रकम ० भन्दा बढी हुनुपर्छ।", sub: "साँवा वा ब्याज/जरिवानामा रकम भरेर फेरि सेभ गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-        const prevChrono = state.payments.slice(1).reverse(), calcInfo = computeAutoEditPaymentCalc(newDate, false), estPen = calcInfo ? calcInfo.estPen : 0, maxLate = calcInfo ? calcInfo.maxLate : 0, intDays = calcInfo ? calcInfo.intDays : 0;
+        const prevChrono = state.payments.slice(1).reverse(), estPen = calcInfo ? calcInfo.estPen : 0, maxLate = calcInfo ? calcInfo.maxLate : 0, intDays = calcInfo ? calcInfo.intDays : 0;
         const penPaid = editPayInterestManual ? Math.min(newIntPen, estPen) : estPen, intPaid = Math.max(0, newIntPen - penPaid);
-        state.undoStack.push(JSON.parse(JSON.stringify(state)));
+        const savedUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
+        pushUndoSnapshot(state); const nextUndo = state.undoStack.slice();
         prevChrono.push({ date: newDate, days: intDays, lateDays: maxLate, principal: newPrin, interest: intPaid, penalty: penPaid, paid: newPrin + newIntPen, remaining: 0, effectiveFromDate: oldP.effectiveFromDate || "", effectiveStartDate: oldP.effectiveStartDate || "", effectiveDueDate: oldP.effectiveDueDate || "" });
-        const rebuilt = rebuildStateFromPayments(state, prevChrono); rebuilt.undoStack = state.undoStack; state = rebuilt; store.members[store.activeId].state = state;
-        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = 0; selected.clear();
-        el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg("पछिल्लो भुक्तानी सच्याइयो र हिसाब अद्यावधिक भयो।");
+        const rebuilt = rebuildStateFromPayments(state, prevChrono); rebuilt.undoStack = nextUndo.length ? nextUndo : savedUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
+        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = 0; selected.clear(); el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg("पछिल्लो भुक्तानी सच्याइयो र हिसाब अद्यावधिक भयो।");
       };
       el("deletePaymentRowBtn").onclick = () => {
-        if (activeDetailIndex !== 0 || !state.payments[0]) return;
-        const p = state.payments[0];
-        openWarningModal({ title: "चेतावनी: भुक्तानी मेटाउने", main: `के तपाईँ <strong>${fmtBoth(p.date, 0, false)}</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "यो भुक्तानी मेटाइएपछि साँवा, ब्याज, हर्जाना र भाका मिति अघिल्लो अवस्थामा स्वतः रि-कम्प्युट हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => { state.undoStack.push(JSON.parse(JSON.stringify(state))); const rebuilt = rebuildStateFromPayments(state, state.payments.slice(1).reverse()); rebuilt.undoStack = state.undoStack; state = rebuilt; store.members[store.activeId].state = state; activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; selected.clear(); saveStore(); render(true); statusMsg("भुक्तानी मेटाइयो र हिसाब अद्यावधिक भयो।"); } });
+        if (activeDetailIndex !== 0 || !state.payments[0]) return; const p = state.payments[0];
+        openWarningModal({ title: "चेतावनी: भुक्तानी मेटाउने", main: `के तपाईँ <strong>${fmtBoth(p.date, 0, false)}</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "यो भुक्तानी मेटाइएपछि साँवा, ब्याज, हर्जाना र भाका मिति अघिल्लो अवस्थामा स्वतः रि-कम्प्युट हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => { pushUndoSnapshot(state); const nextUndo = state.undoStack.slice(); const rebuilt = rebuildStateFromPayments(state, state.payments.slice(1).reverse()); rebuilt.undoStack = nextUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state; activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; selected.clear(); saveStore(); render(true); statusMsg("भुक्तानी मेटाइयो र हिसाब अद्यावधिक भयो।"); } });
       };
 
       function render(autoFill) {
         const ids = Object.keys(store.members);
-        el("memberSelect").innerHTML = ids.map(id => `<option value="${id}" ${id===store.activeId?"selected":""}>#${id} — ${store.members[id].name}</option>`).join("");
-        populateCalcMembers();
-        const cur = store.members[store.activeId];
+        el("memberSelect").innerHTML = ids.map(id => `<option value="${esc(id)}" ${id===store.activeId?"selected":""}>#${esc(id)} — ${esc(store.members[id].name)}</option>`).join("");
+        populateCalcMembers(); const cur = store.members[store.activeId];
         el("memberIdInput").value = cur.id; el("memberNameInput").value = cur.name; el("activeMemberBadge").textContent = `सदस्य: #${cur.id} (${cur.name})`;
         el("remainingPrincipal").textContent = fmt(state.remaining); el("initialPrincipalSub").textContent = `लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`;
         el("totalPaid").textContent = fmt(state.totalPaid); el("totalPrincipalPaid").textContent = fmt(state.totalPrincipalPaid); el("totalInterestPaid").textContent = fmt(state.totalInterestPaid);
         el("totalPenaltyPaidRow").style.display = state.totalPenaltyPaid > 0 ? "flex" : "none"; el("totalPenaltyPaid").textContent = fmt(state.totalPenaltyPaid);
         const buckets = normalizeBuckets(state.dueBuckets, state.remaining, state.nextDueDate, state.quarterTarget), dueTotal = buckets.reduce((s, b) => s + b.amount, 0), currentBucket = buckets.find(b => b.dueDate === state.nextDueDate), regInst = currentBucket ? currentBucket.amount : (buckets[buckets.length - 1]?.amount || 0), oldArrears = Math.max(0, dueTotal - regInst);
         el("currentDueAmount").textContent = fmt(dueTotal); el("dueBreakdownCardRows").style.display = oldArrears > 0 ? "flex" : "none"; el("cardOldArrears").textContent = fmt(oldArrears); el("cardRegularInstallment").textContent = fmt(regInst); el("nextDueDateBoth").textContent = fmtBoth(state.nextDueDate, 0, false);
-        el("baseDate").value = state.lastDate || ""; el("dueDate").value = state.nextDueDate || "";
+        el("baseDate").value = state.lastDate || ""; if (!el("payDate").value) el("payDate").value = todayAD(); el("dueDate").value = state.nextDueDate || "";
         if (state.nextDueDate && !el("interestEndDate").value) el("interestEndDate").value = state.nextDueDate;
         if (el("interestEndDate").value) syncEndBsFromAd(el("interestEndDate").value);
+        if (!Array.isArray(state.redoStack)) state.redoStack = [];
         el("undoBtn").disabled = !state.undoStack.length; el("optUndo").disabled = !state.undoStack.length;
+        el("redoBtn").disabled = !state.redoStack.length; el("optRedo").disabled = !state.redoStack.length;
         el("historyBody").innerHTML = state.payments.map((p, i) => `<tr data-i="${i}" class="${selected.has(i)?"selected-row":""}"><td><input type="checkbox" class="row-check" data-i="${i}" ${selected.has(i)?"checked":""}/></td><td>${fmtBoth(p.date, 0, false)}</td><td>${p.days} d</td><td>${p.lateDays} d</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("");
         renderPaymentDetailDrawer(); updateSelectionUI(); computeLive(Boolean(autoFill));
       }
@@ -1374,7 +1232,6 @@
       el("historyBody").onclick = e => { const chk = e.target.closest(".row-check"), tr = e.target.closest("tr"); if (!tr) return; const idx = Number(chk ? chk.dataset.i : tr.dataset.i); if (chk) { if (selected.has(idx)) selected.delete(idx); else selected.add(idx); render(false); return; } activeDetailIndex = idx; renderPaymentDetailDrawer(); };
       el("importJsonInput").onchange = e => { const file = e.target.files && e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(String(reader.result || "{}")), imported = parsed && parsed.store ? parsed.store : parsed; if (!imported || !imported.members) return openWarningModal({ title: "चेतावनी: अमान्य JSON", main: "छानिएको JSON ब्याकअप फाइल मान्य छैन।", sub: "यो ड्यासबोर्डबाट एक्सपोर्ट गरिएको सही JSON फाइल मात्र इम्पोर्ट गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" }); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(imported)); store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("JSON ब्याकअप सफलतापूर्वक इम्पोर्ट भयो।"); } catch (_) { openWarningModal({ title: "चेतावनी: फाइल पढ्न सकिएन", main: "JSON फाइल खोल्दा वा पढ्दा त्रुटि भयो।", sub: "फाइल नबिग्रिएको सुनिश्चित गरी फेरि प्रयास गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" }); } }; reader.readAsText(file); };
 
-      // ३. सदस्य व्यवस्थापन / एडिट (LOCKED)
       const EDIT_FIELD_IDS = ["editMemId","editMemName","editMemInitial","editMemRemaining","editMemYears","editMemTarget","editMemRate","editMemPenaltyRate","editMemStartDate","editMemDueDate"];
       const EDIT_FIELD_LABELS = { editMemId:"सदस्य नम्बर", editMemName:"पूरा नाम", editMemInitial:"लिएको कुल साँवा", editMemRemaining:"बाँकी साँवा", editMemYears:"अवधि (वर्ष)", editMemTarget:"त्रैमासिक किस्ता", editMemRate:"ब्याज दर (%)", editMemPenaltyRate:"हर्जाना दर (%)", editMemStartDate:"सुरु मिति", editMemDueDate:"आगामी ड्यू मिति" };
       function formatEditFieldDisplay(id, val, bsOff) { if (id === "editMemInitial" || id === "editMemRemaining" || id === "editMemTarget") return fmt(val || 0); if (id === "editMemRate" || id === "editMemPenaltyRate") return toNe(cleanRate(val || 0)) + "%"; if (id === "editMemYears") return toNe(val || 0) + " वर्ष"; if (id === "editMemStartDate" || id === "editMemDueDate") { const eff = shiftAD(val, bsOff || 0); return eff ? `${eff} (${fmtBS(eff, 0, false)})` : "-"; } return String(val || "-"); }
@@ -1386,7 +1243,7 @@
         EDIT_FIELD_IDS.forEach(id => {
           const isDate = (id === "editMemStartDate" || id === "editMemDueDate"), oldOff = id === "editMemStartDate" ? (editSnapshot.startBsOff || 0) : (id === "editMemDueDate" ? (editSnapshot.dueBsOff || 0) : 0), newOff = id === "editMemStartDate" ? (cur.startBsOff || 0) : (id === "editMemDueDate" ? (cur.dueBsOff || 0) : 0);
           const oldEff = isDate ? shiftAD(editSnapshot[id], oldOff) : editSnapshot[id], newEff = isDate ? shiftAD(cur[id], newOff) : cur[id];
-          if (String(oldEff) !== String(newEff)) diffs.push(`<div class="diff-row"><strong>${EDIT_FIELD_LABELS[id]}</strong><span><span class="diff-old">${formatEditFieldDisplay(id, editSnapshot[id], oldOff)}</span> → <span class="diff-new">${formatEditFieldDisplay(id, cur[id], newOff)}</span></span></div>`);
+          if (String(oldEff) !== String(newEff)) diffs.push(`<div class="diff-row"><strong>${esc(EDIT_FIELD_LABELS[id])}</strong><span><span class="diff-old">${esc(formatEditFieldDisplay(id, editSnapshot[id], oldOff))}</span> → <span class="diff-new">${esc(formatEditFieldDisplay(id, cur[id], newOff))}</span></span></div>`);
         });
         el("editDiffList").innerHTML = diffs.join(""); el("editDiffBox").classList.toggle("show", diffs.length > 0); setEditDirty(diffs.length > 0);
       }
@@ -1413,10 +1270,7 @@
       }
       EDIT_FIELD_IDS.forEach(id => {
         const handler = () => {
-          if (id === "editMemStartDate") {
-            editBsOffset.start = 0; editBsOffset.due = 0;
-            if (el("editMemStartDate").value) el("editMemDueDate").value = nextQBS(el("editMemStartDate").value);
-          }
+          if (id === "editMemStartDate") { editBsOffset.start = 0; editBsOffset.due = 0; if (el("editMemStartDate").value) el("editMemDueDate").value = nextQBS(el("editMemStartDate").value); }
           if (id === "editMemDueDate") editBsOffset.due = 0;
           if (id === "editMemRemaining") editRemainingManual = true;
           if (id === "editMemTarget") editTargetManual = true;
@@ -1424,15 +1278,7 @@
         };
         el(id).addEventListener("input", handler); el(id).addEventListener("change", handler);
       });
-      document.querySelectorAll(".bs-arrow-btn[data-edit-bs]").forEach(btn => {
-        btn.onclick = () => {
-          const k = btn.dataset.editBs, delta = Number(btn.dataset.delta) || 0;
-          editBsOffset[k] = (editBsOffset[k] || 0) + delta;
-          if (k === "start" && el("editMemStartDate").value) el("editMemDueDate").value = nextQBS(el("editMemStartDate").value, editBsOffset.start);
-          syncEditBoxFromInitial(""); renderEditDiffAndCheckDirty();
-        };
-      });
-
+      document.querySelectorAll(".bs-arrow-btn[data-edit-bs]").forEach(btn => { btn.onclick = () => { const k = btn.dataset.editBs, delta = Number(btn.dataset.delta) || 0; editBsOffset[k] = (editBsOffset[k] || 0) + delta; if (k === "start" && el("editMemStartDate").value) el("editMemDueDate").value = nextQBS(el("editMemStartDate").value, editBsOffset.start); syncEditBoxFromInitial(""); renderEditDiffAndCheckDirty(); }; });
       function openMemberEditorFullscreen(id) {
         const m = store.members[id]; if (!m) return;
         selectedManageId = id; store.activeId = id; state = m.state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; editBsOffset = { start: 0, due: 0 }; saveStore();
@@ -1447,56 +1293,38 @@
         el("manageMemberBox").classList.add("open", "fullscreen-manage", "fullscreen-detail"); document.body.classList.add("member-fullscreen-active", "manage-fullscreen-active");
         render(true); renderManageList();
       }
-
       el("toggleManageMemberBtn").onclick = () => { if (blockIfCreateOpen() || blockIfEditDirty()) return; exitFullscreenMemberView(); el("createMemberBox").classList.remove("open", "fullscreen-create"); el("manageEditorWrap").classList.remove("open"); el("manageMemberBox").classList.add("open", "fullscreen-manage"); document.body.classList.add("member-fullscreen-active", "manage-fullscreen-active"); renderManageList(); };
       el("closeManageMemberBtn").onclick = () => { if (blockIfEditDirty()) return; exitFullscreenMemberView(); el("manageEditorWrap").classList.remove("open"); el("manageMemberBox").classList.remove("open"); };
       el("collapseEditorBtn").onclick = () => { if (blockIfEditDirty()) return; el("manageMemberBox").classList.remove("fullscreen-detail"); el("manageMemberBox").classList.add("open", "fullscreen-manage"); document.body.classList.add("member-fullscreen-active", "manage-fullscreen-active"); el("manageEditorWrap").classList.remove("open"); };
       el("cancelEditMemberBtn").onclick = () => { if (!editSnapshot) return; EDIT_FIELD_IDS.forEach(id => { el(id).value = editSnapshot[id]; }); editBsOffset = { start: editSnapshot.startBsOff || 0, due: editSnapshot.dueBsOff || 0 }; prevEditInitial = Number(editSnapshot.editMemInitial || 0); editTargetManual = false; editRemainingManual = false; syncEditBoxFromInitial(""); setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = ""; exitFullscreenMemberView(); el("manageEditorWrap").classList.remove("open"); el("manageMemberBox").classList.remove("open"); statusMsg("परिवर्तन रद्द गरियो।"); };
       el("resetMemberLedgerBtn").onclick = () => {
         const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return;
-        openWarningModal({
-          title: "चेतावनी: हिसाब रिसेट (खाली)",
-          main: `के तपाईँ <strong>सदस्य #${m.id} (${m.name})</strong> को हिसाब खाली (शून्य) गर्न खोज्नु भएको हो?`,
-          sub: "हिसाब रिसेट गर्दा साँवा, किस्ता, दर, मिति र भुक्तानी विवरण खाली/शून्य हुनेछ (सदस्यको नाम र नम्बर रहनेछ)।",
-          confirmText: "हो, खाली गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red",
-          onConfirm: () => {
-            m.state = createState({ principal: 0, remaining: 0, quarterTarget: 0, annualRate: 0, penaltyRate: 0, startDate: "", dueDate: "" });
-            if (store.activeId === id) state = m.state;
-            selected.clear(); activeDetailIndex = null; editingPaymentIndex = null;
-            el("editMemInitial").value = 0; el("editMemRemaining").value = 0; el("editMemTarget").value = 0;
-            el("editMemRate").value = 0; el("editMemPenaltyRate").value = 0; el("editMemStartDate").value = ""; el("editMemDueDate").value = "";
-            editBsOffset = { start: 0, due: 0 }; prevEditInitial = 0; editTargetManual = false; editRemainingManual = false;
-            syncEditBoxFromInitial(""); editSnapshot = readEditFormSnapshot(); setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = "";
-            el("interestEndDate").value = ""; el("principalInput").value = 0; el("interestInput").value = 0;
-            saveStore(); render(true); renderManageList(); statusMsg(`सदस्य #${m.id} को हिसाब खाली गरियो।`);
-          }
-        });
+        openWarningModal({ title: "चेतावनी: हिसाब रिसेट (खाली)", main: `के तपाईँ <strong>सदस्य #${esc(m.id)} (${esc(m.name)})</strong> को हिसाब खाली (शून्य) गर्न खोज्नु भएको हो?`, sub: "हिसाब रिसेट गर्दा साँवा, किस्ता, दर, मिति र भुक्तानी विवरण खाली/शून्य हुनेछ (सदस्यको नाम र नम्बर रहनेछ)।", confirmText: "हो, खाली गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => {
+          m.state = createState({ principal: 0, remaining: 0, quarterTarget: 0, annualRate: 0, penaltyRate: 0, startDate: "", dueDate: "" });
+          if (store.activeId === id) state = m.state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null;
+          el("editMemInitial").value = 0; el("editMemRemaining").value = 0; el("editMemTarget").value = 0; el("editMemRate").value = 0; el("editMemPenaltyRate").value = 0; el("editMemStartDate").value = ""; el("editMemDueDate").value = "";
+          editBsOffset = { start: 0, due: 0 }; prevEditInitial = 0; editTargetManual = false; editRemainingManual = false; syncEditBoxFromInitial(""); editSnapshot = readEditFormSnapshot(); setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = "";
+          el("interestEndDate").value = ""; el("principalInput").value = 0; el("interestInput").value = 0; saveStore(); render(true); renderManageList(); statusMsg(`सदस्य #${m.id} को हिसाब खाली गरियो।`);
+        }});
       };
       el("manageSearchInput").oninput = renderManageList;
-      function renderManageList() { const q = (el("manageSearchInput").value || "").trim().toLowerCase(); const rows = Object.values(store.members).filter(m => !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)); el("manageMemberList").innerHTML = rows.map(m => `<div class="manage-list-row ${m.id===selectedManageId?"selected":""}" data-id="${m.id}"><div><span class="manage-list-id">#${m.id}</span><span class="manage-list-name">${m.name}</span></div><div class="manage-list-meta">बाँकी: ${fmt(m.state.remaining || 0)}</div></div>`).join(""); }
+      function renderManageList() { const q = (el("manageSearchInput").value || "").trim().toLowerCase(); const rows = Object.values(store.members).filter(m => !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)); el("manageMemberList").innerHTML = rows.map(m => `<div class="manage-list-row ${m.id===selectedManageId?"selected":""}" data-id="${esc(m.id)}"><div><span class="manage-list-id">#${esc(m.id)}</span><span class="manage-list-name">${esc(m.name)}</span></div><div class="manage-list-meta">बाँकी: ${fmt(m.state.remaining || 0)}</div></div>`).join(""); }
       el("manageMemberList").onclick = e => { const r = e.target.closest(".manage-list-row"); if (!r) return; const id = r.dataset.id; if (!store.members[id]) return; if (selectedManageId && selectedManageId !== id && blockIfEditDirty()) return; openMemberEditorFullscreen(id); };
       el("saveEditMemberBtn").onclick = () => {
         const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return;
         const newId = el("editMemId").value.trim() || id;
-        if (newId !== id && store.members[newId]) return openWarningModal({ title: "चेतावनी: सदस्य नम्बर दोहोरियो", main: `सदस्य नम्बर #${newId} पहिले नै अर्को खातामा छ।`, sub: "कृपया फरक सदस्य नम्बर राख्नुहोस् वा पहिलेको नम्बरमै सेभ गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" });
+        if (newId !== id && store.members[newId]) return openWarningModal({ title: "चेतावनी: सदस्य नम्बर दोहोरियो", main: `सदस्य नम्बर #${esc(newId)} पहिले नै अर्को खातामा छ।`, sub: "कृपया फरक सदस्य नम्बर राख्नुहोस् वा पहिलेको नम्बरमै सेभ गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" });
         const initP = Math.max(0, Math.round(+el("editMemInitial").value || 0)), remP = Math.max(0, Math.round(+el("editMemRemaining").value || 0));
         const prevStart = m.state.lastDate || "", prevDue = m.state.nextDueDate || "";
         m.id = newId; m.name = el("editMemName").value.trim() || m.name;
         m.state.initialPrincipal = initP || remP; m.state.remaining = remP; m.state.tenureYears = +el("editMemYears").value || 2;
-        m.state.quarterTarget = Math.max(0, Math.round(+el("editMemTarget").value || 0));
-        m.state.annualRate = cleanRate(+el("editMemRate").value || 0) / 100;
-        m.state.penaltyRate = cleanRate(+el("editMemPenaltyRate").value || 0) / 100;
+        m.state.quarterTarget = Math.max(0, Math.round(+el("editMemTarget").value || 0)); m.state.annualRate = cleanRate(+el("editMemRate").value || 0) / 100; m.state.penaltyRate = cleanRate(+el("editMemPenaltyRate").value || 0) / 100;
         const startAd = el("editMemStartDate").value ? shiftAD(el("editMemStartDate").value, editBsOffset.start || 0) : "";
         const dueAd = el("editMemDueDate").value ? shiftAD(el("editMemDueDate").value, editBsOffset.due || 0) : (startAd ? nextQBS(startAd) : "");
         const dateChanged = (startAd !== prevStart) || (dueAd !== prevDue);
-        if (!m.state.startDate) m.state.startDate = prevStart || startAd;
-        if (!m.state.initialDueDate) m.state.initialDueDate = prevDue || dueAd;
+        if (!m.state.startDate) m.state.startDate = prevStart || startAd; if (!m.state.initialDueDate) m.state.initialDueDate = prevDue || dueAd;
         m.state.lastDate = startAd; m.state.nextDueDate = dueAd;
-        if (dateChanged && startAd) {
-          m.state.effectiveFromDate = startAd;
-          m.state.effectiveStartDate = startAd;
-          m.state.effectiveDueDate = dueAd;
-        }
+        if (dateChanged && startAd) { m.state.effectiveFromDate = startAd; m.state.effectiveStartDate = startAd; m.state.effectiveDueDate = dueAd; }
         m.state.dueBuckets = normalizeBuckets([], remP, m.state.nextDueDate, m.state.quarterTarget); m.state.currentDue = m.state.dueBuckets.reduce((s, b) => s + b.amount, 0);
         if (newId !== id) { store.members[newId] = m; delete store.members[id]; if (store.activeId === id) { store.activeId = newId; state = m.state; } }
         selectedManageId = newId; editBsOffset = { start: 0, due: 0 }; editSnapshot = readEditFormSnapshot(); setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = "";
@@ -1505,15 +1333,10 @@
       el("deleteMemberInPanelBtn").onclick = () => {
         const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return;
         if (Object.keys(store.members).length <= 1) return openWarningModal({ title: "चेतावनी: अन्तिम खाता हटाउन मिल्दैन", main: "प्रणालीमा कम्तीमा १ सदस्य खाता अनिवार्य हुनुपर्छ।", sub: "अन्तिम बाँकी सदस्य खाता हटाउन सकिँदैन।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-        openWarningModal({ title: "चेतावनी: सदस्य हटाउने", main: `के तपाईँ <strong>सदस्य #${m.id} (${m.name})</strong> हटाउन खोज्नु भएको हो?`, sub: `यो खाताको बाँकी साँवा (${fmt(m.state.remaining || 0)}) र सम्पूर्ण भुक्तानी विवरण सधैँको लागि हट्नेछ।`, confirmText: "हो, सदस्य हटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => { delete store.members[id]; if (store.activeId === id) { store.activeId = Object.keys(store.members)[0]; state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; } selectedManageId = null; editSnapshot = null; setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = ""; exitFullscreenMemberView(); el("manageEditorWrap").classList.remove("open"); el("manageMemberBox").classList.remove("open"); saveStore(); render(true); renderManageList(); statusMsg(`सदस्य #${m.id} (${m.name}) हटाइयो।`); } });
+        openWarningModal({ title: "चेतावनी: सदस्य हटाउने", main: `के तपाईँ <strong>सदस्य #${esc(m.id)} (${esc(m.name)})</strong> हटाउन खोज्नु भएको हो?`, sub: `यो खाताको बाँकी साँवा (${fmt(m.state.remaining || 0)}) र सम्पूर्ण भुक्तानी विवरण सधैँको लागि हट्नेछ।`, confirmText: "हो, सदस्य हटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => { delete store.members[id]; if (store.activeId === id) { store.activeId = Object.keys(store.members)[0]; state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; } selectedManageId = null; editSnapshot = null; setEditDirty(false); el("editDiffBox").classList.remove("show"); el("editDiffList").innerHTML = ""; exitFullscreenMemberView(); el("manageEditorWrap").classList.remove("open"); el("manageMemberBox").classList.remove("open"); saveStore(); render(true); renderManageList(); statusMsg(`सदस्य #${m.id} (${m.name}) हटाइयो।`); } });
       };
 
-      // २. नयाँ सदस्य खाता (LOCKED)
-      function resetNewMemberFormEmpty() {
-        newMemTargetManual = false; newBsOffset = { start: 0, due: 0 };
-        ["newMemId","newMemName","newMemPrincipal","newMemYears","newMemCustomYears","newMemTarget","newMemRate","newMemPenaltyRate","newMemStartDate","newMemDueDate"].forEach(id => { el(id).value = ""; });
-        el("newMemCustomYearsWrap").style.display = "none"; el("createLockAlert").classList.remove("show"); updateNewMemDatePreviews();
-      }
+      function resetNewMemberFormEmpty() { newMemTargetManual = false; newBsOffset = { start: 0, due: 0 }; ["newMemId","newMemName","newMemPrincipal","newMemYears","newMemCustomYears","newMemTarget","newMemRate","newMemPenaltyRate","newMemStartDate","newMemDueDate"].forEach(id => { el(id).value = ""; }); el("newMemCustomYearsWrap").style.display = "none"; el("createLockAlert").classList.remove("show"); updateNewMemDatePreviews(); }
       function getNewMemYears() { const v = el("newMemYears").value; return v === "custom" ? Math.max(0, Number(el("newMemCustomYears").value) || 0) : (Number(v) || 0); }
       function updateNewMemAutoTarget() { if (newMemTargetManual) return; const p = Math.max(0, Number(el("newMemPrincipal").value) || 0), yrs = getNewMemYears(); el("newMemTarget").value = (!p || !yrs) ? "" : String(Math.round(p / Math.max(1, Math.round(yrs * 4)))); }
       function updateNewMemDatePreviews() {
@@ -1529,20 +1352,13 @@
       el("newMemTarget").addEventListener("input", () => { newMemTargetManual = true; updateNewMemDatePreviews(); });
       el("newMemStartDate").addEventListener("change", () => { newBsOffset.start = 0; newBsOffset.due = 0; if (el("newMemStartDate").value) el("newMemDueDate").value = nextQBS(el("newMemStartDate").value); updateNewMemDatePreviews(); });
       el("newMemDueDate").addEventListener("change", () => { newBsOffset.due = 0; updateNewMemDatePreviews(); });
-      document.querySelectorAll(".bs-arrow-btn[data-new-bs]").forEach(btn => {
-        btn.onclick = () => {
-          const k = btn.dataset.newBs, delta = Number(btn.dataset.delta) || 0;
-          newBsOffset[k] = (newBsOffset[k] || 0) + delta;
-          if (k === "start" && el("newMemStartDate").value) el("newMemDueDate").value = nextQBS(el("newMemStartDate").value, newBsOffset.start);
-          updateNewMemDatePreviews();
-        };
-      });
+      document.querySelectorAll(".bs-arrow-btn[data-new-bs]").forEach(btn => { btn.onclick = () => { const k = btn.dataset.newBs, delta = Number(btn.dataset.delta) || 0; newBsOffset[k] = (newBsOffset[k] || 0) + delta; if (k === "start" && el("newMemStartDate").value) el("newMemDueDate").value = nextQBS(el("newMemStartDate").value, newBsOffset.start); updateNewMemDatePreviews(); }; });
       el("newMemYears").onchange = () => { el("newMemCustomYearsWrap").style.display = el("newMemYears").value === "custom" ? "block" : "none"; updateNewMemAutoTarget(); updateNewMemDatePreviews(); };
       el("toggleCreateMemberBtn").onclick = () => { if (blockIfEditDirty() || blockIfCreateOpen()) return; exitFullscreenMemberView(); el("manageMemberBox").classList.remove("open"); resetNewMemberFormEmpty(); isCreateFormOpen = true; el("createMemberBox").classList.add("open", "fullscreen-create"); document.body.classList.add("member-fullscreen-active", "create-fullscreen-active"); };
       el("cancelCreateMemberBtn").onclick = () => { isCreateFormOpen = false; resetNewMemberFormEmpty(); el("createMemberBox").classList.remove("open", "fullscreen-create"); exitFullscreenMemberView(); statusMsg("नयाँ सदस्य फारम रद्द गरियो।"); };
       el("createMemberSubmitBtn").onclick = () => {
         const id = el("newMemId").value.trim();
-        if (!id || store.members[id]) return openWarningModal({ title: "चेतावनी: सदस्य नम्बर अमान्य वा दोहोरियो", main: !id ? "सदस्य नम्बर खाली छ।" : `सदस्य नम्बर #${id} पहिले नै दर्ता छ।`, sub: "नयाँ खाता बनाउन खाली नहुने र पहिले प्रयोग नभएको सदस्य नम्बर लेख्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" });
+        if (!id || store.members[id]) return openWarningModal({ title: "चेतावनी: सदस्य नम्बर अमान्य वा दोहोरियो", main: !id ? "सदस्य नम्बर खाली छ।" : `सदस्य नम्बर #${esc(id)} पहिले नै दर्ता छ।`, sub: "नयाँ खाता बनाउन खाली नहुने र पहिले प्रयोग नभएको सदस्य नम्बर लेख्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" });
         const p = +el("newMemPrincipal").value || 0, rawStart = el("newMemStartDate").value || "", startVal = rawStart ? shiftAD(rawStart, newBsOffset.start || 0) : "";
         const rawDue = el("newMemDueDate").value || (startVal ? nextQBS(startVal) : ""), dueVal = rawDue ? shiftAD(rawDue, newBsOffset.due || 0) : "", yrs = getNewMemYears() || 2;
         const targetVal = Number.isFinite(+el("newMemTarget").value) && +el("newMemTarget").value > 0 ? Math.round(+el("newMemTarget").value) : Math.round(p / Math.max(1, Math.round(yrs * 4)));
@@ -1550,38 +1366,46 @@
         store.activeId = id; state = store.members[id].state; isCreateFormOpen = false; resetNewMemberFormEmpty(); el("createMemberBox").classList.remove("open", "fullscreen-create"); exitFullscreenMemberView(); saveStore(); render(true); statusMsg(`नयाँ सदस्य #${id} सफलतापूर्वक थपियो${dueVal ? ` (पहिलो ड्यू: ${fmtBS(dueVal, 0, false)})` : ""}।`);
       };
       el("memberSelect").onchange = e => { if (blockIfCreateOpen() || blockIfEditDirty()) { el("memberSelect").value = store.activeId; return; } store.activeId = e.target.value; state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); };
-      ["baseDate","payDate","dueDate","interestModeSelect","penaltyModeSelect","interestEndDate","principalInput","interestInput"].forEach(id => {
-        el(id).addEventListener("input", () => { if (id === "interestEndDate" && el("interestEndDate").value) syncEndBsFromAd(el("interestEndDate").value); computeLive(id === "payDate" || id === "dueDate" || id === "interestModeSelect" || id === "penaltyModeSelect" || id === "interestEndDate"); });
-      });
-      el("paymentForm").onsubmit = e => {
-        e.preventDefault(); const live = computeLive(false);
+      ["baseDate","payDate","dueDate","interestModeSelect","penaltyModeSelect","interestEndDate","principalInput","interestInput"].forEach(id => { el(id).addEventListener("input", () => { if (id === "interestEndDate" && el("interestEndDate").value) syncEndBsFromAd(el("interestEndDate").value); computeLive(id === "payDate" || id === "dueDate" || id === "interestModeSelect" || id === "penaltyModeSelect" || id === "interestEndDate"); }); });
+      function commitPaymentEntry(live) {
         const prin = Math.min(state.remaining, Math.round(+el("principalInput").value || 0)), intPen = Math.round(+el("interestInput").value || 0);
-        if (prin + intPen <= 0) return;
-        state.undoStack.push(JSON.parse(JSON.stringify(state)));
+        if (prin + intPen <= 0) return; pushUndoSnapshot(state);
         const penPaid = Math.min(intPen, live.pen), intPaid = Math.max(0, intPen - penPaid), payDateVal = el("payDate").value;
         state.remaining = Math.max(0, state.remaining - prin); state.totalPaid += prin + intPen; state.totalPrincipalPaid += prin; state.totalInterestPaid += intPaid; state.totalPenaltyPaid += penPaid; state.lastDate = payDateVal;
         state.dueBuckets = state.remaining <= 0 ? [] : live.updatedBuckets; state.nextDueDate = state.remaining <= 0 ? (payDateVal || state.nextDueDate) : live.nextDue;
         state.currentDue = state.remaining <= 0 ? 0 : state.dueBuckets.reduce((s, b) => s + b.amount, 0);
         state.arrearsDue = Math.max(0, state.currentDue - (state.dueBuckets.find(b => b.dueDate === state.nextDueDate)?.amount || 0));
-        state.payments.unshift({
-          date: payDateVal, days: live.totalDays, lateDays: live.lateDays, principal: prin, interest: intPaid, penalty: penPaid, paid: prin + intPen, remaining: state.remaining,
-          effectiveFromDate: state.effectiveFromDate || "", effectiveStartDate: state.effectiveStartDate || "", effectiveDueDate: state.effectiveDueDate || ""
-        });
+        state.payments.unshift({ date: payDateVal, days: live.totalDays, lateDays: live.lateDays, principal: prin, interest: intPaid, penalty: penPaid, paid: prin + intPen, remaining: state.remaining, effectiveFromDate: state.effectiveFromDate || "", effectiveStartDate: state.effectiveStartDate || "", effectiveDueDate: state.effectiveDueDate || "" });
         selected.clear(); saveStore(); render(true); statusMsg("भुक्तानी सेभ भयो र भाका मिति अटोमेटिक अपडेट भयो।");
+      }
+      el("paymentForm").onsubmit = e => {
+        e.preventDefault(); const live = computeLive(false);
+        const prin = Math.min(state.remaining, Math.round(+el("principalInput").value || 0)), intPen = Math.round(+el("interestInput").value || 0);
+        if (prin + intPen <= 0) return;
+        if (live.isBeforeBase) return openWarningModal({ title: "चेतावनी: अघिल्लो मितिभन्दा अगाडिको भुक्तानी", main: `भुक्तानी मिति (<strong>${esc(fmtBS(el("payDate").value, 0, false))}</strong>) सुरु/अघिल्लो ब्याज मिति (<strong>${esc(fmtBS(el("baseDate").value || state.lastDate, 0, false))}</strong>) भन्दा अगाडिको छ।`, sub: "के तपाईँ यो मितिमै भुक्तानी सेभ गर्न चाहनुहुन्छ?", confirmText: "हो, सेभ गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => commitPaymentEntry(live) });
+        commitPaymentEntry(live);
       };
-      el("undoBtn").onclick = () => { if (!state.undoStack.length) return; openWarningModal({ title: "चेतावनी: अन्तिम अन्डु", main: "के तपाईँ अन्तिम भुक्तानी प्रविष्टि अन्डु गर्न चाहनुहुन्छ?", sub: "अन्तिम प्रविष्टि अन्डु गर्दा साँवा, ब्याज, र भाका मिति अघिल्लो अवस्थामा फर्किनेछ।", confirmText: "हो, अन्डु गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => { state = state.undoStack.pop(); store.members[store.activeId].state = state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("अन्तिम प्रविष्टि अन्डु भयो।"); } }); };
+      el("undoBtn").onclick = () => {
+        if (!state.undoStack.length) return;
+        openWarningModal({ title: "चेतावनी: अन्तिम अन्डु", main: "के तपाईँ अन्तिम भुक्तानी प्रविष्टि अन्डु गर्न चाहनुहुन्छ?", sub: "अन्तिम प्रविष्टि अन्डु गर्दा साँवा, ब्याज, र भाका मिति अघिल्लो अवस्थामा फर्किनेछ।", confirmText: "हो, अन्डु गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => {
+          const redoSnap = JSON.parse(JSON.stringify(state)); redoSnap.undoStack = []; redoSnap.redoStack = [];
+          const prev = state.undoStack.pop(), nextUndo = state.undoStack.slice(), nextRedo = Array.isArray(state.redoStack) ? state.redoStack.slice() : [];
+          nextRedo.push(redoSnap); if (nextRedo.length > MAX_UNDO_STEPS) nextRedo.shift();
+          prev.undoStack = nextUndo; prev.redoStack = nextRedo; state = prev; store.members[store.activeId].state = state;
+          selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("अन्तिम प्रविष्टि अन्डु भयो।");
+        }});
+      };
+      el("redoBtn").onclick = () => {
+        if (!Array.isArray(state.redoStack) || !state.redoStack.length) return;
+        const undoSnap = JSON.parse(JSON.stringify(state)); undoSnap.undoStack = []; undoSnap.redoStack = [];
+        const nextState = state.redoStack.pop(), nextRedo = state.redoStack.slice(), nextUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
+        nextUndo.push(undoSnap); if (nextUndo.length > MAX_UNDO_STEPS) nextUndo.shift();
+        nextState.undoStack = nextUndo; nextState.redoStack = nextRedo; state = nextState; store.members[store.activeId].state = state;
+        selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("अन्तिम रिडो भयो।");
+      };
 
       initPickers(); resetNewMemberFormEmpty(); render(true);
     })();
-  </script>
-  <script>
-    // PWA offline shell only. Loan records and Google Drive/API traffic are not cached here.
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
-          .catch(error => console.warn("Service worker registration failed:", error));
-      });
-    }
   </script>
 </body>
 </html>
