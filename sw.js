@@ -1,33 +1,33 @@
-const CACHE_NAME = 'loan-dashboard-v62-pwa-1';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = "cooperative-loan-shell-v1";
+const APP_SHELL = ["./", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      )
-    )
-  );
-  self.clients.claim();
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (
-    url.hostname.includes('googleapis.com') ||
-    url.hostname.includes('accounts.google.com')
-  ) {
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  // Never intercept Google sign-in, Drive/API calls, or other cross-origin requests.
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put("./", copy));
+      }
+      return response;
+    }).catch(() => caches.match("./")));
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+
+  // Cache only this app's static PWA shell assets.
+  if (APP_SHELL.some(path => new URL(path, self.registration.scope).href === url.href)) {
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+  }
 });
