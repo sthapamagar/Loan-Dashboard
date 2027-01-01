@@ -537,7 +537,7 @@
             <div class="menu-sep"></div>
             <button type="button" class="menu-item" data-act="csv">CSV डाउनलोड</button>
             <button type="button" class="menu-item" data-act="json">JSON ब्याकअप / एक्सपोर्ट</button>
-            <button type="button" class="menu-item" data-act="import_json">JSON इम्पोर्ट</button>
+            <button type="button" class="menu-item" data-act="import_json">JSON इम्पोर्ट (मर्ज/रिप्लेस)</button>
             <div class="menu-sep"></div>
             <button type="button" class="menu-item" data-act="undo" id="optUndo" disabled>अन्तिम अन्डु</button>
             <button type="button" class="menu-item" data-act="redo" id="optRedo" disabled>अन्तिम रिडो</button>
@@ -636,6 +636,7 @@
       const DRIVE_FILE_NAME = "loan_dashboard_backup_v62.json";
       const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
       const AUTO_SYNC_KEY = "loanGoogleAutoSync_v62";
+      const LAST_SYNC_KEY = "loanGoogleLastSyncTs_v62";
 
       const DEFAULT_QUARTER_TARGET = 0, ANNUAL_RATE = 0, PENALTY_RATE = 0;
       const STORAGE_KEY = "loanState_v62", MEMBERS_STORAGE_KEY = "loanMembers_v62";
@@ -760,7 +761,7 @@
           penaltyRate: Number.isFinite(+o.penaltyRate) && +o.penaltyRate >= 0 ? +o.penaltyRate : PENALTY_RATE,
           remaining: rem, totalPaid: paidPrin, totalPrincipalPaid: paidPrin, totalInterestPaid: 0, totalPenaltyPaid: 0,
           lastDate: s, lastDateBsOffset: 0, nextDueDate: d, nextDueBsOffset: 0, payBsOffset: 0, endBsOffset: 0,
-          quarterTarget: t, dueBuckets: buckets, arrearsDue: Math.max(0, dueSum - t), currentDue: dueSum, payments: [], undoStack: [], redoStack: []
+          quarterTarget: t, dueBuckets: buckets, arrearsDue: Math.max(0, dueSum - t), currentDue: dueSum, payments: [], undoStack: [], redoStack: [], updatedAt: Date.now()
         };
       }
       function loadStore() {
@@ -774,12 +775,12 @@
               if (Array.isArray(st.undoStack) && st.undoStack.length > MAX_UNDO_STEPS) st.undoStack = st.undoStack.slice(-MAX_UNDO_STEPS);
               if (!Array.isArray(st.redoStack)) st.redoStack = [];
               if (st.redoStack.length > MAX_UNDO_STEPS) st.redoStack = st.redoStack.slice(-MAX_UNDO_STEPS);
-              members[id] = { id: String(id), name: raw.members[id].name || ("सदस्य " + id), state: st };
+              members[id] = { id: String(id), name: raw.members[id].name || ("सदस्य " + id), state: st, updatedAt: Number(raw.members[id].updatedAt || st.updatedAt || 0) };
             });
             return { activeId, members, updatedAt: Number(raw.updatedAt) || 0 };
           }
         } catch (e) {}
-        return { activeId: "101", members: { "101": { id: "101", name: "मुख्य सदस्य", state: createState() } }, updatedAt: 0 };
+        return { activeId: "101", members: { "101": { id: "101", name: "मुख्य सदस्य", state: createState(), updatedAt: Date.now() } }, updatedAt: 0 };
       }
 
       let store = loadStore(), state = store.members[store.activeId].state;
@@ -790,8 +791,17 @@
       let googleToken = null, googleTokenClient = null, driveFileId = null, autoSyncTimer = null, isSyncing = false, hasDriveConflict = false;
 
       const setSyncStatus = (txt, isConflict = false) => { const s = el("cloudHookStatus"); s.textContent = txt; s.classList.toggle("conflict", Boolean(isConflict)); };
-      const statusMsg = msg => { const b = el("statusMsg"); b.textContent = msg; b.style.display = "block"; clearTimeout(statusMsg._t); statusMsg._t = setTimeout(() => b.style.display = "none", 3500); };
+      const statusMsg = msg => { const b = el("statusMsg"); b.textContent = msg; b.style.display = "block"; clearTimeout(statusMsg._t); statusMsg._t = setTimeout(() => b.style.display = "none", 4500); };
       const fmtTs = ts => { if (!ts) return "अज्ञात"; try { return new Date(Number(ts)).toLocaleString("ne-NP"); } catch (_) { return String(ts); } };
+
+      function getLastSyncTs() { return Number(localStorage.getItem(LAST_SYNC_KEY) || 0); }
+      function setLastSyncTs(ts) { localStorage.setItem(LAST_SYNC_KEY, String(ts || Date.now())); }
+      function renderSyncStatusWithTime(label, isConflict = false) {
+        const ts = getLastSyncTs();
+        const timePart = ts ? ` (अन्तिम: ${fmtTs(ts)})` : "";
+        setSyncStatus(label + timePart, isConflict);
+      }
+
       function handleTokenExpired(msgText) { googleToken = null; driveFileId = null; clearTimeout(autoSyncTimer); updateGoogleUI(null); setSyncStatus(msgText || "टोकन सकियो — फेरि Google लगिन थिच्नुहोस्", true); }
       async function driveFetch(url, options = {}) {
         const headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + googleToken });
@@ -828,13 +838,23 @@
       }
       async function findDriveBackupFile() { const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`); const r = await driveFetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`); if (!r.ok) throw new Error("Drive खोज्न सकिएन"); const j = await r.json(); const file = (j.files && j.files[0]) || null; driveFileId = file ? file.id : null; return file; }
       async function fetchRemoteBackupData() { const file = await findDriveBackupFile(); if (!file) return { file: null, remoteStore: null, remoteUpdatedAt: 0 }; const r = await driveFetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`); if (!r.ok) throw new Error("डाउनलोड असफल"); const parsed = await r.json(); const remoteStore = parsed && parsed.store ? parsed.store : parsed; const remoteUpdatedAt = Number((parsed && parsed.updatedAt) || (remoteStore && remoteStore.updatedAt) || Date.parse(file.modifiedTime || "") || 0); return { file, remoteStore, remoteUpdatedAt }; }
-      function applyRemoteStore(remoteStore, remoteUpdatedAt, silent) { if (!remoteStore || !remoteStore.members) return; remoteStore.updatedAt = remoteUpdatedAt || Number(remoteStore.updatedAt) || Date.now(); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(remoteStore)); store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; hasDriveConflict = false; render(true); setSyncStatus("Drive बाट सिंक भयो ✓", false); if (!silent) statusMsg("Google Drive बाट डेटा रिस्टोर भयो।"); }
+      function applyRemoteStore(remoteStore, remoteUpdatedAt, silent) {
+        if (!remoteStore || !remoteStore.members) return;
+        const ts = remoteUpdatedAt || Number(remoteStore.updatedAt) || Date.now();
+        remoteStore.updatedAt = ts;
+        localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(remoteStore));
+        store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; hasDriveConflict = false;
+        setLastSyncTs(ts);
+        render(true);
+        renderSyncStatusWithTime("Drive बाट सिंक भयो ✓", false);
+        if (!silent) statusMsg("Google Drive बाट डेटा रिस्टोर भयो।");
+      }
       async function googleDrivePush(silent, force = false) {
         if (!googleToken || !navigator.onLine || isSyncing) return; isSyncing = true; setSyncStatus("Google Drive मा सेभ हुँदैछ...", false);
         try {
           const localUpdatedAt = Number(store.updatedAt) || Date.now(), { remoteUpdatedAt } = await fetchRemoteBackupData();
           if (!force && remoteUpdatedAt > localUpdatedAt + 1000) {
-            hasDriveConflict = true; setSyncStatus("Conflict: Drive मा नयाँ डेटा छ", true);
+            hasDriveConflict = true; renderSyncStatusWithTime("Conflict: Drive मा नयाँ डेटा छ", true);
             if (!silent) openWarningModal({ title: "Drive Conflict: Drive मा नयाँ ब्याकअप छ", main: `Google Drive को ब्याकअप (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) तपाईँको Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "तपाईँ Local डेटाबाट Drive ओभरराइट गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "Local ले ओभरराइट गर्नुहोस्", cancelText: "Drive बाट रिस्टोर गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => googleDrivePush(false, true), onCancel: () => googleDrivePull(false, true) });
             return;
           }
@@ -844,22 +864,25 @@
           const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
           const r = await driveFetch(driveFileId ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart` : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`, { method: driveFileId ? "PATCH" : "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body });
           if (!r.ok) throw new Error("अपलोड असफल");
-          const out = await r.json(); if (out && out.id) driveFileId = out.id; hasDriveConflict = false; setSyncStatus("अटो सिंक भयो ✓", false); if (!silent) statusMsg("तपाईँको Google Drive मा ब्याकअप भयो।");
-        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { setSyncStatus("सिंक त्रुटि", false); if (!silent) statusMsg("Drive सिंक त्रुटि: " + e.message); } } finally { isSyncing = false; }
+          const out = await r.json(); if (out && out.id) driveFileId = out.id; hasDriveConflict = false;
+          setLastSyncTs(store.updatedAt);
+          renderSyncStatusWithTime("अटो सिंक भयो ✓", false);
+          if (!silent) statusMsg("तपाईँको Google Drive मा ब्याकअप भयो।");
+        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { renderSyncStatusWithTime("सिंक त्रुटि", false); if (!silent) statusMsg("Drive सिंक त्रुटि: " + e.message); } } finally { isSyncing = false; }
       }
       async function googleDrivePull(silent, force = false) {
         if (!googleToken || !navigator.onLine || isSyncing) return; isSyncing = true; setSyncStatus("Drive बाट रिस्टोर हुँदैछ...", false);
         try {
           const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData();
-          if (!file || !remoteStore) { setSyncStatus("Drive मा ब्याकअप छैन", false); return; }
+          if (!file || !remoteStore) { renderSyncStatusWithTime("Drive मा ब्याकअप छैन", false); return; }
           const localUpdatedAt = Number(store.updatedAt) || 0;
           if (!force && localUpdatedAt > remoteUpdatedAt + 1000) {
-            hasDriveConflict = true; setSyncStatus("Conflict: Local मा नयाँ डेटा छ", true);
+            hasDriveConflict = true; renderSyncStatusWithTime("Conflict: Local मा नयाँ डेटा छ", true);
             openWarningModal({ title: "Drive Conflict: Local मा नयाँ डेटा छ", main: `तपाईँको Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) Google Drive (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "के तपाईँ Local डेटा मेटाएर Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "हो, Drive बाट रिस्टोर गर्नुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => applyRemoteStore(remoteStore, remoteUpdatedAt, silent) });
             return;
           }
           applyRemoteStore(remoteStore, remoteUpdatedAt, silent);
-        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { setSyncStatus("रिस्टोर त्रुटि", false); if (!silent) statusMsg("रिस्टोर त्रुटि: " + e.message); } } finally { isSyncing = false; }
+        } catch (e) { if (!googleToken) { if (!silent) statusMsg(e.message); } else { renderSyncStatusWithTime("रिस्टोर त्रुटि", false); if (!silent) statusMsg("रिस्टोर त्रुटि: " + e.message); } } finally { isSyncing = false; }
       }
       function scheduleAutoSync() { if (!googleToken || !el("googleAutoSyncToggle").checked || hasDriveConflict) return; clearTimeout(autoSyncTimer); setSyncStatus("अटो सिंक पर्खिँदै...", false); autoSyncTimer = setTimeout(() => googleDrivePush(true, false), 1200); }
       function initGoogleAuth() {
@@ -872,7 +895,7 @@
               try {
                 const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData(), localUpdatedAt = Number(store.updatedAt) || 0;
                 if (file && remoteStore && localUpdatedAt > remoteUpdatedAt + 1000) {
-                  hasDriveConflict = true; setSyncStatus("Conflict: Local vs Drive", true);
+                  hasDriveConflict = true; renderSyncStatusWithTime("Conflict: Local vs Drive", true);
                   openWarningModal({ title: "Drive Conflict भेटियो", main: `Local डेटा (<strong>${esc(fmtTs(localUpdatedAt))}</strong>) Drive को ब्याकअप (<strong>${esc(fmtTs(remoteUpdatedAt))}</strong>) भन्दा नयाँ छ।`, sub: "तपाईँ Local डेटा Drive मा सेभ गर्न चाहनुहुन्छ वा Drive बाट रिस्टोर गर्न चाहनुहुन्छ?", confirmText: "Local → Drive सेभ गर्नुहोस्", cancelText: "Drive बाट रिस्टोर गर्नुहोस्", showCancel: true, tone: "amber", onConfirm: () => googleDrivePush(false, true), onCancel: () => applyRemoteStore(remoteStore, remoteUpdatedAt, false) });
                 } else { await googleDrivePull(true, true); if (el("googleAutoSyncToggle").checked) await googleDrivePush(true, false); }
               } catch (_) { if (googleToken && el("googleAutoSyncToggle").checked) await googleDrivePush(true, false); }
@@ -882,14 +905,35 @@
       }
       el("googleClientIdBtn").onclick = () => { const cur = localStorage.getItem(CLIENT_ID_STORAGE_KEY) || ""; const val = prompt("तपाईँको Google OAuth Client ID लेख्नुहोस् (.apps.googleusercontent.com):", cur); if (val === null) return; localStorage.setItem(CLIENT_ID_STORAGE_KEY, val.trim()); googleTokenClient = null; statusMsg(val.trim() ? "Google Client ID सेभ भयो।" : "Client ID हटाइयो।"); };
       el("googleLoginBtn").onclick = () => { const cid = getGoogleClientId(); if (!cid || cid.startsWith("YOUR_GOOGLE_CLIENT_ID")) return openWarningModal({ title: "चेतावनी: Client ID छुटेको", main: "Google लगिन गर्न Client ID सेट गरिएको छैन।", sub: "माथिको 'Client ID सेट' बटन थिचेर आफ्नो Google OAuth Client ID राख्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" }); if (!googleTokenClient) initGoogleAuth(); if (!googleTokenClient) return statusMsg("Google लगिन स्क्रिप्ट लोड भएको छैन।"); googleTokenClient.requestAccessToken({ prompt: "" }); };
-      el("googleLogoutBtn").onclick = () => { if (googleToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken, () => {}); googleToken = null; driveFileId = null; hasDriveConflict = false; clearTimeout(autoSyncTimer); updateGoogleUI(null); setSyncStatus("लगआउट भयो", false); };
+      el("googleLogoutBtn").onclick = () => { if (googleToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken, () => {}); googleToken = null; driveFileId = null; hasDriveConflict = false; clearTimeout(autoSyncTimer); updateGoogleUI(null); renderSyncStatusWithTime("लगआउट भयो", false); };
       el("googlePushBtn").onclick = () => googleDrivePush(false, false);
       el("googlePullBtn").onclick = () => googleDrivePull(false, false);
       el("googleAutoSyncToggle").checked = localStorage.getItem(AUTO_SYNC_KEY) !== "0";
       el("googleAutoSyncToggle").onchange = () => { localStorage.setItem(AUTO_SYNC_KEY, el("googleAutoSyncToggle").checked ? "1" : "0"); if (el("googleAutoSyncToggle").checked) scheduleAutoSync(); };
       window.addEventListener("online", () => { if (googleToken && el("googleAutoSyncToggle").checked && !hasDriveConflict) googleDrivePush(true, false); });
       window.addEventListener("beforeunload", e => { if (isCreateFormOpen || isEditDirty) { e.preventDefault(); e.returnValue = ""; } });
-      const saveStore = () => { try { store.updatedAt = Date.now(); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(store)); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} scheduleAutoSync(); };
+      const saveStore = () => { try { const now = Date.now(); store.updatedAt = now; state.updatedAt = now; if (store.members[store.activeId]) store.members[store.activeId].updatedAt = now; localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(store)); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} scheduleAutoSync(); };
+
+      function getMemberFreshness(mem) {
+        const st = (mem && mem.state) || {};
+        const lastPayDate = (Array.isArray(st.payments) && st.payments[0] && st.payments[0].date) ? (Date.parse(st.payments[0].date) || 0) : 0;
+        const payCount = Array.isArray(st.payments) ? st.payments.length : 0;
+        const explicitTs = Number(st.updatedAt || mem.updatedAt || 0);
+        return Math.max(explicitTs, lastPayDate) * 10000 + payCount;
+      }
+      function mergeStoresLatestWins(currentStore, incomingStore) {
+        const mergedMembers = Object.assign({}, currentStore.members || {});
+        const incomingMembers = (incomingStore && incomingStore.members) || {};
+        let replacedCount = 0, addedCount = 0;
+        Object.keys(incomingMembers).forEach((id) => {
+          const inc = incomingMembers[id], cur = mergedMembers[id];
+          if (!cur) { mergedMembers[id] = inc; addedCount++; }
+          else if (getMemberFreshness(inc) >= getMemberFreshness(cur)) { mergedMembers[id] = inc; replacedCount++; }
+        });
+        const incTs = Number(incomingStore.updatedAt || 0), curTs = Number(currentStore.updatedAt || 0);
+        const activeId = (incTs >= curTs && incomingStore.members && incomingStore.members[incomingStore.activeId]) ? incomingStore.activeId : (mergedMembers[currentStore.activeId] ? currentStore.activeId : Object.keys(mergedMembers)[0]);
+        return { merged: { activeId, members: mergedMembers, updatedAt: Math.max(Date.now(), curTs, incTs) }, addedCount, replacedCount };
+      }
 
       function buildOverdueSchedule(buckets, payVal, penRate) {
         const sPay = parseUTC(payVal); if (sPay === null) return [];
@@ -1247,7 +1291,23 @@
       el("historyMenuPanel").onclick = e => { const btn = e.target.closest(".menu-item"); if (!btn || btn.disabled) return; el("historyMenuPanel").classList.remove("open"); runHistoryAction(btn.dataset.act); };
       el("toggleSelectAllBtn").onclick = () => { if (selected.size === state.payments.length) selected.clear(); else state.payments.forEach((_, i) => selected.add(i)); render(false); };
       el("historyBody").onclick = e => { const chk = e.target.closest(".row-check"), tr = e.target.closest("tr"); if (!tr) return; const idx = Number(chk ? chk.dataset.i : tr.dataset.i); if (chk) { if (selected.has(idx)) selected.delete(idx); else selected.add(idx); render(false); return; } activeDetailIndex = idx; renderPaymentDetailDrawer(); };
-      el("importJsonInput").onchange = e => { const file = e.target.files && e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(String(reader.result || "{}")), imported = parsed && parsed.store ? parsed.store : parsed; if (!imported || !imported.members) return openWarningModal({ title: "चेतावनी: अमान्य JSON", main: "छानिएको JSON ब्याकअप फाइल मान्य छैन।", sub: "यो ड्यासबोर्डबाट एक्सपोर्ट गरिएको सही JSON फाइल मात्र इम्पोर्ट गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" }); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(imported)); store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("JSON ब्याकअप सफलतापूर्वक इम्पोर्ट भयो।"); } catch (_) { openWarningModal({ title: "चेतावनी: फाइल पढ्न सकिएन", main: "JSON फाइल खोल्दा वा पढ्दा त्रुटि भयो।", sub: "फाइल नबिग्रिएको सुनिश्चित गरी फेरि प्रयास गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" }); } }; reader.readAsText(file); };
+      el("importJsonInput").onchange = e => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}")), imported = parsed && parsed.store ? parsed.store : parsed;
+            if (!imported || !imported.members) return openWarningModal({ title: "चेतावनी: अमान्य JSON", main: "छानिएको JSON ब्याकअप फाइल मान्य छैन।", sub: "यो ड्यासबोर्डबाट एक्सपोर्ट गरिएको सही JSON फाइल मात्र इम्पोर्ट गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" });
+            downloadFile(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), preImportBackup: true, store }, null, 2)], { type: "application/json" }), `loan_pre_import_backup_${new Date().toISOString().slice(0,10)}.json`);
+            const { merged, addedCount, replacedCount } = mergeStoresLatestWins(store, imported);
+            localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(merged));
+            store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null;
+            saveStore(); render(true);
+            statusMsg(`JSON मर्ज भयो: ${toNe(addedCount)} नयाँ थपियो, ${toNe(replacedCount)} लेटेस्ट फाइलले रिप्लेस भयो (अघिल्लो ब्याकअप डाउनलोड गरियो)।`);
+          } catch (_) { openWarningModal({ title: "चेतावनी: फाइल पढ्न सकिएन", main: "JSON फाइल खोल्दा वा पढ्दा त्रुटि भयो।", sub: "फाइल नबिग्रिएको सुनिश्चित गरी फेरि प्रयास गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "red" }); }
+        };
+        reader.readAsText(file);
+      };
 
       const EDIT_FIELD_IDS = ["editMemId","editMemName","editMemInitial","editMemRemaining","editMemYears","editMemTarget","editMemRate","editMemPenaltyRate","editMemStartDate","editMemDueDate"];
       const EDIT_FIELD_LABELS = { editMemId:"सदस्य नम्बर", editMemName:"पूरा नाम", editMemInitial:"लिएको कुल साँवा", editMemRemaining:"बाँकी साँवा", editMemYears:"अवधि (वर्ष)", editMemTarget:"त्रैमासिक किस्ता", editMemRate:"ब्याज दर (%)", editMemPenaltyRate:"हर्जाना दर (%)", editMemStartDate:"सुरु मिति", editMemDueDate:"आगामी ड्यू मिति" };
@@ -1379,7 +1439,7 @@
         const p = +el("newMemPrincipal").value || 0, rawStart = el("newMemStartDate").value || "", startVal = rawStart ? shiftAD(rawStart, newBsOffset.start || 0) : "";
         const rawDue = el("newMemDueDate").value || (startVal ? nextQBS(startVal) : ""), dueVal = rawDue ? shiftAD(rawDue, newBsOffset.due || 0) : "", yrs = getNewMemYears() || 2;
         const targetVal = Number.isFinite(+el("newMemTarget").value) && +el("newMemTarget").value > 0 ? Math.round(+el("newMemTarget").value) : Math.round(p / Math.max(1, Math.round(yrs * 4)));
-        store.members[id] = { id, name: el("newMemName").value.trim() || ("सदस्य " + id), state: createState({ principal: p, remaining: p, tenureYears: yrs, quarterTarget: targetVal, annualRate: cleanRate(+el("newMemRate").value || 0) / 100, penaltyRate: cleanRate(+el("newMemPenaltyRate").value || 0) / 100, startDate: startVal, dueDate: dueVal }) };
+        store.members[id] = { id, name: el("newMemName").value.trim() || ("सदस्य " + id), state: createState({ principal: p, remaining: p, tenureYears: yrs, quarterTarget: targetVal, annualRate: cleanRate(+el("newMemRate").value || 0) / 100, penaltyRate: cleanRate(+el("newMemPenaltyRate").value || 0) / 100, startDate: startVal, dueDate: dueVal }), updatedAt: Date.now() };
         store.activeId = id; state = store.members[id].state; isCreateFormOpen = false; resetNewMemberFormEmpty(); el("createMemberBox").classList.remove("open", "fullscreen-create"); exitFullscreenMemberView(); saveStore(); render(true); statusMsg(`नयाँ सदस्य #${id} सफलतापूर्वक थपियो${dueVal ? ` (पहिलो ड्यू: ${fmtBS(dueVal, 0, false)})` : ""}।`);
       };
       el("memberSelect").onchange = e => { if (blockIfCreateOpen() || blockIfEditDirty()) { el("memberSelect").value = store.activeId; return; } store.activeId = e.target.value; state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); };
@@ -1415,11 +1475,17 @@
       el("redoBtn").onclick = () => {
         if (!Array.isArray(state.redoStack) || !state.redoStack.length) return;
         const undoSnap = JSON.parse(JSON.stringify(state)); undoSnap.undoStack = []; undoSnap.redoStack = [];
-        const nextState = state.redoStack.pop(), nextRedo = state.redoStack.slice(), nextUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
+        const nextState = state.redoStack.pop(), nextRedo = state.redoStack.slice(), nextUndo = Array.isArray(state.redoStack) ? state.redoStack.slice() : [];
         nextUndo.push(undoSnap); if (nextUndo.length > MAX_UNDO_STEPS) nextUndo.shift();
         nextState.undoStack = nextUndo; nextState.redoStack = nextRedo; state = nextState; store.members[store.activeId].state = state;
         selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("अन्तिम रिडो भयो।");
       };
+
+      const lastTs = getLastSyncTs();
+      if (lastTs) {
+        const daysAgo = (Date.now() - lastTs) / 86400000;
+        renderSyncStatusWithTime(daysAgo > 7 ? "७ दिनभन्दा बढी सिंक छैन ⚠️" : "पछिल्लो ब्याकअप", daysAgo > 7);
+      }
 
       initPickers(); resetNewMemberFormEmpty(); render(true);
     })();
