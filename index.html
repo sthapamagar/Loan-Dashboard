@@ -277,7 +277,6 @@
     </div>
   </div>
 
-  <!-- बाँकी सबै HTML संरचना अघिकै जस्तै -->
   <div class="modal-backdrop" id="simpleCalcModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -606,7 +605,6 @@
 
   <script>
     (function() {
-      // PWA Install Prompt & Service Worker Registration
       let deferredInstallPrompt = null;
       const installBtn = document.getElementById("installAppBtn");
       window.addEventListener("beforeinstallprompt", (e) => {
@@ -633,7 +631,6 @@
         });
       }
 
-      // अघिल्लो पूर्ण JS कोड यहाँ यथावत
       const CLIENT_ID_STORAGE_KEY = "loanGoogleClientId_v62";
       const DEFAULT_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
       const DRIVE_FILE_NAME = "loan_dashboard_backup_v62.json";
@@ -799,7 +796,14 @@
       async function driveFetch(url, options = {}) {
         const headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + googleToken });
         const r = await fetch(url, Object.assign({}, options, { headers }));
-        if (r.status === 401 || r.status === 403) { handleTokenExpired("Google लगिनको म्याद सकियो — फेरि लगिन गर्नुहोस्"); throw new Error("टोकन सकियो — फेरि Google लगिन थिच्नुहोस्"); }
+        if (r.status === 401) {
+          handleTokenExpired("Google लगिनको म्याद सकियो — फेरि लगिन गर्नुहोस्");
+          throw new Error("टोकन सकियो — फेरि Google लगिन थिच्नुहोस्");
+        }
+        if (r.status === 403) {
+          setSyncStatus("Drive अनुमति/API रोकियो (403) — Cloud Console जाँच्नुहोस्", true);
+          throw new Error("Google Drive API वा अनुमति (403) अस्वीकृत भयो");
+        }
         return r;
       }
       function updateGoogleUI(profile) {
@@ -808,7 +812,20 @@
         el("googlePushBtn").disabled = !loggedIn; el("googlePullBtn").disabled = !loggedIn;
         el("googleUserBadge").textContent = (profile && (profile.email || profile.name)) ? (profile.email || profile.name) : (loggedIn ? "Google जोडिएको" : "लगिन छैन");
       }
-      async function fetchGoogleProfile() { if (!googleToken) return null; try { const r = await driveFetch("https://www.googleapis.com/oauth2/v3/userinfo"); if (!r.ok) return null; const p = await r.json(); updateGoogleUI(p); return p; } catch (_) { return null; } }
+      async function fetchGoogleProfile() {
+        if (!googleToken) return null;
+        try {
+          const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+            headers: { Authorization: "Bearer " + googleToken }
+          });
+          if (!r.ok) return null;
+          const p = await r.json();
+          updateGoogleUI(p);
+          return p;
+        } catch (_) {
+          return null;
+        }
+      }
       async function findDriveBackupFile() { const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`); const r = await driveFetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`); if (!r.ok) throw new Error("Drive खोज्न सकिएन"); const j = await r.json(); const file = (j.files && j.files[0]) || null; driveFileId = file ? file.id : null; return file; }
       async function fetchRemoteBackupData() { const file = await findDriveBackupFile(); if (!file) return { file: null, remoteStore: null, remoteUpdatedAt: 0 }; const r = await driveFetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`); if (!r.ok) throw new Error("डाउनलोड असफल"); const parsed = await r.json(); const remoteStore = parsed && parsed.store ? parsed.store : parsed; const remoteUpdatedAt = Number((parsed && parsed.updatedAt) || (remoteStore && remoteStore.updatedAt) || Date.parse(file.modifiedTime || "") || 0); return { file, remoteStore, remoteUpdatedAt }; }
       function applyRemoteStore(remoteStore, remoteUpdatedAt, silent) { if (!remoteStore || !remoteStore.members) return; remoteStore.updatedAt = remoteUpdatedAt || Number(remoteStore.updatedAt) || Date.now(); localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(remoteStore)); store = loadStore(); state = store.members[store.activeId].state; selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; hasDriveConflict = false; render(true); setSyncStatus("Drive बाट सिंक भयो ✓", false); if (!silent) statusMsg("Google Drive बाट डेटा रिस्टोर भयो।"); }
