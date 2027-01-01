@@ -62,6 +62,10 @@
     .cloud-strip .c-status { font-size: 12px; font-weight: 700; color: #334155; margin-left: auto; }
     .cloud-strip .c-status.conflict { color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 999px; }
 
+    .app-update-banner { display: none; background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .app-update-banner.show { display: flex; }
+    .app-update-banner button { width: auto; margin: 0; padding: 6px 12px; font-size: 12.5px; border-radius: 7px; background: #0f52ba; }
+
     .create-member-box, .manage-member-box { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 14px; display: none; position: relative; z-index: 20; }
     .create-member-box { border-left: 5px solid #0f766e; }
     .create-member-box.open.fullscreen-create { position: fixed; inset: 0; margin: 0; border-radius: 0; border-left: none; z-index: 800; overflow-y: auto; padding: 18px 20px 32px; background: #f1f5f9; }
@@ -117,7 +121,7 @@
     .split-card-row span { color: #475569; font-weight: 600; }
     .split-card-row strong { color: #1e293b; font-size: 12.5px; font-weight: 700; }
     .split-card-row.pen-row span, .split-card-row.pen-row strong { color: #b91c1c; }
-    .split-card-row.due-old-row span, .split-card-row.due-old-row strong { color: #b45309; }
+    .split-card-row.due-old-row span, .split-card-row.due-old-row strong { color: #b91c1c; font-weight: 800; }
     .sub-val { font-size: 12px; color: #334155; margin-top: 5px; line-height: 1.35; font-weight: 600; }
 
     form, .history, .live-box { background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
@@ -132,6 +136,7 @@
     .live-box.early .early-banner { display: block; }
     .early-days-meta { font-size: 12px; color: #065f46; font-weight: 700; margin-bottom: 6px; }
     .live-row { display: flex; justify-content: space-between; margin: 7px 0; font-size: 14px; gap: 8px; }
+    .live-row.next-part-row { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 6px 8px; border-radius: 6px; font-weight: 700; }
     .live-formula { font-size: 11.5px; color: #334155; background: rgba(255,255,255,0.78); border: 1px solid #d1fae5; border-radius: 6px; padding: 6px 9px; margin: -2px 0 8px; line-height: 1.45; font-weight: 600; }
     .live-range-sub { font-size: 11px; color: #0f766e; margin-top: 2px; font-weight: 700; }
     .live-pen-breakdown { background: rgba(255,255,255,0.95); border: 1px solid #fca5a5; border-radius: 7px; padding: 7px 9px; margin: 6px 0; font-size: 12px; color: #7f1d1d; display: none; }
@@ -181,7 +186,7 @@
     .history-right-controls { display: flex; gap: 6px; align-items: center; margin-left: auto; }
     .menu-dropdown { position: relative; display: inline-block; }
     .menu-trigger-btn { width: auto; margin: 0; padding: 7px 13px; font-size: 13px; border-radius: 7px; background: #0f52ba; color: #fff; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
-    .menu-panel { display: none; position: absolute; right: 0; top: calc(100% + 5px); min-width: 245px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); z-index: 600; padding: 5px; }
+    .menu-panel { display: none; position: absolute; right: 0; top: calc(100% + 5px); min-width: 255px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); z-index: 600; padding: 5px; }
     .menu-panel.open { display: block; }
     .menu-item { width: 100%; margin: 0; padding: 9px 11px; text-align: left; background: transparent; color: #0f172a; font-size: 13px; font-weight: 600; border-radius: 7px; display: flex; justify-content: space-between; align-items: center; }
     .menu-item:hover:not(:disabled) { background: #eff6ff; color: #0f52ba; }
@@ -210,7 +215,7 @@
     .payment-mode-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
     .payment-mode-badge.manual { background: #fef3c7; color: #92400e; }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; display: table; }
     th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: left; white-space: nowrap; }
     tbody tr { cursor: pointer; }
@@ -275,6 +280,11 @@
       <button type="button" class="calc-open-btn" id="openSimpleCalcBtn">ब्याज क्यालकुलेटर</button>
       <div class="member-badge" id="activeMemberBadge">सदस्य: #101 (मुख्य सदस्य)</div>
     </div>
+  </div>
+
+  <div class="app-update-banner" id="appUpdateBanner">
+    <span>नयाँ अपडेट उपलब्ध छ — ताजा संस्करणमा जान रिफ्रेश गर्नुहोस्।</span>
+    <button type="button" id="reloadUpdateBtn">अहिले अपडेट गर्नुहोस्</button>
   </div>
 
   <div class="modal-backdrop" id="simpleCalcModal" role="dialog" aria-modal="true">
@@ -452,6 +462,7 @@
       <div class="split-card-rows" id="dueBreakdownCardRows" style="display:none;">
         <div class="split-card-row due-old-row"><span>पुरानो बक्यौता</span><strong id="cardOldArrears">रु. 0</strong></div>
         <div class="split-card-row"><span>चालु किस्ता</span><strong id="cardRegularInstallment">रु. 0</strong></div>
+        <div class="split-card-row pen-row" id="cardPenaltyArrearsRow" style="display:none;"><span>बाँकी जरिवाना बक्यौता</span><strong id="cardPenaltyArrears">रु. 0</strong></div>
       </div>
       <div class="sub-val" id="nextDueDateBoth">-</div>
     </div>
@@ -503,6 +514,7 @@
         <div class="penalty-meta" id="currentPenaltyMeta">0 days</div>
       </div>
       <div class="live-row"><span id="liveInstLabel">किस्ता साँवा</span><strong id="calcQuarterDue">रु. 0</strong></div>
+      <div class="live-row next-part-row" id="liveNextPartRow" style="display:none;"><span id="liveNextPartLabel">अर्को तमासको भाग (स्वतः गणना)</span><strong id="calcNextPartDue">रु. 0</strong></div>
       <div class="live-row"><span>नेक्स्ट भाका मिति</span><strong id="calcAutoNextDue"></strong></div>
       <div class="live-row total-highlight"><span>एकमुष्ट जम्मा</span><strong id="calcGrandTotal">रु. 0</strong></div>
     </div>
@@ -530,6 +542,9 @@
         <div class="menu-dropdown" id="historyMenuWrap">
           <button type="button" class="menu-trigger-btn" id="historyMenuBtn">विकल्प छान्नुहोस् ▾</button>
           <div class="menu-panel" id="historyMenuPanel" role="menu">
+            <button type="button" class="menu-item" data-act="statement_print">सदस्य स्टेटमेन्ट (प्रिन्ट)</button>
+            <button type="button" class="menu-item" data-act="statement_pdf">सदस्य स्टेटमेन्ट (PDF सेयर)</button>
+            <div class="menu-sep"></div>
             <button type="button" class="menu-item" data-act="selected_pdf" id="optSelectedPdf">छानेको नेपाली PDF सेयर (0)</button>
             <button type="button" class="menu-item" data-act="all_pdf">पूरा नेपाली PDF सेयर</button>
             <button type="button" class="menu-item" data-act="download_pdf">नेपाली PDF डाउनलोड</button>
@@ -565,7 +580,7 @@
 
         <div class="payment-edit-panel" id="paymentEditPanel">
           <div class="payment-mode-row">
-            <h4 style="margin:0; color:#0f766e; font-size:15px;">पछिल्लो भुक्तानी सच्याउने फारम</h4>
+            <h4 style="margin:0; color:#0f766e; font-size:15px;" id="paymentEditHeading">भुक्तानी सच्याउने फारम</h4>
             <span class="payment-mode-badge" id="editPayModeBadge">अटो हिसाब मोड</span>
           </div>
           <div class="payment-prev-snapshot" id="paymentPrevSnapshot"></div>
@@ -605,8 +620,49 @@
 
   <script>
     (function() {
+      const el = id => document.getElementById(id);
+      const ORG_NAME = "श्री सहयोगी महिला साना किसान कृषि सहकारी संस्था लि.";
+      const TOKEN_SESSION_KEY = "loanGoogleSessionToken_v62";
+      const TOKEN_EXP_SESSION_KEY = "loanGoogleSessionExp_v62";
+
+      const CLIENT_ID_STORAGE_KEY = "loanGoogleClientId_v62";
+      const DEFAULT_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+      const DRIVE_FILE_NAME = "loan_dashboard_backup_v62.json";
+      const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+      const AUTO_SYNC_KEY = "loanGoogleAutoSync_v62";
+      const LAST_SYNC_KEY = "loanGoogleLastSyncTs_v62";
+
+      const DEFAULT_QUARTER_TARGET = 0, ANNUAL_RATE = 0, PENALTY_RATE = 0;
+      const STORAGE_KEY = "loanState_v62", MEMBERS_STORAGE_KEY = "loanMembers_v62";
+      const MAX_UNDO_STEPS = 25;
+      const NEP = ["०","१","२","३","४","५","६","७","८","९"];
+      const BS_MONTHS = ["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
+      const BS_CAL = {
+        2080:[31,32,31,32,31,30,30,29,30,29,30,30], 2081:[31,32,31,32,31,30,30,30,29,29,30,30],
+        2082:[31,32,31,32,31,30,30,30,29,30,29,31], 2083:[31,30,32,31,31,31,30,29,30,29,30,30],
+        2084:[31,31,32,32,31,30,30,30,30,29,30,30], 2085:[31,32,31,32,31,30,30,30,29,30,29,30],
+        2086:[31,32,31,32,31,30,30,30,29,30,30,30], 2087:[31,32,31,32,31,30,30,29,30,29,30,30],
+        2088:[31,31,32,32,31,30,30,30,30,29,30,30], 2089:[31,32,31,32,31,30,30,29,30,29,30,30],
+        2090:[31,32,31,32,31,30,30,30,29,29,30,30], 2091:[31,32,31,32,31,30,30,30,29,30,29,30],
+        2092:[31,32,31,32,31,30,30,30,29,30,30,30], 2093:[31,31,32,32,31,30,30,29,30,29,30,30],
+        2094:[31,32,31,32,31,30,30,30,29,30,29,31], 2095:[31,30,32,31,31,31,30,29,30,29,30,30]
+      };
+      const REF_UTC = Date.UTC(2026, 11, 26), REF_BS = { year: 2083, month: 9, day: 11 };
+      const PDF_FONT_STACK = "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mukta', system-ui, sans-serif";
+
+      const toNe = s => String(s).replace(/[0-9]/g, d => NEP[Number(d)]);
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+      const p2 = n => n < 10 ? "0" + n : String(n);
+      const parseUTC = s => { if (!s) return null; const p = s.split("-").map(Number); return p.length === 3 ? Date.UTC(p[0], p[1]-1, p[2]) : null; };
+      const shiftAD = (s, d) => { if (!s) return ""; const ms = parseUTC(s); return ms === null ? s : new Date(ms + d * 86400000).toISOString().slice(0,10); };
+      const todayAD = () => new Date().toISOString().slice(0, 10);
+      const fmt = n => "रु. " + Math.round(Number(n) || 0).toLocaleString("en-US");
+      const cleanRate = v => Math.round((Number(v) || 0) * 100) / 100;
+      const daysBetween = (a, b) => { const sa = parseUTC(a), sb = parseUTC(b); return (sa === null || sb === null) ? 0 : Math.max(0, Math.round((sb - sa) / 86400000)); };
+
       let deferredInstallPrompt = null;
-      const installBtn = document.getElementById("installAppBtn");
+      let pendingSwRegistration = null;
+      const installBtn = el("installAppBtn");
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -627,43 +683,39 @@
       });
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+          navigator.serviceWorker.register("./sw.js").then((reg) => {
+            if (reg.waiting) {
+              pendingSwRegistration = reg;
+              if (el("appUpdateBanner")) el("appUpdateBanner").classList.add("show");
+            }
+            reg.addEventListener("updatefound", () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener("statechange", () => {
+                if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                  pendingSwRegistration = reg;
+                  if (el("appUpdateBanner")) el("appUpdateBanner").classList.add("show");
+                }
+              });
+            });
+          }).catch(() => {});
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+          });
         });
       }
-
-      const CLIENT_ID_STORAGE_KEY = "loanGoogleClientId_v62";
-      const DEFAULT_GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
-      const DRIVE_FILE_NAME = "loan_dashboard_backup_v62.json";
-      const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
-      const AUTO_SYNC_KEY = "loanGoogleAutoSync_v62";
-      const LAST_SYNC_KEY = "loanGoogleLastSyncTs_v62";
-
-      const DEFAULT_QUARTER_TARGET = 0, ANNUAL_RATE = 0, PENALTY_RATE = 0;
-      const STORAGE_KEY = "loanState_v62", MEMBERS_STORAGE_KEY = "loanMembers_v62";
-      const MAX_UNDO_STEPS = 25;
-      const NEP = ["०","१","२","३","४","५","६","७","८","९"];
-      const BS_MONTHS = ["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
-      const BS_CAL = {
-        2080:[31,32,31,32,31,30,30,29,30,29,30,30], 2081:[31,32,31,32,31,30,30,30,29,29,30,30],
-        2082:[31,32,31,32,31,30,30,30,29,30,29,31], 2083:[31,30,32,31,31,31,30,29,30,29,30,30],
-        2084:[31,31,32,32,31,30,30,30,30,29,30,30], 2085:[31,32,31,32,31,30,30,30,29,30,29,30],
-        2086:[31,32,31,32,31,30,30,30,29,30,30,30], 2087:[31,32,31,32,31,30,30,29,30,29,30,30],
-        2088:[31,31,32,32,31,30,30,30,30,29,30,30], 2089:[31,32,31,32,31,30,30,29,30,29,30,30],
-        2090:[31,32,31,32,31,30,30,30,29,29,30,30]
-      };
-      const REF_UTC = Date.UTC(2026, 11, 26), REF_BS = { year: 2083, month: 9, day: 11 };
-      const PDF_FONT_STACK = "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mukta', system-ui, sans-serif";
-
-      const toNe = s => String(s).replace(/[0-9]/g, d => NEP[Number(d)]);
-      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-      const p2 = n => n < 10 ? "0" + n : String(n);
-      const parseUTC = s => { if (!s) return null; const p = s.split("-").map(Number); return p.length === 3 ? Date.UTC(p[0], p[1]-1, p[2]) : null; };
-      const shiftAD = (s, d) => { if (!s) return ""; const ms = parseUTC(s); return ms === null ? s : new Date(ms + d * 86400000).toISOString().slice(0,10); };
-      const todayAD = () => new Date().toISOString().slice(0, 10);
-      const fmt = n => "रु. " + Math.round(Number(n) || 0).toLocaleString("en-US");
-      const cleanRate = v => Math.round((Number(v) || 0) * 100) / 100;
-      const daysBetween = (a, b) => { const sa = parseUTC(a), sb = parseUTC(b); return (sa === null || sb === null) ? 0 : Math.max(0, Math.round((sb - sa) / 86400000)); };
-      const el = id => document.getElementById(id);
+      if (el("reloadUpdateBtn")) {
+        el("reloadUpdateBtn").onclick = () => {
+          if (pendingSwRegistration && pendingSwRegistration.waiting) {
+            pendingSwRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+          } else {
+            window.location.reload();
+          }
+        };
+      }
 
       function pushUndoSnapshot(targetState) {
         if (!Array.isArray(targetState.undoStack)) targetState.undoStack = [];
@@ -729,13 +781,32 @@
         for (const b of list) { if (cap <= 0) break; const use = Math.min(cap, b.amount); out.push({ dueDate: b.dueDate, amount: use }); cap -= use; }
         return out;
       }
-      function computeAutoNextDue(anchorDue, payVal, remAfter, prinPaid) {
-        if (!anchorDue) return ""; if (remAfter <= 0) return payVal || anchorDue;
+
+      // चालु त्रैमासिक भाका पछि भुक्तानी सेभ गर्दा अर्को (दोस्रो) त्रैमासिक भाकामा स्वतः सार्ने
+      function computeAutoNextDue(anchorDue, payVal, remAfter, prinPaid, isEarly, remainingBucketSum, isFullInstallment = false) {
+        if (!anchorDue) return "";
+        if (remAfter <= 0) return payVal || anchorDue;
         const sPay = parseUTC(payVal), sAnchor = parseUTC(anchorDue);
-        if (sPay === null || sAnchor === null) return nextQBS(anchorDue);
-        if (sPay >= sAnchor) { let next = nextQBS(anchorDue), guard = 0; while ((parseUTC(next) || 0) <= sPay && guard < 80) { next = nextQBS(next); guard++; } return next; }
+        if (isEarly) {
+          if (isFullInstallment && prinPaid > 0) {
+            let next = nextQBS(anchorDue), guard = 0;
+            if (sPay !== null) {
+              while ((parseUTC(next) || 0) <= sPay && guard < 80) { next = nextQBS(next); guard++; }
+            }
+            return next;
+          }
+          return anchorDue;
+        }
+        if (sPay !== null && sAnchor !== null && sPay >= sAnchor) {
+          let next = nextQBS(anchorDue), guard = 0;
+          while ((parseUTC(next) || 0) <= sPay && guard < 80) { next = nextQBS(next); guard++; }
+          return next;
+        }
+        if ((remainingBucketSum || 0) > 0) return anchorDue;
         return prinPaid > 0 ? nextQBS(anchorDue) : anchorDue;
       }
+
+      // भुक्तानी मिति भन्दा पछि परे अर्को तमासको भाग अटोमेटिक गणना गरेर जोड्ने
       function getEffectiveBucketsWithPassed(baseBuckets, payVal, rem, target) {
         const list = baseBuckets.map(b => ({ dueDate: b.dueDate, amount: b.amount }));
         const sPay = parseUTC(payVal);
@@ -749,17 +820,20 @@
         }
         return normalizeBuckets(list, rem, lastDue, target);
       }
+
       function createState(o = {}) {
         const p = Number.isFinite(+o.principal) ? Math.max(0, Math.round(+o.principal)) : 0;
         const rem = Number.isFinite(+o.remaining) ? Math.max(0, Math.round(+o.remaining)) : p;
         const t = Number.isFinite(+o.quarterTarget) ? Math.max(0, Math.round(+o.quarterTarget)) : DEFAULT_QUARTER_TARGET;
         const s = o.startDate || "", d = o.dueDate || "", paidPrin = Math.max(0, p - rem);
         const buckets = normalizeBuckets(o.dueBuckets, rem, d, t), dueSum = buckets.reduce((acc, b) => acc + b.amount, 0);
+        const penArrears = Math.max(0, Math.round(+(o.penaltyArrears || 0)));
         return {
           initialPrincipal: p, startDate: s, initialDueDate: d, tenureYears: +o.tenureYears || null,
           annualRate: Number.isFinite(+o.annualRate) && +o.annualRate >= 0 ? +o.annualRate : ANNUAL_RATE,
           penaltyRate: Number.isFinite(+o.penaltyRate) && +o.penaltyRate >= 0 ? +o.penaltyRate : PENALTY_RATE,
           remaining: rem, totalPaid: paidPrin, totalPrincipalPaid: paidPrin, totalInterestPaid: 0, totalPenaltyPaid: 0,
+          penaltyArrears: penArrears,
           lastDate: s, lastDateBsOffset: 0, nextDueDate: d, nextDueBsOffset: 0, payBsOffset: 0, endBsOffset: 0,
           quarterTarget: t, dueBuckets: buckets, arrearsDue: Math.max(0, dueSum - t), currentDue: dueSum, payments: [], undoStack: [], redoStack: [], updatedAt: Date.now()
         };
@@ -772,6 +846,7 @@
             ids.forEach(id => {
               const st = Object.assign(createState(), raw.members[id].state || {});
               st.dueBuckets = normalizeBuckets(st.dueBuckets, st.remaining, st.nextDueDate, st.quarterTarget);
+              st.penaltyArrears = Math.max(0, Math.round(+(st.penaltyArrears || 0)));
               if (Array.isArray(st.undoStack) && st.undoStack.length > MAX_UNDO_STEPS) st.undoStack = st.undoStack.slice(-MAX_UNDO_STEPS);
               if (!Array.isArray(st.redoStack)) st.redoStack = [];
               if (st.redoStack.length > MAX_UNDO_STEPS) st.redoStack = st.redoStack.slice(-MAX_UNDO_STEPS);
@@ -790,6 +865,28 @@
       let newBsOffset = { start: 0, due: 0 }, editBsOffset = { start: 0, due: 0 };
       let googleToken = null, googleTokenClient = null, driveFileId = null, autoSyncTimer = null, isSyncing = false, hasDriveConflict = false;
 
+      function saveSessionToken(token, expiresInSec) {
+        try {
+          sessionStorage.setItem(TOKEN_SESSION_KEY, token);
+          sessionStorage.setItem(TOKEN_EXP_SESSION_KEY, String(Date.now() + (Number(expiresInSec) || 3500) * 1000));
+        } catch (_) {}
+      }
+      function clearSessionToken() {
+        try {
+          sessionStorage.removeItem(TOKEN_SESSION_KEY);
+          sessionStorage.removeItem(TOKEN_EXP_SESSION_KEY);
+        } catch (_) {}
+      }
+      function restoreSessionToken() {
+        try {
+          const t = sessionStorage.getItem(TOKEN_SESSION_KEY);
+          const exp = Number(sessionStorage.getItem(TOKEN_EXP_SESSION_KEY) || 0);
+          if (t && exp > Date.now() + 15000) return t;
+          clearSessionToken();
+        } catch (_) {}
+        return null;
+      }
+
       const setSyncStatus = (txt, isConflict = false) => { const s = el("cloudHookStatus"); s.textContent = txt; s.classList.toggle("conflict", Boolean(isConflict)); };
       const statusMsg = msg => { const b = el("statusMsg"); b.textContent = msg; b.style.display = "block"; clearTimeout(statusMsg._t); statusMsg._t = setTimeout(() => b.style.display = "none", 4500); };
       const fmtTs = ts => { if (!ts) return "अज्ञात"; try { return new Date(Number(ts)).toLocaleString("ne-NP"); } catch (_) { return String(ts); } };
@@ -802,7 +899,7 @@
         setSyncStatus(label + timePart, isConflict);
       }
 
-      function handleTokenExpired(msgText) { googleToken = null; driveFileId = null; clearTimeout(autoSyncTimer); updateGoogleUI(null); setSyncStatus(msgText || "टोकन सकियो — फेरि Google लगिन थिच्नुहोस्", true); }
+      function handleTokenExpired(msgText) { googleToken = null; driveFileId = null; clearSessionToken(); clearTimeout(autoSyncTimer); updateGoogleUI(null); setSyncStatus(msgText || "टोकन सकियो — फेरि Google लगिन थिच्नुहोस्", true); }
       async function driveFetch(url, options = {}) {
         const headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + googleToken });
         const r = await fetch(url, Object.assign({}, options, { headers }));
@@ -891,7 +988,7 @@
           client_id: getGoogleClientId(), scope: DRIVE_SCOPE,
           callback: async (resp) => {
             if (resp && resp.access_token) {
-              googleToken = resp.access_token; updateGoogleUI(null); await fetchGoogleProfile();
+              googleToken = resp.access_token; saveSessionToken(resp.access_token, resp.expires_in); updateGoogleUI(null); await fetchGoogleProfile();
               try {
                 const { file, remoteStore, remoteUpdatedAt } = await fetchRemoteBackupData(), localUpdatedAt = Number(store.updatedAt) || 0;
                 if (file && remoteStore && localUpdatedAt > remoteUpdatedAt + 1000) {
@@ -905,7 +1002,7 @@
       }
       el("googleClientIdBtn").onclick = () => { const cur = localStorage.getItem(CLIENT_ID_STORAGE_KEY) || ""; const val = prompt("तपाईँको Google OAuth Client ID लेख्नुहोस् (.apps.googleusercontent.com):", cur); if (val === null) return; localStorage.setItem(CLIENT_ID_STORAGE_KEY, val.trim()); googleTokenClient = null; statusMsg(val.trim() ? "Google Client ID सेभ भयो।" : "Client ID हटाइयो।"); };
       el("googleLoginBtn").onclick = () => { const cid = getGoogleClientId(); if (!cid || cid.startsWith("YOUR_GOOGLE_CLIENT_ID")) return openWarningModal({ title: "चेतावनी: Client ID छुटेको", main: "Google लगिन गर्न Client ID सेट गरिएको छैन।", sub: "माथिको 'Client ID सेट' बटन थिचेर आफ्नो Google OAuth Client ID राख्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" }); if (!googleTokenClient) initGoogleAuth(); if (!googleTokenClient) return statusMsg("Google लगिन स्क्रिप्ट लोड भएको छैन।"); googleTokenClient.requestAccessToken({ prompt: "" }); };
-      el("googleLogoutBtn").onclick = () => { if (googleToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken, () => {}); googleToken = null; driveFileId = null; hasDriveConflict = false; clearTimeout(autoSyncTimer); updateGoogleUI(null); renderSyncStatusWithTime("लगआउट भयो", false); };
+      el("googleLogoutBtn").onclick = () => { if (googleToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken, () => {}); googleToken = null; driveFileId = null; clearSessionToken(); hasDriveConflict = false; clearTimeout(autoSyncTimer); updateGoogleUI(null); renderSyncStatusWithTime("लगआउट भयो", false); };
       el("googlePushBtn").onclick = () => googleDrivePush(false, false);
       el("googlePullBtn").onclick = () => googleDrivePull(false, false);
       el("googleAutoSyncToggle").checked = localStorage.getItem(AUTO_SYNC_KEY) !== "0";
@@ -996,20 +1093,25 @@
           else if (dueAmtVal > 0) { const qDays = daysBetween(dDate, eDate); schedule = [{ index: 1, dueDate: dDate, amount: dueAmtVal, days: qDays, penalty: Math.round((dueAmtVal * pr / 365) * qDays) }]; }
           penDays = schedule.reduce((m, x) => Math.max(m, x.days), 0); penAmt = schedule.reduce((s, x) => s + x.penalty, 0);
         }
+        const prevPenArrears = selMem ? Math.max(0, Math.round(selMem.state.penaltyArrears || 0)) : 0;
         const ruleBox = el("scRuleNote");
-        if (isEarly) { ruleBox.textContent = `अग्रिम भुक्तानी नियम: हर्जाना रु. 0${postDays > 0 ? ` (+${postDays} दिन अग्रिम ब्याज जोडिएको)` : ""}।`; ruleBox.classList.add("show"); }
+        if (isEarly) { ruleBox.textContent = `अग्रिम भुक्तानी नियम: पूरा किस्ता तिरे अर्को भाकामा सर्छ, आंशिक तिरे भाका यथावत, हर्जाना रु. 0${postDays > 0 ? ` (+${postDays} दिन अग्रिम ब्याज)` : ""}।`; ruleBox.classList.add("show"); }
         else if (schedule.length > 1) { ruleBox.textContent = `त्रैमासिक किस्ता नियम: ${schedule.length} वटा नाघेको किस्तामा छुट्टाछुट्टै हर्जाना हिसाब भएको छ।`; ruleBox.classList.add("show"); }
         else ruleBox.classList.remove("show");
         const penListEl = el("scPenList");
-        if (schedule.length) { penListEl.innerHTML = schedule.map(x => `<div>${x.index}औँ ड्यू (${fmtBS(x.dueDate, 0, false)}) — ${fmt(x.amount)} × ${x.days} दिन = <strong>${fmt(x.penalty)}</strong></div>`).join(""); penListEl.classList.add("show"); }
-        else { penListEl.innerHTML = ""; penListEl.classList.remove("show"); }
-        const grandTotal = dueAmtVal + interest + penAmt;
+        if (schedule.length || prevPenArrears > 0) {
+          const lines = schedule.map(x => `<div>${x.index}औँ ड्यू (${fmtBS(x.dueDate, 0, false)}) — ${fmt(x.amount)} × ${x.days} दिन = <strong>${fmt(x.penalty)}</strong></div>`);
+          if (prevPenArrears > 0) lines.push(`<div>अघिल्लो बाँकी जरिवाना बक्यौता: <strong>${fmt(prevPenArrears)}</strong></div>`);
+          penListEl.innerHTML = lines.join(""); penListEl.classList.add("show");
+        } else { penListEl.innerHTML = ""; penListEl.classList.remove("show"); }
+        const totalPenWithArrears = penAmt + prevPenArrears;
+        const grandTotal = dueAmtVal + interest + totalPenWithArrears;
         el("scOutPayDays").textContent = `${baseDays} दिन`; el("scOutDays").textContent = `${totalDays} दिन`; el("scOutInterest").textContent = fmt(interest);
-        el("scOutPenDays").textContent = `${penDays} दिन`; el("scOutPenalty").textContent = fmt(penAmt); el("scPenRow").classList.toggle("pen-alert", penAmt > 0);
+        el("scOutPenDays").textContent = `${penDays} दिन`; el("scOutPenalty").textContent = fmt(totalPenWithArrears); el("scPenRow").classList.toggle("pen-alert", totalPenWithArrears > 0);
         el("scOutDueAmt").textContent = fmt(dueAmtVal); el("scDueRow").style.display = dueAmtVal > 0 ? "flex" : "none";
-        el("scOutTotalLabel").textContent = dueAmtVal > 0 ? "जम्मा (किस्ता + ब्याज + हर्जाना):" : (penAmt > 0 ? "जम्मा ब्याज + हर्जाना:" : "जम्मा ब्याज मात्र:");
+        el("scOutTotalLabel").textContent = dueAmtVal > 0 ? "जम्मा (किस्ता + ब्याज + हर्जाना):" : (totalPenWithArrears > 0 ? "जम्मा ब्याज + हर्जाना:" : "जम्मा ब्याज मात्र:");
         el("scOutGrand").textContent = fmt(grandTotal);
-        el("scOutFormula").textContent = `ब्याज: ${fmt(remP)} × ${cleanRate(r * 100)}% × ${totalDays} दिन ÷ 365 = ${fmt(interest)} | हर्जाना: ${fmt(penAmt)} | ड्यू: ${fmt(dueAmtVal)}`;
+        el("scOutFormula").textContent = `ब्याज: ${fmt(remP)} × ${cleanRate(r * 100)}% × ${totalDays} दिन ÷ 365 = ${fmt(interest)} | हर्जाना: ${fmt(penAmt)} (बक्यौता: ${fmt(prevPenArrears)}) | ड्यू: ${fmt(dueAmtVal)}`;
       }
       document.querySelectorAll(".bs-arrow-btn[data-bs-target]").forEach(btn => { btn.onclick = () => { scBsOffset[btn.dataset.bsTarget] = (scBsOffset[btn.dataset.bsTarget] || 0) + (Number(btn.dataset.delta) || 0); updateSimpleCalc(); }; });
       el("openSimpleCalcBtn").onclick = () => { populateCalcMembers(); zeroSimpleCalc(); el("simpleCalcModal").classList.add("open"); };
@@ -1042,17 +1144,59 @@
       function syncEndAdFromBs() { const y = Number(el("endBsYear").value || 2083), m = Number(el("endBsMonth").value || 9), maxD = (BS_CAL[y] && BS_CAL[y][m-1]) || 30, d = Math.min(Number(el("endBsDay").value || 1), maxD); el("endBsDay").value = String(d); el("interestEndDate").value = bsToAD({ year: y, month: m, day: d }); }
       ["endBsYear","endBsMonth","endBsDay"].forEach(id => el(id).addEventListener("change", () => { syncEndAdFromBs(); computeLive(true); }));
 
-      function applyPaymentToBucketsAndDue(buckets, prinPaid, remAfter, target, anchorDue, payVal) {
-        const nextDue = computeAutoNextDue(anchorDue, payVal, remAfter, prinPaid);
-        if (remAfter <= 0) return { nextDue, updatedBuckets: [] };
-        let remPay = Math.max(0, Math.round(prinPaid || 0)); const nextBuckets = buckets.map(b => ({ dueDate: b.dueDate, amount: b.amount }));
-        for (const b of nextBuckets) { if (remPay <= 0) break; const cut = Math.min(b.amount, remPay); b.amount -= cut; remPay -= cut; }
-        const surviving = nextBuckets.filter(b => b.amount > 0);
-        let cap = Math.max(0, Math.round(remAfter || 0)); const clamped = [];
-        for (const b of surviving) { if (cap <= 0) break; const use = Math.min(cap, b.amount); clamped.push({ dueDate: b.dueDate, amount: use }); cap -= use; }
-        if (nextDue && !clamped.some(b => b.dueDate === nextDue) && cap > 0 && target > 0) clamped.push({ dueDate: nextDue, amount: Math.min(cap, target) });
-        clamped.sort((a, b) => (parseUTC(a.dueDate) || 0) - (parseUTC(b.dueDate) || 0));
-        return { nextDue, updatedBuckets: clamped };
+      // चालु भाका पछि भुक्तानी गर्दा बाँकी बक्यौतालाई पुरानो भाका मितिमै सुरक्षित राख्दै (जरिवाना कोल्याप्स नहुने गरी) अर्को त्रैमासिक भाकामा सार्ने
+      function applyPaymentToBucketsAndDue(buckets, prinPaid, remAfter, target, anchorDue, payVal, isEarly = false) {
+        if (remAfter <= 0) return { nextDue: payVal || anchorDue, updatedBuckets: [], isFullInstallment: prinPaid > 0, carriedArrears: 0 };
+        const anchorBucket = buckets.find(b => b.dueDate === anchorDue) || buckets[0] || null;
+        const anchorReq = anchorBucket ? Math.max(0, Math.round(anchorBucket.amount || 0)) : (target > 0 ? target : 0);
+        const fullThreshold = target > 0 ? (anchorReq > 0 ? Math.min(target, anchorReq) : target) : anchorReq;
+        const isFullInstallment = prinPaid > 0 && (fullThreshold > 0 ? prinPaid >= fullThreshold : true);
+
+        let remPay = Math.max(0, Math.round(prinPaid || 0));
+        const nextBuckets = buckets.map(b => ({ dueDate: b.dueDate, amount: b.amount }));
+        for (const b of nextBuckets) {
+          if (remPay <= 0) break;
+          const cut = Math.min(b.amount, remPay);
+          b.amount -= cut;
+          remPay -= cut;
+        }
+        const leftoverBuckets = nextBuckets.filter(b => b.amount > 0);
+        const leftoverArrears = leftoverBuckets.reduce((s, b) => s + b.amount, 0);
+
+        const nextDue = computeAutoNextDue(anchorDue, payVal, remAfter, prinPaid, isEarly, leftoverArrears, isFullInstallment);
+        const sPay = parseUTC(payVal), sAnchor = parseUTC(anchorDue);
+        const passedCurrentDue = (!isEarly && sPay !== null && sAnchor !== null && sPay >= sAnchor);
+
+        let cap = Math.max(0, Math.round(remAfter || 0));
+        const mergedMap = new Map();
+        const addToMap = (dDate, amt) => {
+          if (!dDate || amt <= 0 || cap <= 0) return;
+          const use = Math.min(cap, amt);
+          mergedMap.set(dDate, (mergedMap.get(dDate) || 0) + use);
+          cap -= use;
+        };
+
+        if (passedCurrentDue) {
+          // पुरानो बक्यौताको भाका मितिमै राख्ने (ताकि जरिवाना कोल्याप्स नहोस्)
+          for (const b of leftoverBuckets) {
+            addToMap(b.dueDate, b.amount);
+          }
+          const curTarget = target > 0 ? target : cap;
+          if (nextDue && curTarget > 0) addToMap(nextDue, curTarget);
+        } else {
+          for (const b of leftoverBuckets) {
+            addToMap(b.dueDate, b.amount);
+          }
+          if (nextDue && !mergedMap.has(nextDue) && cap > 0 && target > 0) {
+            addToMap(nextDue, target);
+          }
+        }
+
+        const clamped = Array.from(mergedMap.entries())
+          .map(([dueDate, amount]) => ({ dueDate, amount }))
+          .sort((a, b) => (parseUTC(a.dueDate) || 0) - (parseUTC(b.dueDate) || 0));
+
+        return { nextDue, updatedBuckets: clamped, isFullInstallment, carriedArrears: passedCurrentDue ? leftoverArrears : 0 };
       }
 
       function computeLive(autoFill) {
@@ -1063,13 +1207,21 @@
         const isBeforeBase = sBase !== null && sPay !== null && sPay < sBase, warnEl = el("payDateWarnNote");
         if (isBeforeBase) { warnEl.textContent = `चेतावनी: भुक्तानी मिति (${fmtBS(payVal, 0, false)}) सुरु/अघिल्लो ब्याज मिति (${fmtBS(startRef, 0, false)}) भन्दा अगाडिको छ।`; warnEl.classList.add("show"); } else { warnEl.textContent = ""; warnEl.classList.remove("show"); }
         el("baseDateBs").textContent = fmtBS(startRef, state.lastDateBsOffset, true); el("payDateBs").textContent = fmtBS(payVal, state.payBsOffset, true); el("dueDateBs").textContent = fmtBS(dueStr, state.nextDueBsOffset, true); el("interestEndDateBs").textContent = fmtBS(el("interestEndDate").value, state.endBsOffset, true);
+
         const rawBuckets = normalizeBuckets(state.dueBuckets, state.remaining, dueStr, target);
+        const baseBucketCount = rawBuckets.length;
         const shiftedBuckets = rawBuckets.map((b, i) => (i === 0 && rawBuckets.length === 1 && dueStr && dueStr !== state.nextDueDate) ? { dueDate: dueStr, amount: b.amount } : b);
         const effectiveBuckets = getEffectiveBucketsWithPassed(shiftedBuckets, payVal, state.remaining, target);
+        const addedNextParts = effectiveBuckets.slice(Math.max(baseBucketCount, shiftedBuckets.length));
+        const autoNextPartAmount = addedNextParts.reduce((s, b) => s + b.amount, 0);
+
         const schedule = buildOverdueSchedule(effectiveBuckets, payVal, penRate);
+        const prevPenArrears = Math.max(0, Math.round(state.penaltyArrears || 0));
         const rawPen = schedule.reduce((s, x) => s + x.penalty, 0), maxLateDays = schedule.reduce((m, x) => Math.max(m, x.days), 0), totalDueP = Math.min(state.remaining, effectiveBuckets.reduce((s, b) => s + b.amount, 0));
-        el("waivePenaltyBox").style.display = rawPen > 0 ? "block" : "none";
-        const isWaived = rawPen > 0 && el("penaltyModeSelect").value === "waive", pen = isWaived ? 0 : rawPen;
+        el("waivePenaltyBox").style.display = (rawPen > 0 || prevPenArrears > 0) ? "block" : "none";
+        const isWaived = (rawPen > 0 || prevPenArrears > 0) && el("penaltyModeSelect").value === "waive";
+        const pen = isWaived ? 0 : (rawPen + prevPenArrears);
+
         el("earlyCycleBox").style.display = isEarly ? "block" : "none";
         const mode = isEarly ? el("interestModeSelect").value : "pay_date";
         el("customInterestEndWrap").classList.toggle("show", isEarly && mode === "custom_date");
@@ -1081,36 +1233,55 @@
         const totalInt = intToPay + postInt, totalDays = daysToPay + postDays;
         const rateNe = toNe(cleanRate(rate * 100)), penRateNe = toNe(cleanRate(penRate * 100));
         el("calcPayInterestFormula").innerHTML = `साँवा ${fmt(state.remaining)} × ${rateNe}% × ${toNe(daysToPay)} दिन ÷ ३६५ = ${fmt(intToPay)}<div class="live-range-sub">अवधि: ${fmtRange(startRef, payVal, 0, 0)}</div>`;
-        if (isEarly) { el("earlyDaysDetail").textContent = `अग्रिम भुक्तानी: भाका मिति (${fmtBS(dueStr, 0, false)}) भन्दा ${toNe(earlyDays)} दिन अगाडि${postDays > 0 ? ` | ${fmtRange(payVal, endDate, 0, 0)} (${toNe(postDays)} दिन) ब्याज जोडिएको` : ""}।`; el("earlyBanner").textContent = `अग्रिम भुक्तानी: ${toNe(earlyDays)} दिन अगाडि (भाका: ${fmtBS(dueStr, 0, false)})`; } else { el("earlyDaysDetail").textContent = ""; el("earlyBanner").textContent = "अग्रिम भुक्तानी मोड"; }
+        const anchorDue = effectiveBuckets.length ? effectiveBuckets[effectiveBuckets.length - 1].dueDate : dueStr;
+        const { nextDue, updatedBuckets, isFullInstallment, carriedArrears } = applyPaymentToBucketsAndDue(effectiveBuckets, prinInput, remAfterPay, target, anchorDue, payVal, isEarly);
+        if (isEarly) {
+          const moveNote = (prinInput > 0 && isFullInstallment) ? `पूरा किस्ता तिरेकाले भाका ${fmtBS(nextDue, 0, false)} मा सर्छ` : "आंशिक तिरेकाले भाका यथावत";
+          el("earlyDaysDetail").textContent = `अग्रिम भुक्तानी: ${toNe(earlyDays)} दिन अगाडि (${moveNote})${postDays > 0 ? ` | ${fmtRange(payVal, endDate, 0, 0)} (${toNe(postDays)} दिन) ब्याज जोडिएको` : ""}।`;
+          el("earlyBanner").textContent = `अग्रिम भुक्तानी: ${toNe(earlyDays)} दिन अगाडि (${moveNote})`;
+        } else { el("earlyDaysDetail").textContent = ""; el("earlyBanner").textContent = "अग्रिम भुक्तानी मोड"; }
         el("calcPayDays").textContent = daysToPay; el("calcInterestToPay").textContent = fmt(intToPay);
         el("postPayInterestBlock").style.display = postDays ? "block" : "none"; el("calcPostDays").textContent = postDays; el("calcPostInterest").textContent = fmt(postInt);
         el("calcPostInterestFormula").innerHTML = postDays ? `घटेपछिको बाँकी साँवा ${fmt(remAfterPay)} × ${rateNe}% × ${toNe(postDays)} दिन ÷ ३६५ = ${fmt(postInt)}<div class="live-range-sub">अवधि: ${fmtRange(payVal, endDate, 0, 0)}</div>` : "";
         el("calcDays").textContent = totalDays + " दिन"; el("calcInterest").textContent = fmt(totalInt);
         const bd = el("livePenBreakdown");
-        if (schedule.length) {
-          el("livePenTitle").textContent = schedule.length > 1 ? `हर्जाना (${toNe(schedule.length)} किस्ता कटेको)` : `हर्जाना / जरिवाना (${toNe(schedule[0].days)} दिन)`;
+        if (schedule.length || prevPenArrears > 0) {
+          el("livePenTitle").textContent = schedule.length > 1 ? `हर्जाना (${toNe(schedule.length)} किस्ता कटेको)` : `हर्जाना / जरिवाना (${toNe(maxLateDays)} दिन)`;
           el("liveInstLabel").textContent = schedule.length > 1 ? `किस्ता साँवा (${toNe(schedule.length)} किस्ता जम्मा)` : "किस्ता साँवा";
-          bd.innerHTML = schedule.map(x => `<div class="live-pen-item"><div class="live-pen-top"><span>${toNe(x.index)}औँ ड्यू (${fmtBS(x.dueDate, 0, false)}) — ${fmt(x.amount)} × ${toNe(x.days)} दिन</span><strong>${fmt(isWaived ? 0 : x.penalty)}</strong></div><div class="live-pen-sub">मिति: ${fmtRange(x.dueDate, payVal, 0, 0)} | हिसाब: ${fmt(x.amount)} × ${penRateNe}% × ${toNe(x.days)} ÷ ३६५ = ${fmt(isWaived ? 0 : x.penalty)}</div></div>`).join("");
+          const items = schedule.map(x => `<div class="live-pen-item"><div class="live-pen-top"><span>${toNe(x.index)}औँ ड्यू (${fmtBS(x.dueDate, 0, false)}) — ${fmt(x.amount)} × ${toNe(x.days)} दिन</span><strong>${fmt(isWaived ? 0 : x.penalty)}</strong></div><div class="live-pen-sub">मिति: ${fmtRange(x.dueDate, payVal, 0, 0)} | हिसाब: ${fmt(x.amount)} × ${penRateNe}% × ${toNe(x.days)} ÷ ३६५ = ${fmt(isWaived ? 0 : x.penalty)}</div></div>`);
+          if (prevPenArrears > 0) items.push(`<div class="live-pen-item"><div class="live-pen-top"><span>अघिल्लो बाँकी जरिवाना बक्यौता</span><strong>${fmt(isWaived ? 0 : prevPenArrears)}</strong></div></div>`);
+          bd.innerHTML = items.join("");
           bd.classList.add("show"); el("currentPenaltyMeta").textContent = `हर्जाना दर ${penRateNe}%${isWaived ? " (छुट गरिएको)" : ""}`;
         } else { el("livePenTitle").textContent = "हर्जाना / जरिवाना (0 दिन)"; el("liveInstLabel").textContent = "किस्ता साँवा"; bd.innerHTML = ""; bd.classList.remove("show"); el("currentPenaltyMeta").textContent = "0 days"; }
         el("calcCurrentPenalty").textContent = fmt(pen); el("calcQuarterDue").textContent = fmt(totalDueP);
-        const anchorDue = effectiveBuckets.length ? effectiveBuckets[effectiveBuckets.length - 1].dueDate : dueStr;
-        const { nextDue, updatedBuckets } = applyPaymentToBucketsAndDue(effectiveBuckets, prinInput, remAfterPay, target, anchorDue, payVal);
+
+        const nextPartRow = el("liveNextPartRow");
+        if (autoNextPartAmount > 0 || carriedArrears > 0) {
+          const parts = [];
+          if (carriedArrears > 0) parts.push(`बाँकी बक्यौता ${fmt(carriedArrears)} (भाका यथावत)`);
+          if (autoNextPartAmount > 0) parts.push(addedNextParts.map(b => `${fmtBS(b.dueDate, 0, false)} (${fmt(b.amount)})`).join(", "));
+          el("liveNextPartLabel").textContent = `अर्को तमासको भाग स्वतः गणना (${parts.join(" + ")})`;
+          el("calcNextPartDue").textContent = fmt(carriedArrears + autoNextPartAmount);
+          nextPartRow.style.display = "flex";
+        } else {
+          nextPartRow.style.display = "none";
+        }
+
         const nextTotalDue = remAfterPay <= 0 ? 0 : updatedBuckets.reduce((s, b) => s + b.amount, 0);
         const bucketHint = updatedBuckets.length > 1 ? ` (${updatedBuckets.map((b, i) => `${toNe(i+1)}औँ ${fmtBS(b.dueDate, 0, false)}: ${fmt(b.amount)}`).join(" + ")})` : "";
         el("calcAutoNextDue").textContent = remAfterPay <= 0 ? (payVal ? "चुक्ता भयो" : "-") : (nextDue ? `${fmtBoth(nextDue, 0, false)} — जम्मा ${fmt(nextTotalDue)}${bucketHint}` : "-");
         el("calcGrandTotal").textContent = fmt(totalDueP + totalInt + pen);
-        el("overdueBanner").textContent = pen > 0 ? `जरिवाना (${toNe(maxLateDays)} दिन): ${fmt(pen)}` : (rawPen > 0 ? "जरिवाना छुट (रु. ०)" : "रु. 0");
+        el("overdueBanner").textContent = pen > 0 ? `जरिवाना (${toNe(maxLateDays)} दिन): ${fmt(pen)}` : ((rawPen + prevPenArrears) > 0 ? "जरिवाना छुट (रु. ०)" : "रु. 0");
         el("liveBox").classList.toggle("overdue", pen > 0); el("liveBox").classList.toggle("early", pen === 0 && isEarly);
         if (autoFill) { el("principalInput").value = totalDueP; el("interestInput").value = totalInt + pen; }
         el("totalEntryDisplay").textContent = fmt((+el("principalInput").value || 0) + (+el("interestInput").value || 0));
-        return { totalDays, lateDays: maxLateDays, totalInt, pen, nextDue, updatedBuckets, nextTotalDue, isBeforeBase };
+        return { totalDays, lateDays: maxLateDays, totalInt, pen, rawPenTotal: rawPen + prevPenArrears, nextDue, updatedBuckets, nextTotalDue, isBeforeBase, isEarly, isFullInstallment, autoNextPartAmount, carriedArrears };
       }
 
       function updateSelectionUI() { el("optSelectedPdf").textContent = `छानेको नेपाली PDF सेयर (${toNe(selected.size)})`; el("toggleSelectAllBtn").textContent = (state.payments.length > 0 && selected.size === state.payments.length) ? "सबै हटाउनुहोस्" : "सबै छान्नुहोस्"; }
       function dataUrlToUint8Array(dataUrl) { const base64 = dataUrl.split(",")[1] || "", bin = atob(base64), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return arr; }
       async function ensureDevanagariFontsReady() { try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {} }
-      async function buildNepaliPdfBlob(rows, receiptNoText) {
+      async function buildNepaliPdfBlob(rows, receiptNoText, docTitle = "भुक्तानी रसिद") {
         await ensureDevanagariFontsReady();
         const cur = store.members[store.activeId], pageW = 2480, pageH = 3508, marginX = 110, contentW = pageW - marginX * 2, rowsPerPage = 26, chunks = [];
         for (let i = 0; i < Math.max(1, rows.length); i += rowsPerPage) chunks.push(rows.slice(i, i + rowsPerPage));
@@ -1118,18 +1289,19 @@
           const canvas = document.createElement("canvas"); canvas.width = pageW; canvas.height = pageH;
           const ctx = canvas.getContext("2d"); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
           ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, pageW, pageH);
-          ctx.fillStyle = "#0f52ba"; ctx.fillRect(0, 0, pageW, 220);
-          ctx.fillStyle = "#ffffff"; ctx.font = `bold 74px ${PDF_FONT_STACK}`; ctx.fillText("भुक्तानी रसिद", marginX, 118);
-          ctx.font = `600 44px ${PDF_FONT_STACK}`;
-          ctx.fillText(chunks.length > 1 ? `${receiptNoText} | पृष्ठ ${toNe(pIdx + 1)} / ${toNe(chunks.length)}` : receiptNoText, marginX, 184);
-          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4; ctx.fillRect(marginX, 268, contentW, 240); ctx.strokeRect(marginX, 268, contentW, 240);
+          ctx.fillStyle = "#0f52ba"; ctx.fillRect(0, 0, pageW, 235);
+          ctx.fillStyle = "#bfdbfe"; ctx.font = `bold 36px ${PDF_FONT_STACK}`; ctx.fillText(ORG_NAME, marginX, 62, contentW);
+          ctx.fillStyle = "#ffffff"; ctx.font = `bold 70px ${PDF_FONT_STACK}`; ctx.fillText(docTitle, marginX, 146);
+          ctx.font = `600 40px ${PDF_FONT_STACK}`;
+          ctx.fillText(chunks.length > 1 ? `${receiptNoText} | पृष्ठ ${toNe(pIdx + 1)} / ${toNe(chunks.length)}` : receiptNoText, marginX, 206);
+          ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4; ctx.fillRect(marginX, 275, contentW, 240); ctx.strokeRect(marginX, 275, contentW, 240);
           ctx.fillStyle = "#0f172a"; ctx.font = `bold 46px ${PDF_FONT_STACK}`;
-          ctx.fillText(`सदस्य: #${cur.id} — ${cur.name}`, marginX + 42, 348); ctx.fillText(`हाल बाँकी साँवा: ${fmt(state.remaining)}`, marginX + 1260, 348);
+          ctx.fillText(`सदस्य: #${cur.id} — ${cur.name}`, marginX + 42, 355); ctx.fillText(`हाल बाँकी साँवा: ${fmt(state.remaining)}`, marginX + 1260, 355);
           ctx.font = `600 42px ${PDF_FONT_STACK}`;
-          ctx.fillText(`लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`, marginX + 42, 428); ctx.fillText(`कुल तिरेको: ${fmt(state.totalPaid)}`, marginX + 1260, 428);
-          ctx.fillStyle = "#0f766e"; ctx.fillText(`आगामी भाका: ${fmtBoth(state.nextDueDate, 0, false)}`, marginX + 42, 488);
+          ctx.fillText(`लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`, marginX + 42, 435); ctx.fillText(`कुल तिरेको: ${fmt(state.totalPaid)}`, marginX + 1260, 435);
+          ctx.fillStyle = "#0f766e"; ctx.fillText(`आगामी भाका: ${fmtBoth(state.nextDueDate, 0, false)}`, marginX + 42, 495);
           const cols = [{ label: "क्र.सं.", w: 145 }, { label: "मिति (AD / BS)", w: 560 }, { label: "ब्याज दिन", w: 205 }, { label: "जरिवाना", w: 205 }, { label: "साँवा", w: 275 }, { label: "ब्याज", w: 245 }, { label: "हर्जाना", w: 225 }, { label: "जम्मा", w: 295 }, { label: "बाँकी साँवा", w: 310 }];
-          let y = 558; const rowH = 96;
+          let y = 562; const rowH = 96;
           ctx.fillStyle = "#eff6ff"; ctx.fillRect(marginX, y, contentW, rowH); ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 3; ctx.strokeRect(marginX, y, contentW, rowH);
           let x = marginX; ctx.fillStyle = "#0f172a"; ctx.font = `bold 36px ${PDF_FONT_STACK}`;
           cols.forEach(c => { ctx.fillText(c.label, x + 16, y + 62); x += c.w; });
@@ -1167,23 +1339,25 @@
         return new Blob(parts, { type: "application/pdf" });
       }
       function getReceiptNoText(rows, singleIndex) { if (typeof singleIndex === "number") return `रसिद नं. #${toNe(singleIndex + 1)}`; if (rows.length === 1) { const idx = state.payments.indexOf(rows[0]); return `रसिद नं. #${toNe(idx >= 0 ? idx + 1 : 1)}`; } return `रसिद नं. #${toNe(1)}–${toNe(rows.length)}`; }
-      async function shareOrDownloadNepaliPdf(rows, receiptNoText, forceDownload) {
+      async function shareOrDownloadNepaliPdf(rows, receiptNoText, forceDownload, docTitle = "भुक्तानी रसिद", filePrefix = "rasid") {
         if (!rows.length) return openWarningModal({ title: "चेतावनी: रेकर्ड छानिएको छैन", main: "नेपाली PDF बनाउन कम्तीमा १ भुक्तानी रेकर्ड छान्नुहोस्।", sub: "तालिकाको चेकबक्समा टिक लगाएर वा 'पूरा नेपाली PDF' छान्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-        const cur = store.members[store.activeId], fileName = `rasid_${cur.id}_${rows.length === 1 ? (rows[0].date || "rasid") : "bibaran"}.pdf`;
-        const blob = await buildNepaliPdfBlob(rows, receiptNoText), file = new File([blob], fileName, { type: "application/pdf" });
-        if (!forceDownload && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) { try { await navigator.share({ files: [file], title: `भुक्तानी रसिद — ${cur.name}` }); statusMsg("नेपाली PDF सेयर भयो।"); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+        const cur = store.members[store.activeId], fileName = `${filePrefix}_${cur.id}_${rows.length === 1 ? (rows[0].date || "rasid") : "bibaran"}.pdf`;
+        const blob = await buildNepaliPdfBlob(rows, receiptNoText, docTitle), file = new File([blob], fileName, { type: "application/pdf" });
+        if (!forceDownload && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) { try { await navigator.share({ files: [file], title: `${ORG_NAME} — ${docTitle} (${cur.name})` }); statusMsg("नेपाली PDF सेयर भयो।"); return; } catch (e) { if (e && e.name === "AbortError") return; } }
         downloadFile(blob, fileName); statusMsg("नेपाली PDF डाउनलोड भयो।");
       }
-      async function printNepaliReport(rows, receiptNoText) {
+      async function printNepaliReport(rows, receiptNoText, docTitle = "भुक्तानी रसिद") {
         if (!rows.length) return openWarningModal({ title: "चेतावनी: विवरण खाली छ", main: "प्रिन्ट गर्न कम्तीमा १ भुक्तानी रेकर्ड चाहिन्छ।", sub: "भुक्तानी विवरणमा रेकर्ड भएपछि मात्र प्रिन्ट गर्न सकिन्छ।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
         await ensureDevanagariFontsReady(); const cur = store.members[store.activeId];
-        el("printReportArea").innerHTML = `<div class="print-head"><h2>भुक्तानी रसिद</h2><div>${esc(receiptNoText)}</div></div><div class="print-meta"><div><strong>सदस्य:</strong> #${esc(cur.id)} — ${esc(cur.name)}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(state.remaining)}</div><div><strong>लिएको साँवा:</strong> ${fmt(state.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(state.totalPaid)}</div><div><strong>आगामी भाका:</strong> ${fmtBoth(state.nextDueDate, 0, false)}</div></div><table class="print-table"><thead><tr><th>क्र.सं.</th><th>मिति (AD / BS)</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead><tbody>${rows.map((p, i) => `<tr><td>${toNe(i + 1)}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}</tbody></table>`;
+        el("printReportArea").innerHTML = `<div class="print-head"><div><div style="font-size:13px;font-weight:800;color:#0f766e;">${esc(ORG_NAME)}</div><h2>${esc(docTitle)}</h2></div><div>${esc(receiptNoText)}</div></div><div class="print-meta"><div><strong>सदस्य:</strong> #${esc(cur.id)} — ${esc(cur.name)}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(state.remaining)}</div><div><strong>लिएको साँवा:</strong> ${fmt(state.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(state.totalPaid)}</div><div><strong>कुल साँवा तिरेको:</strong> ${fmt(state.totalPrincipalPaid)}</div><div><strong>कुल ब्याज/हर्जाना:</strong> ${fmt((state.totalInterestPaid || 0) + (state.totalPenaltyPaid || 0))}</div><div><strong>आगामी भाका:</strong> ${fmtBoth(state.nextDueDate, 0, false)}</div></div><table class="print-table"><thead><tr><th>क्र.सं.</th><th>मिति (AD / BS)</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead><tbody>${rows.map((p, i) => `<tr><td>${toNe(i + 1)}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}</tbody></table>`;
         window.print();
       }
       function downloadFile(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
       function runHistoryAction(act) {
         const cur = store.members[store.activeId];
-        if (act === "selected_pdf") shareOrDownloadNepaliPdf(state.payments.filter((_, i) => selected.has(i)), getReceiptNoText(state.payments.filter((_, i) => selected.has(i))), false);
+        if (act === "statement_print") printNepaliReport(state.payments, `सदस्य स्टेटमेन्ट | जम्मा कारोबार: ${toNe(state.payments.length)}`, "सदस्य स्टेटमेन्ट (Account Statement)");
+        else if (act === "statement_pdf") shareOrDownloadNepaliPdf(state.payments, `सदस्य स्टेटमेन्ट | जम्मा कारोबार: ${toNe(state.payments.length)}`, false, "सदस्य स्टेटमेन्ट", "statement");
+        else if (act === "selected_pdf") shareOrDownloadNepaliPdf(state.payments.filter((_, i) => selected.has(i)), getReceiptNoText(state.payments.filter((_, i) => selected.has(i))), false);
         else if (act === "all_pdf") shareOrDownloadNepaliPdf(state.payments, getReceiptNoText(state.payments), false);
         else if (act === "download_pdf") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; shareOrDownloadNepaliPdf(rows, getReceiptNoText(rows), true); }
         else if (act === "print_nepali") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; printNepaliReport(rows, getReceiptNoText(rows)); }
@@ -1197,26 +1371,36 @@
       function setPaymentDetailFullscreen(open) { const drawer = el("paymentDetailDrawer"); drawer.classList.toggle("open", open); drawer.classList.toggle("fullscreen", open); document.body.classList.toggle("payment-detail-fullscreen", open); }
       function syncEditPaymentPreview() { el("editPayTotalPreview").textContent = fmt((+el("editPayPrincipalInput").value || 0) + (+el("editPayInterestInput").value || 0)); }
       function updateEditPaymentModeBadge() { const badge = el("editPayModeBadge"); badge.textContent = editPayInterestManual ? "म्यानुअल मोड (आफैँ राखेको)" : "अटो हिसाब मोड (मिति अनुसार)"; badge.classList.toggle("manual", editPayInterestManual); }
-      function computeAutoEditPaymentCalc(newDate, applyToInput) {
-        if (!state.payments.length) return null;
-        const prevChrono = state.payments.slice(1).reverse(), stateBeforeLatest = rebuildStateFromPayments(state, prevChrono);
-        const effDate = newDate || state.payments[0].date || stateBeforeLatest.nextDueDate, rate = stateBeforeLatest.annualRate || 0, penRate = stateBeforeLatest.penaltyRate || 0;
-        const intDays = daysBetween(stateBeforeLatest.lastDate, effDate), estInt = Math.round((stateBeforeLatest.remaining * rate / 365) * intDays);
-        const effBuckets = getEffectiveBucketsWithPassed(stateBeforeLatest.dueBuckets, effDate, stateBeforeLatest.remaining, stateBeforeLatest.quarterTarget);
-        const schedule = buildOverdueSchedule(effBuckets, effDate, penRate), estPen = schedule.reduce((s, x) => s + x.penalty, 0), maxLate = schedule.reduce((m, x) => Math.max(m, x.days), 0), autoIntPen = estInt + estPen;
-        editPayCalcCache = { stateBeforeLatest, effDate, intDays, estInt, estPen, maxLate, autoIntPen, schedule };
+
+      function getChronoBeforeIndex(idx) {
+        const chrono = state.payments.slice().reverse();
+        const chronoIdx = chrono.length - 1 - idx;
+        return chrono.slice(0, Math.max(0, chronoIdx));
+      }
+
+      function computeAutoEditPaymentCalc(newDate, applyToInput, idx = 0) {
+        if (!state.payments[idx]) return null;
+        const targetPay = state.payments[idx];
+        const prevChrono = getChronoBeforeIndex(idx);
+        const stateBeforeTarget = rebuildStateFromPayments(state, prevChrono);
+        const effDate = newDate || targetPay.date || stateBeforeTarget.nextDueDate, rate = stateBeforeTarget.annualRate || 0, penRate = stateBeforeTarget.penaltyRate || 0;
+        const intDays = daysBetween(stateBeforeTarget.lastDate, effDate), estInt = Math.round((stateBeforeTarget.remaining * rate / 365) * intDays);
+        const effBuckets = getEffectiveBucketsWithPassed(stateBeforeTarget.dueBuckets, effDate, stateBeforeTarget.remaining, stateBeforeTarget.quarterTarget);
+        const schedule = buildOverdueSchedule(effBuckets, effDate, penRate), prevPenArrears = Math.max(0, Math.round(stateBeforeTarget.penaltyArrears || 0));
+        const estPen = schedule.reduce((s, x) => s + x.penalty, 0) + prevPenArrears, maxLate = schedule.reduce((m, x) => Math.max(m, x.days), 0), autoIntPen = estInt + estPen;
+        editPayCalcCache = { stateBeforeTarget, effDate, intDays, estInt, estPen, maxLate, autoIntPen, schedule };
         el("editPayDateBs").textContent = effDate ? fmtBS(effDate, 0, true) : "-";
-        el("editPayAutoCalcNote").innerHTML = `<strong>डेटाबेस अनुसार अटो क्यालकुलेसन:</strong> अघिल्लो बाँकी साँवा <strong>${fmt(stateBeforeLatest.remaining)}</strong> | अघिल्लो ब्याज मिति <strong>${fmtBS(stateBeforeLatest.lastDate, 0, false)}</strong> | आगामी ड्यू <strong>${fmtBS(stateBeforeLatest.nextDueDate, 0, false)}</strong><br>ब्याज दिन: <strong>${toNe(intDays)} दिन</strong> (${fmt(stateBeforeLatest.remaining)} × ${toNe(cleanRate(rate * 100))}% × ${toNe(intDays)} ÷ ३६५ = <strong>${fmt(estInt)}</strong>) | हर्जाना दिन: <strong>${toNe(maxLate)} दिन</strong> (<strong>${fmt(estPen)}</strong>) | <strong>अटो ब्याज + हर्जाना: ${fmt(autoIntPen)}</strong>`;
+        el("editPayAutoCalcNote").innerHTML = `<strong>डेटाबेस अनुसार अटो क्यालकुलेसन (#${toNe(idx + 1)}):</strong> अघिल्लो बाँकी साँवा <strong>${fmt(stateBeforeTarget.remaining)}</strong> | अघिल्लो ब्याज मिति <strong>${fmtBS(stateBeforeTarget.lastDate, 0, false)}</strong> | आगामी ड्यू <strong>${fmtBS(stateBeforeTarget.nextDueDate, 0, false)}</strong><br>ब्याज दिन: <strong>${toNe(intDays)} दिन</strong> (${fmt(stateBeforeTarget.remaining)} × ${toNe(cleanRate(rate * 100))}% × ${toNe(intDays)} ÷ ३६५ = <strong>${fmt(estInt)}</strong>) | हर्जाना दिन: <strong>${toNe(maxLate)} दिन</strong> (<strong>${fmt(estPen)}</strong>) | <strong>अटो ब्याज + हर्जाना: ${fmt(autoIntPen)}</strong>`;
         if (applyToInput && !editPayInterestManual) el("editPayInterestInput").value = String(autoIntPen);
         updateEditPaymentModeBadge(); syncEditPaymentPreview(); return editPayCalcCache;
       }
       function renderPaymentDetailDrawer() {
         if (activeDetailIndex === null || !state.payments[activeDetailIndex]) { el("paymentEditPanel").classList.remove("open"); setPaymentDetailFullscreen(false); return; }
         const cur = store.members[store.activeId], p = state.payments[activeDetailIndex];
-        el("paymentDetailTitle").textContent = `भुक्तानी रसिद #${toNe(activeDetailIndex + 1)} — ${fmtBoth(p.date, 0, true)}`;
+        el("paymentDetailTitle").textContent = `${ORG_NAME} — भुक्तानी रसिद #${toNe(activeDetailIndex + 1)} (${fmtBoth(p.date, 0, true)})`;
         el("paymentDetailMember").textContent = `सदस्य नम्बर: #${cur.id} | पूरा नाम: ${cur.name} | हाल बाँकी साँवा: ${fmt(state.remaining)}`;
         el("paymentDetailGrid").innerHTML = `<div class="payment-detail-item"><span>साँवामा तिरेको</span><strong>${fmt(p.principal)}</strong></div><div class="payment-detail-item"><span>ब्याजमा तिरेको</span><strong>${fmt(p.interest)}</strong></div><div class="payment-detail-item"><span>हर्जाना / जरिवाना</span><strong>${fmt(p.penalty)}</strong></div><div class="payment-detail-item"><span>कुल भुक्तानी</span><strong>${fmt(p.paid)}</strong></div><div class="payment-detail-item"><span>ब्याज दिन</span><strong>${toNe(p.days || 0)} दिन</strong></div><div class="payment-detail-item"><span>जरिवाना दिन</span><strong>${toNe(p.lateDays || 0)} दिन</strong></div><div class="payment-detail-item"><span>भुक्तानीपछिको बाँकी साँवा</span><strong>${fmt(p.remaining)}</strong></div>`;
-        el("editPaymentRowBtn").disabled = activeDetailIndex !== 0; el("deletePaymentRowBtn").disabled = activeDetailIndex !== 0; setPaymentDetailFullscreen(true);
+        el("editPaymentRowBtn").disabled = false; el("deletePaymentRowBtn").disabled = false; setPaymentDetailFullscreen(true);
       }
       el("shareReceiptPdfBtn").onclick = () => { if (activeDetailIndex !== null && state.payments[activeDetailIndex]) { const p = state.payments[activeDetailIndex]; shareOrDownloadNepaliPdf([p], getReceiptNoText([p], activeDetailIndex), false); } };
       el("printReceiptBtn").onclick = () => { if (activeDetailIndex !== null && state.payments[activeDetailIndex]) { const p = state.payments[activeDetailIndex]; printNepaliReport([p], getReceiptNoText([p], activeDetailIndex)); } };
@@ -1224,15 +1408,21 @@
       function rebuildStateFromPayments(baseState, paymentsChronological) {
         const startAnchor = baseState.startDate || baseState.lastDate || "", dueAnchor = baseState.initialDueDate || baseState.nextDueDate || "";
         const rebuilt = createState({ principal: baseState.initialPrincipal, remaining: baseState.initialPrincipal, tenureYears: baseState.tenureYears, quarterTarget: baseState.quarterTarget, annualRate: baseState.annualRate, penaltyRate: baseState.penaltyRate, startDate: startAnchor, dueDate: dueAnchor });
-        rebuilt.initialPrincipal = baseState.initialPrincipal; rebuilt.totalPaid = 0; rebuilt.totalPrincipalPaid = 0; rebuilt.totalInterestPaid = 0; rebuilt.totalPenaltyPaid = 0;
+        rebuilt.initialPrincipal = baseState.initialPrincipal; rebuilt.totalPaid = 0; rebuilt.totalPrincipalPaid = 0; rebuilt.totalInterestPaid = 0; rebuilt.totalPenaltyPaid = 0; rebuilt.penaltyArrears = 0;
         rebuilt.remaining = baseState.initialPrincipal; rebuilt.lastDate = startAnchor; rebuilt.nextDueDate = dueAnchor;
         rebuilt.dueBuckets = normalizeBuckets([], rebuilt.remaining, rebuilt.nextDueDate, rebuilt.quarterTarget); rebuilt.currentDue = rebuilt.dueBuckets.reduce((s, b) => s + b.amount, 0); rebuilt.payments = [];
         for (const p of paymentsChronological) {
           const prin = Math.min(rebuilt.remaining, Math.max(0, Math.round(p.principal || 0))), interest = Math.max(0, Math.round(p.interest || 0)), penalty = Math.max(0, Math.round(p.penalty || 0)), paid = prin + interest + penalty;
           const effFrom = p.effectiveFromDate || "", prevLast = rebuilt.lastDate, prevDue = rebuilt.nextDueDate;
+          const effBuckets = getEffectiveBucketsWithPassed(rebuilt.dueBuckets, p.date, rebuilt.remaining, rebuilt.quarterTarget);
+          const schedule = buildOverdueSchedule(effBuckets, p.date, rebuilt.penaltyRate);
+          const duePenalty = schedule.reduce((s, x) => s + x.penalty, 0) + (rebuilt.penaltyArrears || 0);
+          rebuilt.penaltyArrears = Math.max(0, duePenalty - penalty);
           rebuilt.remaining = Math.max(0, rebuilt.remaining - prin); rebuilt.totalPaid += paid; rebuilt.totalPrincipalPaid += prin; rebuilt.totalInterestPaid += interest; rebuilt.totalPenaltyPaid += penalty; rebuilt.lastDate = p.date || rebuilt.lastDate;
           const anchorForBucket = (effFrom && p.date && (parseUTC(p.date) || 0) >= (parseUTC(effFrom) || 0) && p.effectiveDueDate) ? p.effectiveDueDate : prevDue;
-          const applied = applyPaymentToBucketsAndDue(rebuilt.dueBuckets, prin, rebuilt.remaining, rebuilt.quarterTarget, anchorForBucket, p.date);
+          const sPay = parseUTC(p.date), sDue = parseUTC(anchorForBucket);
+          const isEarly = sPay !== null && sDue !== null && sPay < sDue;
+          const applied = applyPaymentToBucketsAndDue(effBuckets, prin, rebuilt.remaining, rebuilt.quarterTarget, anchorForBucket, p.date, isEarly);
           rebuilt.dueBuckets = rebuilt.remaining <= 0 ? [] : applied.updatedBuckets; rebuilt.nextDueDate = rebuilt.remaining <= 0 ? (p.date || prevDue) : applied.nextDue;
           rebuilt.currentDue = rebuilt.remaining <= 0 ? 0 : rebuilt.dueBuckets.reduce((s, b) => s + b.amount, 0);
           const calcDays = (effFrom && p.date && (parseUTC(p.date) || 0) >= (parseUTC(effFrom) || 0) && p.effectiveStartDate) ? daysBetween(p.effectiveStartDate, p.date) : (Number.isFinite(+p.days) ? +p.days : daysBetween(prevLast, p.date));
@@ -1242,28 +1432,45 @@
       }
 
       el("closePaymentDetailBtn").onclick = () => { activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; el("paymentEditPanel").classList.remove("open"); setPaymentDetailFullscreen(false); };
-      el("editPaymentRowBtn").onclick = () => { if (activeDetailIndex !== 0 || !state.payments[0]) return; const cur = store.members[store.activeId], p = state.payments[0]; editingPaymentIndex = 0; editPayInterestManual = false; el("paymentPrevSnapshot").innerHTML = `<strong>अघिल्लो भुक्तानी (#${esc(cur.id)} — ${esc(cur.name)}):</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`; el("editPayDateInput").value = p.date || ""; el("editPayPrincipalInput").value = Math.round(p.principal || 0); el("editPayInterestInput").value = Math.round((p.interest || 0) + (p.penalty || 0)); computeAutoEditPaymentCalc(p.date || "", false); el("paymentEditPanel").classList.add("open"); };
-      el("editPayDateInput").addEventListener("change", () => { if (editingPaymentIndex === 0) { editPayInterestManual = false; computeAutoEditPaymentCalc(el("editPayDateInput").value, true); } });
+      el("editPaymentRowBtn").onclick = () => {
+        const idx = activeDetailIndex;
+        if (idx === null || !state.payments[idx]) return;
+        const cur = store.members[store.activeId], p = state.payments[idx];
+        editingPaymentIndex = idx; editPayInterestManual = false;
+        el("paymentEditHeading").textContent = `भुक्तानी #${toNe(idx + 1)} सच्याउने फारम`;
+        el("paymentPrevSnapshot").innerHTML = `<strong>पुरानो भुक्तानी #${toNe(idx + 1)} (#${esc(cur.id)} — ${esc(cur.name)}):</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`;
+        el("editPayDateInput").value = p.date || ""; el("editPayPrincipalInput").value = Math.round(p.principal || 0); el("editPayInterestInput").value = Math.round((p.interest || 0) + (p.penalty || 0));
+        computeAutoEditPaymentCalc(p.date || "", false, idx); el("paymentEditPanel").classList.add("open");
+      };
+      el("editPayDateInput").addEventListener("change", () => { if (editingPaymentIndex !== null) { editPayInterestManual = false; computeAutoEditPaymentCalc(el("editPayDateInput").value, true, editingPaymentIndex); } });
       el("editPayPrincipalInput").addEventListener("input", syncEditPaymentPreview);
-      el("editPayInterestInput").addEventListener("input", () => { if (editingPaymentIndex === 0) { editPayInterestManual = true; updateEditPaymentModeBadge(); syncEditPaymentPreview(); } });
+      el("editPayInterestInput").addEventListener("input", () => { if (editingPaymentIndex !== null) { editPayInterestManual = true; updateEditPaymentModeBadge(); syncEditPaymentPreview(); } });
       el("cancelEditedPaymentBtn").onclick = () => { editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; el("paymentEditPanel").classList.remove("open"); };
       el("saveEditedPaymentBtn").onclick = () => {
-        if (editingPaymentIndex !== 0 || !state.payments.length) return;
-        const oldP = state.payments[0], newDate = el("editPayDateInput").value || oldP.date, calcInfo = computeAutoEditPaymentCalc(newDate, false);
-        const maxPrinAllowed = calcInfo ? calcInfo.stateBeforeLatest.remaining : (state.remaining + (oldP.principal || 0));
+        const idx = editingPaymentIndex;
+        if (idx === null || !state.payments[idx]) return;
+        const oldP = state.payments[idx], newDate = el("editPayDateInput").value || oldP.date, calcInfo = computeAutoEditPaymentCalc(newDate, false, idx);
+        const maxPrinAllowed = calcInfo ? calcInfo.stateBeforeTarget.remaining : (state.remaining + (oldP.principal || 0));
         const newPrin = Math.min(maxPrinAllowed, Math.max(0, Math.round(+el("editPayPrincipalInput").value || 0))), newIntPen = Math.max(0, Math.round(+el("editPayInterestInput").value || 0));
         if (newPrin + newIntPen <= 0) return openWarningModal({ title: "चेतावनी: रकम खाली छ", main: "सच्याइएको भुक्तानी रकम ० भन्दा बढी हुनुपर्छ।", sub: "साँवा वा ब्याज/जरिवानामा रकम भरेर फेरि सेभ गर्नुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
-        const prevChrono = state.payments.slice(1).reverse(), estPen = calcInfo ? calcInfo.estPen : 0, maxLate = calcInfo ? calcInfo.maxLate : 0, intDays = calcInfo ? calcInfo.intDays : 0;
+        const chrono = state.payments.slice().reverse(), chronoIdx = chrono.length - 1 - idx;
+        const estPen = calcInfo ? calcInfo.estPen : 0, maxLate = calcInfo ? calcInfo.maxLate : 0, intDays = calcInfo ? calcInfo.intDays : 0;
         const penPaid = editPayInterestManual ? Math.min(newIntPen, estPen) : estPen, intPaid = Math.max(0, newIntPen - penPaid);
         const savedUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
         pushUndoSnapshot(state); const nextUndo = state.undoStack.slice();
-        prevChrono.push({ date: newDate, days: intDays, lateDays: maxLate, principal: newPrin, interest: intPaid, penalty: penPaid, paid: newPrin + newIntPen, remaining: 0, effectiveFromDate: oldP.effectiveFromDate || "", effectiveStartDate: oldP.effectiveStartDate || "", effectiveDueDate: oldP.effectiveDueDate || "" });
-        const rebuilt = rebuildStateFromPayments(state, prevChrono); rebuilt.undoStack = nextUndo.length ? nextUndo : savedUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
-        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = 0; selected.clear(); el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg("पछिल्लो भुक्तानी सच्याइयो र हिसाब अद्यावधिक भयो।");
+        chrono[chronoIdx] = { date: newDate, days: intDays, lateDays: maxLate, principal: newPrin, interest: intPaid, penalty: penPaid, paid: newPrin + newIntPen, remaining: 0, effectiveFromDate: oldP.effectiveFromDate || "", effectiveStartDate: oldP.effectiveStartDate || "", effectiveDueDate: oldP.effectiveDueDate || "" };
+        const rebuilt = rebuildStateFromPayments(state, chrono); rebuilt.undoStack = nextUndo.length ? nextUndo : savedUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
+        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = idx; selected.clear(); el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg(`भुक्तानी #${toNe(idx + 1)} सच्याइयो र पछिको हिसाब अद्यावधिक भयो।`);
       };
       el("deletePaymentRowBtn").onclick = () => {
-        if (activeDetailIndex !== 0 || !state.payments[0]) return; const p = state.payments[0];
-        openWarningModal({ title: "चेतावनी: भुक्तानी मेटाउने", main: `के तपाईँ <strong>${fmtBoth(p.date, 0, false)}</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "यो भुक्तानी मेटाइएपछि साँवा, ब्याज, हर्जाना र भाका मिति अघिल्लो अवस्थामा स्वतः रि-कम्प्युट हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => { pushUndoSnapshot(state); const nextUndo = state.undoStack.slice(); const rebuilt = rebuildStateFromPayments(state, state.payments.slice(1).reverse()); rebuilt.undoStack = nextUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state; activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; selected.clear(); saveStore(); render(true); statusMsg("भुक्तानी मेटाइयो र हिसाब अद्यावधिक भयो।"); } });
+        const idx = activeDetailIndex;
+        if (idx === null || !state.payments[idx]) return; const p = state.payments[idx];
+        openWarningModal({ title: "चेतावनी: भुक्तानी मेटाउने", main: `के तपाईँ <strong>#${toNe(idx + 1)} (${fmtBoth(p.date, 0, false)})</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "यो भुक्तानी मेटाइएपछि साँवा, ब्याज, हर्जाना र भाका मिति स्वतः पुनः गणना हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्नुहोस्", showCancel: true, tone: "red", onConfirm: () => {
+          pushUndoSnapshot(state); const nextUndo = state.undoStack.slice();
+          const remainingChrono = state.payments.filter((_, i) => i !== idx).reverse();
+          const rebuilt = rebuildStateFromPayments(state, remainingChrono); rebuilt.undoStack = nextUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
+          activeDetailIndex = null; editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; selected.clear(); saveStore(); render(true); statusMsg(`भुक्तानी #${toNe(idx + 1)} मेटाइयो र हिसाब अद्यावधिक भयो।`);
+        }});
       };
 
       function render(autoFill) {
@@ -1274,8 +1481,19 @@
         el("remainingPrincipal").textContent = fmt(state.remaining); el("initialPrincipalSub").textContent = `लिएको साँवा: ${fmt(state.initialPrincipal || 0)}`;
         el("totalPaid").textContent = fmt(state.totalPaid); el("totalPrincipalPaid").textContent = fmt(state.totalPrincipalPaid); el("totalInterestPaid").textContent = fmt(state.totalInterestPaid);
         el("totalPenaltyPaidRow").style.display = state.totalPenaltyPaid > 0 ? "flex" : "none"; el("totalPenaltyPaid").textContent = fmt(state.totalPenaltyPaid);
-        const buckets = normalizeBuckets(state.dueBuckets, state.remaining, state.nextDueDate, state.quarterTarget), dueTotal = buckets.reduce((s, b) => s + b.amount, 0), currentBucket = buckets.find(b => b.dueDate === state.nextDueDate), regInst = currentBucket ? currentBucket.amount : (buckets[buckets.length - 1]?.amount || 0), oldArrears = Math.max(0, dueTotal - regInst);
-        el("currentDueAmount").textContent = fmt(dueTotal); el("dueBreakdownCardRows").style.display = oldArrears > 0 ? "flex" : "none"; el("cardOldArrears").textContent = fmt(oldArrears); el("cardRegularInstallment").textContent = fmt(regInst); el("nextDueDateBoth").textContent = fmtBoth(state.nextDueDate, 0, false);
+        const buckets = normalizeBuckets(state.dueBuckets, state.remaining, state.nextDueDate, state.quarterTarget);
+        const dueTotal = buckets.reduce((s, b) => s + b.amount, 0);
+        const currentBucket = buckets.find(b => b.dueDate === state.nextDueDate);
+        const regInst = currentBucket ? currentBucket.amount : (buckets[buckets.length - 1]?.amount || 0);
+        const oldArrears = Math.max(0, dueTotal - regInst);
+        const penArrears = Math.max(0, Math.round(state.penaltyArrears || 0));
+        el("currentDueAmount").textContent = fmt(dueTotal);
+        el("dueBreakdownCardRows").style.display = (oldArrears > 0 || penArrears > 0 || buckets.length > 1) ? "flex" : "none";
+        el("cardOldArrears").textContent = fmt(oldArrears);
+        el("cardRegularInstallment").textContent = fmt(regInst);
+        el("cardPenaltyArrearsRow").style.display = penArrears > 0 ? "flex" : "none";
+        el("cardPenaltyArrears").textContent = fmt(penArrears);
+        el("nextDueDateBoth").textContent = fmtBoth(state.nextDueDate, 0, false);
         el("baseDate").value = state.lastDate || ""; if (!el("payDate").value) el("payDate").value = todayAD(); el("dueDate").value = state.nextDueDate || "";
         if (state.nextDueDate && !el("interestEndDate").value) el("interestEndDate").value = state.nextDueDate;
         if (el("interestEndDate").value) syncEndBsFromAd(el("interestEndDate").value);
@@ -1330,7 +1548,7 @@
       function updateEditMemberBsLabels() {
         const sVal = el("editMemStartDate").value, dVal = el("editMemDueDate").value;
         const sBs = sVal ? adToBS(shiftAD(sVal, editBsOffset.start)) : null, dBs = dVal ? adToBS(shiftAD(dVal, editBsOffset.due)) : null;
-        const rangeWarn = ((sBs && sBs.outOfRange) || (dBs && dBs.outOfRange)) ? " ⚠️ (BS २०८०–२०९० बाहिर)" : "";
+        const rangeWarn = ((sBs && sBs.outOfRange) || (dBs && dBs.outOfRange)) ? " ⚠️ (BS २०८०–२०९५ बाहिर)" : "";
         el("editMemStartBs").textContent = sVal ? fmtBS(sVal, editBsOffset.start, true) + (sBs && sBs.outOfRange ? " ⚠️" : "") : "-";
         el("editMemDueBs").textContent = dVal ? fmtBS(dVal, editBsOffset.due, true) + (dBs && dBs.outOfRange ? " ⚠️" : "") : "-";
         return rangeWarn;
@@ -1448,12 +1666,14 @@
         const prin = Math.min(state.remaining, Math.round(+el("principalInput").value || 0)), intPen = Math.round(+el("interestInput").value || 0);
         if (prin + intPen <= 0) return; pushUndoSnapshot(state);
         const penPaid = Math.min(intPen, live.pen), intPaid = Math.max(0, intPen - penPaid), payDateVal = el("payDate").value;
+        state.penaltyArrears = Math.max(0, (live.rawPenTotal || 0) - penPaid);
         state.remaining = Math.max(0, state.remaining - prin); state.totalPaid += prin + intPen; state.totalPrincipalPaid += prin; state.totalInterestPaid += intPaid; state.totalPenaltyPaid += penPaid; state.lastDate = payDateVal;
         state.dueBuckets = state.remaining <= 0 ? [] : live.updatedBuckets; state.nextDueDate = state.remaining <= 0 ? (payDateVal || state.nextDueDate) : live.nextDue;
         state.currentDue = state.remaining <= 0 ? 0 : state.dueBuckets.reduce((s, b) => s + b.amount, 0);
         state.arrearsDue = Math.max(0, state.currentDue - (state.dueBuckets.find(b => b.dueDate === state.nextDueDate)?.amount || 0));
         state.payments.unshift({ date: payDateVal, days: live.totalDays, lateDays: live.lateDays, principal: prin, interest: intPaid, penalty: penPaid, paid: prin + intPen, remaining: state.remaining, effectiveFromDate: state.effectiveFromDate || "", effectiveStartDate: state.effectiveStartDate || "", effectiveDueDate: state.effectiveDueDate || "" });
-        selected.clear(); saveStore(); render(true); statusMsg("भुक्तानी सेभ भयो र भाका मिति अटोमेटिक अपडेट भयो।");
+        selected.clear(); saveStore(); render(true);
+        statusMsg(live.isEarly ? (live.isFullInstallment ? "अग्रिम पूरा किस्ता सेभ भयो; भाका मिति अर्को त्रैमासिकमा सर्यो।" : "अग्रिम आंशिक भुक्तानी सेभ भयो; भाका मिति यथावत छ।") : (live.carriedArrears > 0 ? `भुक्तानी सेभ भयो; बाँकी बक्यौता ${fmt(live.carriedArrears)} को भाका/जरिवाना यथावत राखी आगामी भाका ${fmtBS(state.nextDueDate, 0, false)} मा सारियो।` : "भुक्तानी सेभ भयो र भाका/बक्यौता अद्यावधिक भयो।"));
       }
       el("paymentForm").onsubmit = e => {
         e.preventDefault(); const live = computeLive(false);
@@ -1475,11 +1695,18 @@
       el("redoBtn").onclick = () => {
         if (!Array.isArray(state.redoStack) || !state.redoStack.length) return;
         const undoSnap = JSON.parse(JSON.stringify(state)); undoSnap.undoStack = []; undoSnap.redoStack = [];
-        const nextState = state.redoStack.pop(), nextRedo = state.redoStack.slice(), nextUndo = Array.isArray(state.redoStack) ? state.redoStack.slice() : [];
+        const nextState = state.redoStack.pop(), nextRedo = state.redoStack.slice(), nextUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
         nextUndo.push(undoSnap); if (nextUndo.length > MAX_UNDO_STEPS) nextUndo.shift();
         nextState.undoStack = nextUndo; nextState.redoStack = nextRedo; state = nextState; store.members[store.activeId].state = state;
         selected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); statusMsg("अन्तिम रिडो भयो।");
       };
+
+      const restoredToken = restoreSessionToken();
+      if (restoredToken) {
+        googleToken = restoredToken;
+        updateGoogleUI(null);
+        fetchGoogleProfile();
+      }
 
       const lastTs = getLastSyncTs();
       if (lastTs) {
