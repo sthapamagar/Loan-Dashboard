@@ -63,7 +63,6 @@
     .install-app-btn.show { display: inline-block; }
     .install-app-btn:hover { background: #1d4ed8; }
 
-    /* ३ मात्र कम्पोनेन्ट भएको सदस्य बार */
     .member-bar { background: #fff; padding: 10px 12px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .member-bar select.mem-list { min-width: 220px; flex: 1; margin: 0; padding: 9px 10px; font-size: 14px; }
     .member-bar button { width: auto; margin: 0; padding: 9px 14px; font-size: 13.5px; }
@@ -158,16 +157,30 @@
     .split-card-row.due-old-row span, .split-card-row.due-old-row strong { color: #b91c1c; font-weight: 800; }
     .sub-val { font-size: 12px; color: #334155; margin-top: 5px; line-height: 1.35; font-weight: 600; }
 
-    form, .history, .live-box { background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    form, .history { background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
     .date-warn-note { display: none; margin-top: 6px; padding: 8px 10px; border-radius: 7px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12.5px; font-weight: 700; }
     .date-warn-note.show { display: block; }
-    .live-box { border-left: 5px solid #0f52ba; background: #eef4ff; }
-    .live-box.overdue { border-left-color: #dc2626; background: #fef2f2; }
-    .live-box.early { border-left-color: #059669; background: #ecfdf5; }
+
+    /* ड्रपडाउन लाइभ हिसाब बक्स (Google Drive Sync जस्तै) */
+    .live-dropdown { background: #eef4ff; border-radius: 10px; border-left: 5px solid #0f52ba; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin: 12px 0 14px; overflow: hidden; }
+    .live-dropdown.overdue { border-left-color: #dc2626; background: #fef2f2; }
+    .live-dropdown.early { border-left-color: #059669; background: #ecfdf5; }
+    .live-summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 800; color: #0f172a; user-select: none; }
+    .live-summary::-webkit-details-marker { display: none; }
+    .live-summary-pill { font-size: 12px; font-weight: 700; color: #0f52ba; background: rgba(255,255,255,0.85); border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 999px; }
+    .live-dropdown.overdue .live-summary-pill { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+    .live-dropdown.early .live-summary-pill { color: #065f46; background: #d1fae5; border-color: #6ee7b7; }
+    .live-summary-total { margin-left: auto; font-size: 14.5px; font-weight: 800; color: #0f52ba; }
+    .live-dropdown.overdue .live-summary-total { color: #b91c1c; }
+    .live-dropdown.early .live-summary-total { color: #047857; }
+    .live-summary .dd-arrow { font-size: 12px; color: #475569; transition: transform .15s ease; }
+    .live-dropdown[open] .live-summary .dd-arrow { transform: rotate(180deg); }
+    .live-body { padding: 12px; border-top: 1px solid rgba(15, 23, 42, 0.1); background: rgba(255, 255, 255, 0.55); }
+
     .overdue-banner { display: none; background: #dc2626; color: #fff; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14.5px; margin-bottom: 10px; text-align: center; line-height: 1.45; }
-    .live-box.overdue .overdue-banner { display: block; }
+    .live-dropdown.overdue .overdue-banner { display: block; }
     .early-banner { display: none; background: #047857; color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 13.5px; margin-bottom: 10px; line-height: 1.45; }
-    .live-box.early .early-banner { display: block; }
+    .live-dropdown.early .early-banner { display: block; }
     .early-days-meta { font-size: 12px; color: #065f46; font-weight: 700; margin-bottom: 6px; }
     .live-row { display: flex; justify-content: space-between; margin: 7px 0; font-size: 14px; gap: 8px; }
     .live-row.next-part-row { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 6px 8px; border-radius: 6px; font-weight: 700; }
@@ -423,7 +436,6 @@
     </div>
   </details>
 
-  <!-- ३ मात्र कम्पोनेन्ट: ड्रपडाउन, नयाँ सदस्य, सदस्य सूची -->
   <div class="member-bar" id="memberBar">
     <select id="memberSelect" class="mem-list" aria-label="सेभ गरिएका सदस्य छान्नुहोस्"></select>
     <button type="button" class="btn-add" id="toggleCreateMemberBtn">+ नयाँ सदस्य खाता</button>
@@ -485,7 +497,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>छान्नुहोस्</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr>
+                <tr><th>छान्नुहोस्</th><th>बिल / रसिद नं.</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr>
               </thead>
               <tbody id="managePaymentsBody"></tbody>
             </table>
@@ -558,11 +570,19 @@
 
   <form id="paymentForm">
     <h3 id="paymentFormTitle">भुक्तानी प्रविष्ट गर्नुहोस्</h3>
+    <div class="create-grid">
+      <div>
+        <label style="margin-top:0;">बिल / रसिद नम्बर</label>
+        <input type="text" id="receiptNoInput" placeholder="जस्तै: RCP-104 वा ४५२" autocomplete="off" />
+      </div>
+      <div>
+        <label style="margin-top:0;">भुक्तानी मिति</label>
+        <div class="date-pair"><input type="date" id="payDate" required /><div class="bs-ctrl"><div class="bs-side" id="payDateBs"></div></div></div>
+      </div>
+    </div>
+    <div class="date-warn-note" id="payDateWarnNote"></div>
     <label>सुरु / अघिल्लो ब्याज मिति</label>
     <div class="date-pair"><input type="date" id="baseDate" /><div class="bs-ctrl"><div class="bs-side" id="baseDateBs"></div></div></div>
-    <label>भुक्तानी मिति</label>
-    <div class="date-pair"><input type="date" id="payDate" required /><div class="bs-ctrl"><div class="bs-side" id="payDateBs"></div></div></div>
-    <div class="date-warn-note" id="payDateWarnNote"></div>
     <label>चालु त्रैमासिक भाका मिति</label>
     <div class="date-pair"><input type="date" id="dueDate" required /><div class="bs-ctrl"><div class="bs-side" id="dueDateBs"></div></div></div>
 
@@ -585,27 +605,35 @@
       <select id="penaltyModeSelect"><option value="apply" selected>जरिवाना देखाउने / काट्ने</option><option value="waive">जरिवाना छुट (रु. ०)</option></select>
     </div>
 
-    <div class="live-box" id="liveBox">
-      <div class="overdue-banner" id="overdueBanner">रु. 0</div>
-      <div class="early-banner" id="earlyBanner">अग्रिम भुक्तानी मोड</div>
-      <div class="live-row"><span>भुक्तानी मितिसम्मको ब्याज (<span id="calcPayDays">0</span> दिन)</span><strong id="calcInterestToPay">रु. 0</strong></div>
-      <div class="live-formula" id="calcPayInterestFormula"></div>
-      <div class="penalty-block active-green" id="postPayInterestBlock" style="display:none;">
-        <div class="live-row" style="margin:0;"><span class="penalty-title">बाँकी <span id="calcPostDays">0</span> दिनको ब्याज (बाँकी साँवामा)</span><strong class="penalty-amt" id="calcPostInterest">रु. 0</strong></div>
-        <div class="penalty-meta" id="calcPostInterestFormula"></div>
+    <details class="live-dropdown" id="liveBox">
+      <summary class="live-summary">
+        <span>हिसाब विवरण</span>
+        <span class="live-summary-pill" id="liveSummaryPill">0 दिन</span>
+        <span class="live-summary-total" id="liveSummaryTotal">रु. 0</span>
+        <span class="dd-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="live-body">
+        <div class="overdue-banner" id="overdueBanner">रु. 0</div>
+        <div class="early-banner" id="earlyBanner">अग्रिम भुक्तानी मोड</div>
+        <div class="live-row"><span>भुक्तानी मितिसम्मको ब्याज (<span id="calcPayDays">0</span> दिन)</span><strong id="calcInterestToPay">रु. 0</strong></div>
+        <div class="live-formula" id="calcPayInterestFormula"></div>
+        <div class="penalty-block active-green" id="postPayInterestBlock" style="display:none;">
+          <div class="live-row" style="margin:0;"><span class="penalty-title">बाँकी <span id="calcPostDays">0</span> दिनको ब्याज (बाँकी साँवामा)</span><strong class="penalty-amt" id="calcPostInterest">रु. 0</strong></div>
+          <div class="penalty-meta" id="calcPostInterestFormula"></div>
+        </div>
+        <div class="live-row"><span>ब्याज लाग्ने दिन</span><strong id="calcDays">0 दिन</strong></div>
+        <div class="live-row"><span>ब्याज रकम</span><strong id="calcInterest">रु. 0</strong></div>
+        <div class="penalty-block">
+          <div class="live-row" style="margin:0;"><span class="penalty-title" id="livePenTitle">हर्जाना / जरिवाना (0 दिन)</span><strong class="penalty-amt" id="calcCurrentPenalty">रु. 0</strong></div>
+          <div class="live-pen-breakdown" id="livePenBreakdown"></div>
+          <div class="penalty-meta" id="currentPenaltyMeta">0 days</div>
+        </div>
+        <div class="live-row"><span id="liveInstLabel">किस्ता साँवा</span><strong id="calcQuarterDue">रु. 0</strong></div>
+        <div class="live-row next-part-row" id="liveNextPartRow" style="display:none;"><span id="liveNextPartLabel">अर्को तमासको भाग (स्वतः गणना)</span><strong id="calcNextPartDue">रु. 0</strong></div>
+        <div class="live-row"><span>नेक्स्ट भाका मिति</span><strong id="calcAutoNextDue"></strong></div>
+        <div class="live-row total-highlight"><span>एकमुष्ट जम्मा</span><strong id="calcGrandTotal">रु. 0</strong></div>
       </div>
-      <div class="live-row"><span>ब्याज लाग्ने दिन</span><strong id="calcDays">0 दिन</strong></div>
-      <div class="live-row"><span>ब्याज रकम</span><strong id="calcInterest">रु. 0</strong></div>
-      <div class="penalty-block">
-        <div class="live-row" style="margin:0;"><span class="penalty-title" id="livePenTitle">हर्जाना / जरिवाना (0 दिन)</span><strong class="penalty-amt" id="calcCurrentPenalty">रु. 0</strong></div>
-        <div class="live-pen-breakdown" id="livePenBreakdown"></div>
-        <div class="penalty-meta" id="currentPenaltyMeta">0 days</div>
-      </div>
-      <div class="live-row"><span id="liveInstLabel">किस्ता साँवा</span><strong id="calcQuarterDue">रु. 0</strong></div>
-      <div class="live-row next-part-row" id="liveNextPartRow" style="display:none;"><span id="liveNextPartLabel">अर्को तमासको भाग (स्वतः गणना)</span><strong id="calcNextPartDue">रु. 0</strong></div>
-      <div class="live-row"><span>नेक्स्ट भाका मिति</span><strong id="calcAutoNextDue"></strong></div>
-      <div class="live-row total-highlight"><span>एकमुष्ट जम्मा</span><strong id="calcGrandTotal">रु. 0</strong></div>
-    </div>
+    </details>
 
     <div class="split-box">
       <label>साँवामा तिर्ने रकम</label><input type="number" id="principalInput" min="0" step="1" value="0" required />
@@ -651,7 +679,7 @@
     <div class="payment-detail-drawer" id="paymentDetailDrawer">
       <div class="payment-detail-inner">
         <div class="payment-detail-head">
-          <div class="payment-detail-title" id="paymentDetailTitle">भुक्तानी विवरण</div>
+          <div class="payment-detail-title" id="paymentDetailTitle">भुक्तानी रसिद</div>
           <button type="button" class="reset-btn" id="closePaymentDetailBtn" style="width:auto; margin:0; padding:5px 12px; font-size:12.5px;">बन्द गर्नुहोस्</button>
         </div>
         <div class="payment-detail-member" id="paymentDetailMember">सदस्य: -</div>
@@ -670,6 +698,7 @@
           </div>
           <div class="payment-prev-snapshot" id="paymentPrevSnapshot"></div>
           <div class="create-grid">
+            <div><label style="margin-top:0;">बिल / रसिद नम्बर</label><input type="text" id="editReceiptNoInput" placeholder="बिल / रसिद नम्बर" /></div>
             <div><label style="margin-top:0;">सच्याउने भुक्तानी मिति (AD)</label><input type="date" id="editPayDateInput" /><div class="bs-below-row"><span class="bs-below-label" id="editPayDateBs">-</span></div></div>
             <div><label style="margin-top:0;">साँवामा तिर्ने रकम (रु.)</label><input type="number" id="editPayPrincipalInput" min="0" step="1" /></div>
             <div><label style="margin-top:0;">ब्याज / जरिवानामा तिर्ने रकम (रु.) [अटो / म्यानुअल]</label><input type="number" id="editPayInterestInput" min="0" step="1" /></div>
@@ -686,7 +715,7 @@
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>छान्नुहोस्</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead>
+        <thead><tr><th>छान्नुहोस्</th><th>बिल / रसिद नं.</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना दिन</th><th>साँवा</th><th>ब्याज</th><th>जरिवाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead>
         <tbody id="historyBody"></tbody>
       </table>
     </div>
@@ -746,6 +775,7 @@
       const fmt = n => "रु. " + Math.round(Number(n) || 0).toLocaleString("en-US");
       const cleanRate = v => Math.round((Number(v) || 0) * 100) / 100;
       const daysBetween = (a, b) => { const sa = parseUTC(a), sb = parseUTC(b); return (sa === null || sb === null) ? 0 : Math.max(0, Math.round((sb - sa) / 86400000)); };
+      const fmtReceipt = (p, idx) => { const raw = String((p && p.receiptNo) || "").trim(); return raw ? raw : `#${toNe((idx || 0) + 1)}`; };
 
       /* पासवर्ड ह्यास र लगिन गेट (रिसेट अप्सन बिना) */
       async function hashPass(text) {
@@ -832,7 +862,7 @@
         render(false);
       }
 
-      /* स्मार्ट होम नेभिगेसन: कुनै विवरण चेन्ज छैन भने सिधै जाने, चेन्ज छ भने भेरिफिकेसन लिने */
+      /* स्मार्ट होम नेभिगेसन */
       function requestGoHomeWithCheck() {
         const hasUnsavedChanges = Boolean(isEditDirty || isCreateFormOpen);
         if (!hasUnsavedChanges) {
@@ -857,42 +887,64 @@
       el("homeMenuBtn").onclick = requestGoHomeWithCheck;
       el("floatingHomeBtn").onclick = requestGoHomeWithCheck;
 
-      /* PWA ब्याक सिंगल कन्फर्मेसन पपअप */
+      /* PWA ब्याक कन्फर्मेसन पपअप — कन्फर्म गर्नेबित्तिकै स्वतः बाहिर निस्कने */
       let backPromptOpen = false;
       let allowExitNow = false;
+      let backGuardArmed = false;
+
       function armBackGuard() {
+        if (allowExitNow) return;
         try {
-          history.pushState({ pwaBackGuard: Date.now() }, "", location.href);
+          if (!backGuardArmed) {
+            history.pushState({ pwaExitGuard: true }, "", location.href);
+            backGuardArmed = true;
+          }
         } catch (_) {}
       }
-      function promptSingleBackWarning() {
-        if (backPromptOpen) return;
+
+      function exitAppImmediately() {
+        allowExitNow = true;
+        backGuardArmed = false;
+        backPromptOpen = false;
+        try { window.close(); } catch (_) {}
+        try {
+          if (window.opener && !window.opener.closed) {
+            window.close();
+            return;
+          }
+        } catch (_) {}
+        try {
+          location.replace("about:blank");
+        } catch (_) {
+          try { history.go(-history.length); } catch (_) {}
+        }
+      }
+
+      function promptExitWarning() {
+        if (backPromptOpen || allowExitNow) return;
         backPromptOpen = true;
         openWarningModal({
           title: "बाहिर जाने चेतावनी",
           main: "के तपाईं एपबाट बाहिर जाने हो?",
-          sub: "बाहिर जान 'बाहिर जाने' थिच्नुहोस्, नत्र 'रद्द गर्ने' थिच्नुहोस्।",
+          sub: "बाहिर जान 'बाहिर जाने' थिच्नुहोस् — एप स्वतः बन्द हुनेछ।",
           confirmText: "बाहिर जाने",
           cancelText: "रद्द गर्ने",
           showCancel: true,
           tone: "red",
           onCancel: () => {
             backPromptOpen = false;
+            backGuardArmed = false;
             armBackGuard();
           },
-          onConfirm: () => {
-            backPromptOpen = false;
-            allowExitNow = true;
-            try { window.close(); } catch (_) {}
-            history.go(-1);
-          }
+          onConfirm: () => exitAppImmediately()
         });
       }
+
       armBackGuard();
       window.addEventListener("popstate", () => {
         if (allowExitNow) return;
-        armBackGuard();
-        promptSingleBackWarning();
+        backGuardArmed = false;
+        promptExitWarning();
       });
 
       let deferredInstallPrompt = null;
@@ -1126,7 +1178,7 @@
       el("googlePullBtn").onclick = () => googleDrivePull(false, false);
       el("googleAutoSyncToggle").checked = localStorage.getItem(AUTO_SYNC_KEY) !== "0";
       el("googleAutoSyncToggle").onchange = () => { localStorage.setItem(AUTO_SYNC_KEY, el("googleAutoSyncToggle").checked ? "1" : "0"); if (el("googleAutoSyncToggle").checked) scheduleAutoSync(); };
-      window.addEventListener("beforeunload", e => { if (isCreateFormOpen || isEditDirty) { e.preventDefault(); e.returnValue = ""; } });
+      window.addEventListener("beforeunload", e => { if (!allowExitNow && (isCreateFormOpen || isEditDirty)) { e.preventDefault(); e.returnValue = ""; } });
       const saveStore = () => { try { const now = Date.now(); store.updatedAt = now; state.updatedAt = now; if (store.members[store.activeId]) store.members[store.activeId].updatedAt = now; localStorage.setItem(MEMBERS_STORAGE_KEY, JSON.stringify(store)); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} scheduleAutoSync(); };
 
       function getMemberFreshness(mem) { const st = (mem && mem.state) || {}; const lastPayDate = (Array.isArray(st.payments) && st.payments[0] && st.payments[0].date) ? (Date.parse(st.payments[0].date) || 0) : 0; return Math.max(Number(st.updatedAt || mem.updatedAt || 0), lastPayDate) * 10000 + (Array.isArray(st.payments) ? st.payments.length : 0); }
@@ -1305,7 +1357,12 @@
         const nextTotalDue = remAfterPay <= 0 ? 0 : updatedBuckets.reduce((s, b) => s + b.amount, 0);
         const bucketHint = updatedBuckets.length > 1 ? ` (${updatedBuckets.map((b, i) => `${toNe(i+1)}औँ ${fmtBS(b.dueDate, 0, false)}: ${fmt(b.amount)}`).join(" + ")})` : "";
         el("calcAutoNextDue").textContent = remAfterPay <= 0 ? (payVal ? "चुक्ता भयो" : "-") : (nextDue ? `${fmtBoth(nextDue, 0, false)} — जम्मा ${fmt(nextTotalDue)}${bucketHint}` : "-");
-        el("calcGrandTotal").textContent = fmt(totalDueP + totalInt + pen);
+        const grandTotal = totalDueP + totalInt + pen;
+        el("calcGrandTotal").textContent = fmt(grandTotal);
+        el("liveSummaryTotal").textContent = fmt(grandTotal);
+        el("liveSummaryPill").textContent = pen > 0
+          ? `जरिवाना ${toNe(maxLateDays)} दिन • ब्याज ${toNe(totalDays)} दिन`
+          : (isEarly ? `अग्रिम ${toNe(earlyDays)} दिन • ब्याज ${toNe(totalDays)} दिन` : `ब्याज ${toNe(totalDays)} दिन`);
         el("overdueBanner").textContent = pen > 0 ? `जरिवाना (${toNe(maxLateDays)} दिन): ${fmt(pen)}` : ((rawPen + prevPenArrears) > 0 ? "जरिवाना छुट (रु. ०)" : "रु. 0");
         el("liveBox").classList.toggle("overdue", pen > 0); el("liveBox").classList.toggle("early", pen === 0 && isEarly);
         if (autoFill) { el("principalInput").value = totalDueP; el("interestInput").value = totalInt + pen; }
@@ -1330,21 +1387,21 @@
         const sumPaid = rows.reduce((s, p) => s + (Number(p.paid) || 0), 0);
 
         const rawCols = [
-          { label: "क्र.सं.", w: 120, align: "center" },
-          { label: "मिति (AD / BS)", w: 500, align: "left" },
-          { label: "ब्याज दि.", w: 155, align: "center" },
-          { label: "जरिवाना", w: 155, align: "center" },
-          { label: "साँवा", w: 255, align: "right" },
-          { label: "ब्याज", w: 225, align: "right" },
-          { label: "हर्जाना", w: 205, align: "right" },
-          { label: "जम्मा", w: 270, align: "right" },
-          { label: "बाँकी साँवा", w: 280, align: "right" }
+          { label: "बिल / रसिद", w: 210, align: "left" },
+          { label: "मिति (AD / BS)", w: 430, align: "left" },
+          { label: "ब्याज दि.", w: 145, align: "center" },
+          { label: "जरिवाना", w: 145, align: "center" },
+          { label: "साँवा", w: 245, align: "right" },
+          { label: "ब्याज", w: 215, align: "right" },
+          { label: "हर्जाना", w: 195, align: "right" },
+          { label: "जम्मा", w: 260, align: "right" },
+          { label: "बाँकी साँवा", w: 270, align: "right" }
         ];
         const scale = contentW / rawCols.reduce((s, c) => s + c.w, 0);
         const cols = rawCols.map(c => ({ ...c, w: c.w * scale }));
 
         const drawAlignedText = (ctx, text, colX, colW, y, align) => {
-          const pad = 16, str = String(text ?? "");
+          const pad = 14, str = String(text ?? "");
           ctx.save();
           if (align === "right") { ctx.textAlign = "right"; ctx.fillText(str, colX + colW - pad, y, colW - pad * 2); }
           else if (align === "center") { ctx.textAlign = "center"; ctx.fillText(str, colX + colW / 2, y, colW - pad * 2); }
@@ -1403,7 +1460,7 @@
           let y = cardY + cardH + 28;
           const rowH = 92;
           ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.roundRect(marginX, y, contentW, rowH, [14, 14, 0, 0]); ctx.fill();
-          let x = marginX; ctx.fillStyle = "#ffffff"; ctx.font = `bold 31px ${PDF_FONT_STACK}`;
+          let x = marginX; ctx.fillStyle = "#ffffff"; ctx.font = `bold 30px ${PDF_FONT_STACK}`;
           cols.forEach((c, ci) => {
             if (ci > 0) { ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 14); ctx.lineTo(x, y + rowH - 14); ctx.stroke(); }
             drawAlignedText(ctx, c.label, x, c.w, y + 58, c.align); x += c.w;
@@ -1411,14 +1468,14 @@
           y += rowH;
 
           chunk.forEach((p, idx) => {
-            const globalIdx = pIdx * rowsPerPage + idx + 1;
+            const globalIdx = pIdx * rowsPerPage + idx;
             ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f1f5f9"; ctx.fillRect(marginX, y, contentW, rowH);
             ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.strokeRect(marginX, y, contentW, rowH);
-            const vals = [toNe(globalIdx), fmtBoth(p.date, 0, false), `${toNe(p.days || 0)} दि`, `${toNe(p.lateDays || 0)} दि`, fmt(p.principal), fmt(p.interest), fmt(p.penalty), fmt(p.paid), fmt(p.remaining)];
+            const vals = [fmtReceipt(p, globalIdx), fmtBoth(p.date, 0, false), `${toNe(p.days || 0)} दि`, `${toNe(p.lateDays || 0)} दि`, fmt(p.principal), fmt(p.interest), fmt(p.penalty), fmt(p.paid), fmt(p.remaining)];
             let cx = marginX;
             vals.forEach((v, ci) => {
-              ctx.fillStyle = ci === 7 ? "#0f52ba" : (ci === 6 && (p.penalty || 0) > 0 ? "#b91c1c" : (ci === 8 ? "#0f172a" : "#1e293b"));
-              ctx.font = (ci === 7 || ci === 8) ? `bold 31px ${PDF_FONT_STACK}` : `30px ${PDF_FONT_STACK}`;
+              ctx.fillStyle = ci === 0 ? "#0f766e" : (ci === 7 ? "#0f52ba" : (ci === 6 && (p.penalty || 0) > 0 ? "#b91c1c" : (ci === 8 ? "#0f172a" : "#1e293b")));
+              ctx.font = (ci === 0 || ci === 7 || ci === 8) ? `bold 30px ${PDF_FONT_STACK}` : `29px ${PDF_FONT_STACK}`;
               drawAlignedText(ctx, v, cx, cols[ci].w, y + 58, cols[ci].align); cx += cols[ci].w;
             });
             y += rowH;
@@ -1428,7 +1485,7 @@
             ctx.fillStyle = "#eff6ff"; ctx.fillRect(marginX, y, contentW, rowH + 8);
             ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 3; ctx.strokeRect(marginX, y, contentW, rowH + 8);
             const totVals = ["", "जम्मा विवरण", "", "", fmt(sumPrin), fmt(sumInt), fmt(sumPen), fmt(sumPaid), fmt(st.remaining)];
-            let cx = marginX; ctx.font = `bold 32px ${PDF_FONT_STACK}`;
+            let cx = marginX; ctx.font = `bold 31px ${PDF_FONT_STACK}`;
             totVals.forEach((v, ci) => {
               ctx.fillStyle = ci === 7 ? "#0f52ba" : (ci === 6 && sumPen > 0 ? "#b91c1c" : "#0f172a");
               drawAlignedText(ctx, v, cx, cols[ci].w, y + 62, cols[ci].align); cx += cols[ci].w;
@@ -1464,7 +1521,7 @@
         return new Blob(parts, { type: "application/pdf" });
       }
 
-      function getReceiptNoText(rows, singleIndex, memberObj = null) { const st = (memberObj || store.members[store.activeId]).state; if (typeof singleIndex === "number") return `रसिद नं. #${toNe(singleIndex + 1)}`; if (rows.length === 1) { const idx = st.payments.indexOf(rows[0]); return `रसिद नं. #${toNe(idx >= 0 ? idx + 1 : 1)}`; } return `रसिद नं. #${toNe(1)}–${toNe(rows.length)}`; }
+      function getReceiptNoText(rows, singleIndex, memberObj = null) { const st = (memberObj || store.members[store.activeId]).state; if (typeof singleIndex === "number") return `बिल / रसिद नं. ${fmtReceipt(st.payments[singleIndex], singleIndex)}`; if (rows.length === 1) { const idx = st.payments.indexOf(rows[0]); return `बिल / रसिद नं. ${fmtReceipt(rows[0], idx >= 0 ? idx : 0)}`; } return `रसिद नं. #${toNe(1)}–${toNe(rows.length)}`; }
       async function shareOrDownloadNepaliPdf(rows, receiptNoText, forceDownload, memberObj = null, docTitle = "भुक्तानी रसिद", filePrefix = "rasid") {
         if (!rows.length) return openWarningModal({ title: "रेकर्ड छानिएको छैन", main: "नेपाली PDF बनाउन कम्तीमा १ भुक्तानी रेकर्ड छान्नुहोस्।", sub: "तालिकाको चेकबक्समा टिक लगाउनुहोस्।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
         const cur = memberObj || store.members[store.activeId], fileName = `${filePrefix}_${cur.id}_${rows.length === 1 ? (rows[0].date || "bibaran") : "bibaran"}.pdf`;
@@ -1476,7 +1533,7 @@
         if (!rows.length) return openWarningModal({ title: "विवरण खाली छ", main: "प्रिन्ट गर्न कम्तीमा १ भुक्तानी रेकर्ड चाहिन्छ।", sub: "भुक्तानी विवरणमा रेकर्ड भएपछि मात्र प्रिन्ट गर्न सकिन्छ।", confirmText: "ठिक छ", showCancel: false, tone: "amber" });
         await ensureDevanagariFontsReady(); const cur = memberObj || store.members[store.activeId], st = cur.state;
         const sumPrin = rows.reduce((s, p) => s + (Number(p.principal) || 0), 0), sumInt = rows.reduce((s, p) => s + (Number(p.interest) || 0), 0), sumPen = rows.reduce((s, p) => s + (Number(p.penalty) || 0), 0), sumPaid = rows.reduce((s, p) => s + (Number(p.paid) || 0), 0);
-        el("printReportArea").innerHTML = `<div class="print-head"><div><div style="font-size:12.5px;font-weight:700;color:#dbeafe;">${esc(ORG_NAME)}</div><h2>भुक्तानी रसिद</h2></div><div>${esc(receiptNoText)}</div></div><div class="print-meta"><div><strong>सदस्य:</strong> #${esc(cur.id)} — ${esc(cur.name)}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(st.remaining)}</div><div><strong>लिएको साँवा:</strong> ${fmt(st.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(st.totalPaid)}</div><div><strong>आगामी भाका:</strong> ${fmtBoth(st.nextDueDate, 0, false)}</div><div><strong>कारोबार संख्या:</strong> ${toNe(rows.length)} पटक</div></div><table class="print-table"><thead><tr><th>क्र.सं.</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead><tbody>${rows.map((p, i) => `<tr><td>${toNe(i + 1)}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}<tr style="background:#eff6ff;font-weight:800;"><td colspan="4">जम्मा</td><td>${fmt(sumPrin)}</td><td>${fmt(sumInt)}</td><td>${fmt(sumPen)}</td><td>${fmt(sumPaid)}</td><td>${fmt(st.remaining)}</td></tr></tbody></table>`;
+        el("printReportArea").innerHTML = `<div class="print-head"><div><div style="font-size:12.5px;font-weight:700;color:#dbeafe;">${esc(ORG_NAME)}</div><h2>भुक्तानी रसिद</h2></div><div>${esc(receiptNoText)}</div></div><div class="print-meta"><div><strong>सदस्य:</strong> #${esc(cur.id)} — ${esc(cur.name)}</div><div><strong>हाल बाँकी साँवा:</strong> ${fmt(st.remaining)}</div><div><strong>लिएको साँवा:</strong> ${fmt(st.initialPrincipal || 0)}</div><div><strong>कुल तिरेको:</strong> ${fmt(st.totalPaid)}</div><div><strong>आगामी भाका:</strong> ${fmtBoth(st.nextDueDate, 0, false)}</div><div><strong>कारोबार संख्या:</strong> ${toNe(rows.length)} पटक</div></div><table class="print-table"><thead><tr><th>बिल / रसिद</th><th>मिति</th><th>ब्याज दिन</th><th>जरिवाना</th><th>साँवा</th><th>ब्याज</th><th>हर्जाना</th><th>जम्मा</th><th>बाँकी साँवा</th></tr></thead><tbody>${rows.map((p, i) => `<tr><td>${esc(fmtReceipt(p, i))}</td><td>${fmtBoth(p.date, 0, false)}</td><td>${toNe(p.days || 0)} दिन</td><td>${toNe(p.lateDays || 0)} दिन</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("")}<tr style="background:#eff6ff;font-weight:800;"><td colspan="4">जम्मा</td><td>${fmt(sumPrin)}</td><td>${fmt(sumInt)}</td><td>${fmt(sumPen)}</td><td>${fmt(sumPaid)}</td><td>${fmt(st.remaining)}</td></tr></tbody></table>`;
         window.print();
       }
       function downloadFile(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
@@ -1487,7 +1544,7 @@
         else if (act === "all_pdf") shareOrDownloadNepaliPdf(state.payments, getReceiptNoText(state.payments), false);
         else if (act === "download_pdf") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; shareOrDownloadNepaliPdf(rows, getReceiptNoText(rows), true); }
         else if (act === "print_nepali") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; printNepaliReport(rows, getReceiptNoText(rows)); }
-        else if (act === "csv") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; if (!rows.length) return; const lines = [["Date_AD","Date_BS","Interest_Days","Late_Days","Principal","Interest","Penalty","Total_Paid","Remaining"].join(",")].concat(rows.map(p => [p.date||"",fmtBS(p.date,0,false),p.days||0,p.lateDays||0,Math.round(p.principal||0),Math.round(p.interest||0),Math.round(p.penalty||0),Math.round(p.paid||0),Math.round(p.remaining||0)].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","))); downloadFile(new Blob(["\uFEFF"+lines.join("\n")], { type: "text/csv;charset=utf-8;" }), `loan_${cur.id}_payments.csv`); }
+        else if (act === "csv") { const rows = selected.size ? state.payments.filter((_, i) => selected.has(i)) : state.payments; if (!rows.length) return; const lines = [["Receipt_No","Date_AD","Date_BS","Interest_Days","Late_Days","Principal","Interest","Penalty","Total_Paid","Remaining"].join(",")].concat(rows.map((p, i) => [fmtReceipt(p, i),p.date||"",fmtBS(p.date,0,false),p.days||0,p.lateDays||0,Math.round(p.principal||0),Math.round(p.interest||0),Math.round(p.penalty||0),Math.round(p.paid||0),Math.round(p.remaining||0)].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","))); downloadFile(new Blob(["\uFEFF"+lines.join("\n")], { type: "text/csv;charset=utf-8;" }), `loan_${cur.id}_payments.csv`); }
         else if (act === "json") downloadFile(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store }, null, 2)], { type: "application/json" }), `loan_backup_${new Date().toISOString().slice(0,10)}.json`);
         else if (act === "import_json") { el("importJsonInput").value = ""; el("importJsonInput").click(); }
         else if (act === "undo") el("undoBtn").click();
@@ -1516,10 +1573,10 @@
       }
       function renderPaymentDetailDrawer() {
         if (activeDetailIndex === null || !state.payments[activeDetailIndex]) { el("paymentEditPanel").classList.remove("open"); setPaymentDetailFullscreen(false); return; }
-        const cur = store.members[store.activeId], p = state.payments[activeDetailIndex];
-        el("paymentDetailTitle").textContent = `${ORG_NAME} — भुक्तानी रसिद #${toNe(activeDetailIndex + 1)} (${fmtBoth(p.date, 0, true)})`;
-        el("paymentDetailMember").textContent = `सदस्य नम्बर: #${cur.id} | पूरा नाम: ${cur.name} | हाल बाँकी साँवा: ${fmt(state.remaining)}`;
-        el("paymentDetailGrid").innerHTML = `<div class="payment-detail-item"><span>साँवामा तिरेको</span><strong>${fmt(p.principal)}</strong></div><div class="payment-detail-item"><span>ब्याजमा तिरेको</span><strong>${fmt(p.interest)}</strong></div><div class="payment-detail-item"><span>हर्जाना / जरिवाना</span><strong>${fmt(p.penalty)}</strong></div><div class="payment-detail-item"><span>कुल भुक्तानी</span><strong>${fmt(p.paid)}</strong></div><div class="payment-detail-item"><span>ब्याज दिन</span><strong>${toNe(p.days || 0)} दिन</strong></div><div class="payment-detail-item"><span>जरिवाना दिन</span><strong>${toNe(p.lateDays || 0)} दिन</strong></div><div class="payment-detail-item"><span>भुक्तानीपछिको बाँकी साँवा</span><strong>${fmt(p.remaining)}</strong></div>`;
+        const cur = store.members[store.activeId], p = state.payments[activeDetailIndex], rNo = fmtReceipt(p, activeDetailIndex);
+        el("paymentDetailTitle").textContent = `${ORG_NAME} — बिल / रसिद ${rNo} (${fmtBoth(p.date, 0, true)})`;
+        el("paymentDetailMember").textContent = `बिल / रसिद नम्बर: ${rNo} | सदस्य: #${cur.id} (${cur.name}) | हाल बाँकी साँवा: ${fmt(state.remaining)}`;
+        el("paymentDetailGrid").innerHTML = `<div class="payment-detail-item"><span>बिल / रसिद नम्बर</span><strong>${esc(rNo)}</strong></div><div class="payment-detail-item"><span>साँवामा तिरेको</span><strong>${fmt(p.principal)}</strong></div><div class="payment-detail-item"><span>ब्याजमा तिरेको</span><strong>${fmt(p.interest)}</strong></div><div class="payment-detail-item"><span>हर्जाना / जरिवाना</span><strong>${fmt(p.penalty)}</strong></div><div class="payment-detail-item"><span>कुल भुक्तानी</span><strong>${fmt(p.paid)}</strong></div><div class="payment-detail-item"><span>ब्याज दिन</span><strong>${toNe(p.days || 0)} दिन</strong></div><div class="payment-detail-item"><span>जरिवाना दिन</span><strong>${toNe(p.lateDays || 0)} दिन</strong></div><div class="payment-detail-item"><span>भुक्तानीपछिको बाँकी साँवा</span><strong>${fmt(p.remaining)}</strong></div>`;
         setPaymentDetailFullscreen(true);
       }
       el("shareReceiptPdfBtn").onclick = () => { if (activeDetailIndex !== null && state.payments[activeDetailIndex]) { const p = state.payments[activeDetailIndex]; shareOrDownloadNepaliPdf([p], getReceiptNoText([p], activeDetailIndex), false); } };
@@ -1545,19 +1602,19 @@
           rebuilt.dueBuckets = rebuilt.remaining <= 0 ? [] : applied.updatedBuckets; rebuilt.nextDueDate = rebuilt.remaining <= 0 ? (p.date || prevDue) : applied.nextDue;
           rebuilt.currentDue = rebuilt.remaining <= 0 ? 0 : rebuilt.dueBuckets.reduce((s, b) => s + b.amount, 0);
           const calcDays = (effFrom && p.date && (parseUTC(p.date) || 0) >= (parseUTC(effFrom) || 0) && p.effectiveStartDate) ? daysBetween(p.effectiveStartDate, p.date) : (Number.isFinite(+p.days) ? +p.days : daysBetween(prevLast, p.date));
-          rebuilt.payments.unshift({ date: p.date, days: calcDays, lateDays: p.lateDays || 0, principal: prin, interest: intPaidOr(interest), penalty, paid, remaining: rebuilt.remaining, effectiveFromDate: effFrom, effectiveStartDate: p.effectiveStartDate || "", effectiveDueDate: p.effectiveDueDate || "" });
+          rebuilt.payments.unshift({ receiptNo: String(p.receiptNo || "").trim(), date: p.date, days: calcDays, lateDays: p.lateDays || 0, principal: prin, interest, penalty, paid, remaining: rebuilt.remaining, effectiveFromDate: effFrom, effectiveStartDate: p.effectiveStartDate || "", effectiveDueDate: p.effectiveDueDate || "" });
         }
         return rebuilt;
       }
-      function intPaidOr(v) { return v; }
 
       el("closePaymentDetailBtn").onclick = executeGoHome;
       el("editPaymentRowBtn").onclick = () => {
         const idx = activeDetailIndex; if (idx === null || !state.payments[idx]) return;
         const p = state.payments[idx];
         editingPaymentIndex = idx; editPayInterestManual = false;
-        el("paymentEditHeading").textContent = `भुक्तानी #${toNe(idx + 1)} सच्याउने फारम`;
-        el("paymentPrevSnapshot").innerHTML = `<strong>पुरानो भुक्तानी #${toNe(idx + 1)}:</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`;
+        el("paymentEditHeading").textContent = `भुक्तानी ${fmtReceipt(p, idx)} सच्याउने फारम`;
+        el("paymentPrevSnapshot").innerHTML = `<strong>पुरानो भुक्तानी (${esc(fmtReceipt(p, idx))}):</strong> मिति ${fmtBoth(p.date, 0, false)} | साँवा <strong>${fmt(p.principal)}</strong> | ब्याज <strong>${fmt(p.interest)}</strong> | हर्जाना <strong>${fmt(p.penalty)}</strong> | कुल <strong>${fmt(p.paid)}</strong>`;
+        el("editReceiptNoInput").value = p.receiptNo || "";
         el("editPayDateInput").value = p.date || ""; el("editPayPrincipalInput").value = Math.round(p.principal || 0); el("editPayInterestInput").value = Math.round((p.interest || 0) + (p.penalty || 0));
         computeAutoEditPaymentCalc(p.date || "", false, idx); el("paymentEditPanel").classList.add("open");
       };
@@ -1567,7 +1624,7 @@
       el("cancelEditedPaymentBtn").onclick = () => { editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; el("paymentEditPanel").classList.remove("open"); };
       el("saveEditedPaymentBtn").onclick = () => {
         const idx = editingPaymentIndex; if (idx === null || !state.payments[idx]) return;
-        const oldP = state.payments[idx], newDate = el("editPayDateInput").value || oldP.date, calcInfo = computeAutoEditPaymentCalc(newDate, false, idx);
+        const oldP = state.payments[idx], newReceiptNo = (el("editReceiptNoInput").value || "").trim(), newDate = el("editPayDateInput").value || oldP.date, calcInfo = computeAutoEditPaymentCalc(newDate, false, idx);
         const maxPrinAllowed = calcInfo ? calcInfo.stateBeforeTarget.remaining : (state.remaining + (oldP.principal || 0));
         const newPrin = Math.min(maxPrinAllowed, Math.max(0, Math.round(+el("editPayPrincipalInput").value || 0))), newIntPen = Math.max(0, Math.round(+el("editPayInterestInput").value || 0));
         if (newPrin + newIntPen <= 0) return;
@@ -1576,13 +1633,13 @@
         const penPaid = editPayInterestManual ? Math.min(newIntPen, estPen) : estPen, intPaid = Math.max(0, newIntPen - penPaid);
         const savedUndo = Array.isArray(state.undoStack) ? state.undoStack.slice() : [];
         pushUndoSnapshot(state); const nextUndo = state.undoStack.slice();
-        chrono[chronoIdx] = { date: newDate, days: intDays, lateDays: maxLate, principal: newPrin, interest: intPaid, penalty: penPaid, paid: newPrin + newIntPen, remaining: 0, effectiveFromDate: oldP.effectiveFromDate || "", effectiveStartDate: oldP.effectiveStartDate || "", effectiveDueDate: oldP.effectiveDueDate || "" };
+        chrono[chronoIdx] = { receiptNo: newReceiptNo, date: newDate, days: intDays, lateDays: maxLate, principal: newPrin, interest: intPaid, penalty: penPaid, paid: newPrin + newIntPen, remaining: 0, effectiveFromDate: oldP.effectiveFromDate || "", effectiveStartDate: oldP.effectiveStartDate || "", effectiveDueDate: oldP.effectiveDueDate || "" };
         const rebuilt = rebuildStateFromPayments(state, chrono); rebuilt.undoStack = nextUndo.length ? nextUndo : savedUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
-        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = idx; selected.clear(); manageSelected.clear(); el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg(`भुक्तानी #${toNe(idx + 1)} सच्याइयो।`);
+        editingPaymentIndex = null; editPayInterestManual = false; editPayCalcCache = null; activeDetailIndex = idx; selected.clear(); manageSelected.clear(); el("paymentEditPanel").classList.remove("open"); saveStore(); render(true); statusMsg(`भुक्तानी ${newReceiptNo ? `(${newReceiptNo}) ` : ""}सच्याइयो।`);
       };
       el("deletePaymentRowBtn").onclick = () => {
         const idx = activeDetailIndex; if (idx === null || !state.payments[idx]) return; const p = state.payments[idx];
-        openWarningModal({ title: "भुक्तानी मेटाउने", main: `के तपाईँ <strong>#${toNe(idx + 1)}</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "पछिको साँवा र भाका स्वतः पुनः गणना हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्ने", showCancel: true, tone: "red", onConfirm: () => {
+        openWarningModal({ title: "भुक्तानी मेटाउने", main: `के तपाईँ <strong>${esc(fmtReceipt(p, idx))}</strong> को भुक्तानी (<strong>${fmt(p.paid)}</strong>) मेटाउन खोज्नु भएको हो?`, sub: "पछिको साँवा र भाका स्वतः पुनः गणना हुनेछ।", confirmText: "हो, मेटाउनुहोस्", cancelText: "रद्द गर्ने", showCancel: true, tone: "red", onConfirm: () => {
           pushUndoSnapshot(state); const nextUndo = state.undoStack.slice();
           const rebuilt = rebuildStateFromPayments(state, state.payments.filter((_, i) => i !== idx).reverse()); rebuilt.undoStack = nextUndo; rebuilt.redoStack = []; state = rebuilt; store.members[store.activeId].state = state;
           activeDetailIndex = null; editingPaymentIndex = null; selected.clear(); manageSelected.clear(); saveStore(); render(true); statusMsg("भुक्तानी मेटाइयो।");
@@ -1611,7 +1668,7 @@
         if (!Array.isArray(state.redoStack)) state.redoStack = [];
         el("undoBtn").disabled = !state.undoStack.length; el("optUndo").disabled = !state.undoStack.length;
         el("redoBtn").disabled = !state.redoStack.length; el("optRedo").disabled = !state.redoStack.length;
-        el("historyBody").innerHTML = state.payments.map((p, i) => `<tr data-i="${i}" class="${selected.has(i)?"selected-row":""}"><td><input type="checkbox" class="row-check" data-i="${i}" ${selected.has(i)?"checked":""}/></td><td>${fmtBoth(p.date, 0, false)}</td><td>${p.days} d</td><td>${p.lateDays} d</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("");
+        el("historyBody").innerHTML = state.payments.map((p, i) => `<tr data-i="${i}" class="${selected.has(i)?"selected-row":""}"><td><input type="checkbox" class="row-check" data-i="${i}" ${selected.has(i)?"checked":""}/></td><td><strong>${esc(fmtReceipt(p, i))}</strong></td><td>${fmtBoth(p.date, 0, false)}</td><td>${p.days} d</td><td>${p.lateDays} d</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("");
         if (selectedManageId && store.members[selectedManageId] && el("manageEditorWrap").classList.contains("open")) renderManagePaymentsSection(selectedManageId);
         renderPaymentDetailDrawer(); updateSelectionUI(); computeLive(Boolean(autoFill));
       }
@@ -1669,7 +1726,7 @@
       });
       document.querySelectorAll(".bs-arrow-btn[data-edit-bs]").forEach(btn => { btn.onclick = () => { const k = btn.dataset.editBs, delta = Number(btn.dataset.delta) || 0; editBsOffset[k] = (editBsOffset[k] || 0) + delta; if (k === "start" && el("editMemStartDate").value) el("editMemDueDate").value = nextQBS(el("editMemStartDate").value, editBsOffset.start); syncEditBoxFromInitial(""); renderEditDiffAndCheckDirty(); }; });
 
-      function renderManagePaymentsSection(id) { const m = store.members[id]; if (!m) return; const pays = Array.isArray(m.state.payments) ? m.state.payments : []; el("managePaymentsTitle").textContent = `भुक्तानी गरेको विवरण (${toNe(pays.length)} पटक)`; el("manageShareSelectedPdfBtn").textContent = `छानेको PDF सेयर (${toNe(manageSelected.size)})`; el("manageSelectAllPayBtn").textContent = (pays.length > 0 && manageSelected.size === pays.length) ? "सबै हटाउनुहोस्" : "सबै छान्नुहोस्"; el("managePaymentsBody").innerHTML = pays.length ? pays.map((p, i) => `<tr data-i="${i}" class="${manageSelected.has(i) ? "selected-row" : ""}"><td><input type="checkbox" class="manage-row-check" data-i="${i}" ${manageSelected.has(i) ? "checked" : ""}/></td><td>${fmtBoth(p.date, 0, false)}</td><td>${p.days} d</td><td>${p.lateDays} d</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("") : `<tr><td colspan="9" style="text-align:center; color:#64748b;">अहिलेसम्म कुनै भुक्तानी रेकर्ड छैन।</td></tr>`; }
+      function renderManagePaymentsSection(id) { const m = store.members[id]; if (!m) return; const pays = Array.isArray(m.state.payments) ? m.state.payments : []; el("managePaymentsTitle").textContent = `भुक्तानी गरेको विवरण (${toNe(pays.length)} पटक)`; el("manageShareSelectedPdfBtn").textContent = `छानेको PDF सेयर (${toNe(manageSelected.size)})`; el("manageSelectAllPayBtn").textContent = (pays.length > 0 && manageSelected.size === pays.length) ? "सबै हटाउनुहोस्" : "सबै छान्नुहोस्"; el("managePaymentsBody").innerHTML = pays.length ? pays.map((p, i) => `<tr data-i="${i}" class="${manageSelected.has(i) ? "selected-row" : ""}"><td><input type="checkbox" class="manage-row-check" data-i="${i}" ${manageSelected.has(i) ? "checked" : ""}/></td><td><strong>${esc(fmtReceipt(p, i))}</strong></td><td>${fmtBoth(p.date, 0, false)}</td><td>${p.days} d</td><td>${p.lateDays} d</td><td>${fmt(p.principal)}</td><td>${fmt(p.interest)}</td><td>${fmt(p.penalty)}</td><td>${fmt(p.paid)}</td><td>${fmt(p.remaining)}</td></tr>`).join("") : `<tr><td colspan="10" style="text-align:center; color:#64748b;">अहिलेसम्म कुनै भुक्तानी रेकर्ड छैन।</td></tr>`; }
       el("managePaymentsBody").onclick = e => { const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return; const chk = e.target.closest(".manage-row-check"), tr = e.target.closest("tr"); if (!tr || tr.dataset.i === undefined) return; const idx = Number(chk ? chk.dataset.i : tr.dataset.i); if (manageSelected.has(idx)) manageSelected.delete(idx); else manageSelected.add(idx); renderManagePaymentsSection(id); };
       el("manageSelectAllPayBtn").onclick = () => { const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return; const pays = m.state.payments || []; if (manageSelected.size === pays.length) manageSelected.clear(); else pays.forEach((_, i) => manageSelected.add(i)); renderManagePaymentsSection(id); };
       el("manageShareSelectedPdfBtn").onclick = () => { const id = selectedManageId || store.activeId, m = store.members[id]; if (!m) return; const rows = (m.state.payments || []).filter((_, i) => manageSelected.has(i)); shareOrDownloadNepaliPdf(rows, getReceiptNoText(rows, null, m), false, m); };
@@ -1761,6 +1818,7 @@
       el("memberSelect").onchange = e => { if (blockIfCreateOpen() || blockIfEditDirty()) { el("memberSelect").value = store.activeId; return; } store.activeId = e.target.value; state = store.members[store.activeId].state; selected.clear(); manageSelected.clear(); activeDetailIndex = null; editingPaymentIndex = null; saveStore(); render(true); };
       ["baseDate","payDate","dueDate","interestModeSelect","penaltyModeSelect","interestEndDate","principalInput","interestInput"].forEach(id => { el(id).addEventListener("input", () => { if (id === "interestEndDate" && el("interestEndDate").value) syncEndBsFromAd(el("interestEndDate").value); computeLive(id === "payDate" || id === "dueDate" || id === "interestModeSelect" || id === "penaltyModeSelect" || id === "interestEndDate"); }); });
       function commitPaymentEntry(live) {
+        const receiptNo = (el("receiptNoInput").value || "").trim();
         const prin = Math.min(state.remaining, Math.round(+el("principalInput").value || 0)), intPen = Math.round(+el("interestInput").value || 0);
         if (prin + intPen <= 0) return; pushUndoSnapshot(state);
         const penPaid = Math.min(intPen, live.pen), intPaid = Math.max(0, intPen - penPaid), payDateVal = el("payDate").value;
@@ -1768,8 +1826,9 @@
         state.remaining = Math.max(0, state.remaining - prin); state.totalPaid += prin + intPen; state.totalPrincipalPaid += prin; state.totalInterestPaid += intPaid; state.totalPenaltyPaid += penPaid; state.lastDate = payDateVal;
         state.dueBuckets = state.remaining <= 0 ? [] : live.updatedBuckets; state.nextDueDate = state.remaining <= 0 ? (payDateVal || state.nextDueDate) : live.nextDue;
         state.currentDue = state.remaining <= 0 ? 0 : state.dueBuckets.reduce((s, b) => s + b.amount, 0);
-        state.payments.unshift({ date: payDateVal, days: live.totalDays, lateDays: live.lateDays, principal: prin, interest: intPaid, penalty: penPaid, paid: prin + intPen, remaining: state.remaining });
-        selected.clear(); manageSelected.clear(); saveStore(); render(true); statusMsg("भुक्तानी सेभ भयो।");
+        state.payments.unshift({ receiptNo, date: payDateVal, days: live.totalDays, lateDays: live.lateDays, principal: prin, interest: intPaid, penalty: penPaid, paid: prin + intPen, remaining: state.remaining });
+        el("receiptNoInput").value = "";
+        selected.clear(); manageSelected.clear(); saveStore(); render(true); statusMsg(`भुक्तानी सेभ भयो${receiptNo ? ` (रसिद: ${receiptNo})` : ""}।`);
       }
       el("paymentForm").onsubmit = e => {
         e.preventDefault(); const live = computeLive(false);
